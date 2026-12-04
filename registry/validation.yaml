@@ -497,3 +497,204 @@ validations:
         expected: 0.0
 
     absolute_tolerance: 1.0e-10
+
+
+  - id: VAL-D20-0014
+    function_id: FN-D20-0014
+    equation_id: EQ-D20-0014
+    validation_type: analytical_benchmark
+    status: passed
+    data_origin: synthetic
+    absolute_tolerance: 1.0e-10
+
+    cases:
+      - name: typical_protein_conversion
+        inputs:
+          concentration: 20
+          dry_matter_percent: 80
+        expected: 25.0
+
+      - name: energy_concentration
+        inputs:
+          concentration: 2400
+          dry_matter_percent: 80
+        expected: 3000.0
+
+      - name: completely_dry_feed
+        inputs:
+          concentration: 20
+          dry_matter_percent: 100
+        expected: 20.0
+
+      - name: zero_concentration
+        inputs:
+          concentration: 0
+          dry_matter_percent: 80
+        expected: 0.0
+
+      - name: mineral_concentration
+        inputs:
+          concentration: 160
+          dry_matter_percent: 80
+        expected: 200.0
+
+  - id: VAL-D20-0015
+    function_id: FN-D20-0015
+    equation_id: EQ-D20-0015
+    validation_type: analytical_benchmark
+    status: pending
+    data_origin: synthetic
+    absolute_tolerance: 1.0e-10
+
+    cases:
+      - name: typical_protein_conversion
+        inputs:
+          concentration: 25
+          dry_matter_percent: 80
+        expected: 20.0
+
+      - name: energy_concentration
+        inputs:
+          concentration: 3000
+          dry_matter_percent: 80
+        expected: 2400.0
+
+      - name: completely_dry_feed
+        inputs:
+          concentration: 25
+          dry_matter_percent: 100
+        expected: 25.0
+
+      - name: zero_target_dry_matter
+        inputs:
+          concentration: 25
+          dry_matter_percent: 0
+        expected: 0.0
+
+      - name: zero_concentration
+        inputs:
+          concentration: 0
+          dry_matter_percent: 80
+        expected: 0.0
+
+  - id: VAL-D20-0016
+    function_id: FN-D20-0016
+    equation_id: EQ-D20-0016
+    validation_type: analytical_benchmark
+    status: pending
+    data_origin: synthetic
+    absolute_tolerance: 1.0e-10
+
+    cases:
+      - name: increasing_dry_matter
+        inputs:
+          concentration: 20
+          source_dry_matter_percent: 80
+          target_dry_matter_percent: 90
+        expected: 22.5
+
+      - name: decreasing_dry_matter
+        inputs:
+          concentration: 22.5
+          source_dry_matter_percent: 90
+          target_dry_matter_percent: 80
+        expected: 20.0
+
+      - name: unchanged_reporting_basis
+        inputs:
+          concentration: 35
+          source_dry_matter_percent: 90
+          target_dry_matter_percent: 90
+        expected: 35.0
+
+      - name: zero_target_dry_matter
+        inputs:
+          concentration: 20
+          source_dry_matter_percent: 80
+          target_dry_matter_percent: 0
+        expected: 0.0
+
+      - name: zero_concentration
+        inputs:
+          concentration: 0
+          source_dry_matter_percent: 80
+          target_dry_matter_percent: 90
+        expected: 0.0
+
+  - id: VAL-D20-0017
+    function_id: FN-D20-0017
+    equation_id: EQ-D20-0017
+    validation_type: analytical_benchmark
+    status: pending
+    data_origin: synthetic
+    absolute_tolerance: 1.0e-10
+
+    cases:
+      - name: typical_feed_mass
+        inputs:
+          feed_mass: 100
+          dry_matter_percent: 70
+        expected: 70.0
+
+      - name: fresh_forage_mass
+        inputs:
+          feed_mass: 500
+          dry_matter_percent: 20
+        expected: 100.0
+
+      - name: completely_dry_feed
+        inputs:
+          feed_mass: 100
+          dry_matter_percent: 100
+        expected: 100.0
+
+      - name: zero_dry_matter
+        inputs:
+          feed_mass: 100
+          dry_matter_percent: 0
+        expected: 0.0
+
+      - name: zero_feed_mass
+        inputs:
+          feed_mass: 0
+          dry_matter_percent: 80
+        expected: 0.0
+
+  - id: VAL-D20-0018
+    function_id: FN-D20-0018
+    equation_id: EQ-D20-0018
+    validation_type: analytical_benchmark
+    status: passed
+    data_origin: synthetic
+    absolute_tolerance: 1.0e-10
+
+    cases:
+      - name: typical_feed_mass
+        inputs:
+          dry_mass: 70
+          dry_matter_percent: 70
+        expected: 100.0
+
+      - name: fresh_forage_requirement
+        inputs:
+          dry_mass: 100
+          dry_matter_percent: 20
+        expected: 500.0
+
+      - name: completely_dry_feed
+        inputs:
+          dry_mass: 100
+          dry_matter_percent: 100
+        expected: 100.0
+
+      - name: zero_dry_mass
+        inputs:
+          dry_mass: 0
+          dry_matter_percent: 80
+        expected: 0.0
+
+      - name: high_moisture_feed
+        inputs:
+          dry_mass: 10
+          dry_matter_percent: 5
+        expected: 200.0

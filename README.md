@@ -130,6 +130,47 @@ Passing computational benchmarks does not replace independent
 experimental validation or scientific peer review.
 
 
+### Nutrient basis conversions
+
+AnSciPy supports nutrient concentration and feed mass
+conversions between as-fed and dry matter reporting bases.
+
+```python
+from anscipy.feeds import (
+    as_fed_mass,
+    as_fed_to_dry_matter,
+    convert_nutrient_basis,
+    dry_matter_mass,
+    dry_matter_to_as_fed,
+)
+
+# Convert as-fed crude protein to dry matter basis.
+as_fed_to_dry_matter(20, 80)
+# 25.0
+
+# Convert dry matter crude protein to as-fed basis.
+dry_matter_to_as_fed(25, 80)
+# 20.0
+
+# Standardise a nutrient to another moisture basis.
+convert_nutrient_basis(20, 80, 90)
+# 22.5
+
+# Calculate dry matter in 100 kg of fresh feed.
+dry_matter_mass(100, 70)
+# 70.0
+
+# Calculate fresh feed required for 70 kg of dry matter.
+as_fed_mass(70, 70)
+# 100.0
+```
+
+Concentration and mass units are preserved. These calculations
+assume that the measured constituent is conserved and that
+only water content changes.
+
+
+
 ## License
 
 AnSciPy is distributed under the BSD 3-Clause License.

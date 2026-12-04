@@ -105,3 +105,52 @@ references:
       Describes conventional proximate analysis,
       nitrogen-free extract and the limitations
       of carbohydrate estimation by difference.
+
+
+  - id: REF-0004
+    type: extension_publication
+    title: How's Your Forage Quality This Year?
+    publisher: Penn State University Extension
+    url: https://extension.psu.edu/hows-your-forage-quality-this-year
+
+    domains:
+      - D19
+      - D20
+      - D22
+
+    verified_sections:
+      - title: Comparison of nutrient content for generic grass pasture and hay
+        locator: Table 1
+
+    verification_status: partially_reviewed
+    access_status: publicly_accessible
+    redistribution_status: not_assessed
+
+    notes: >
+      Provides published examples of nutrient
+      concentrations expressed on as-fed and
+      dry matter bases.
+
+  - id: REF-0005
+    type: extension_publication
+    title: Determining Forage Dry Matter
+    publisher: Penn State University Extension
+    url: https://extension.psu.edu/determining-forage-dry-matter
+
+    domains:
+      - D19
+      - D20
+      - D22
+
+    verified_sections:
+      - title: Determining Forage Dry Matter
+        locator: Video transcript
+
+    verification_status: partially_reviewed
+    access_status: publicly_accessible
+    redistribution_status: not_assessed
+
+    notes: >
+      Explains dry matter and moisture relationships,
+      feed mass adjustments and the importance of
+      consistent nutrient reporting bases.

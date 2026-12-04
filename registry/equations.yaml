@@ -746,3 +746,221 @@ equations:
       - Measurement uncertainty is not modelled.
 
     scientific_status: source_reviewed
+
+
+
+  - id: EQ-D20-0014
+    name: As-Fed to Dry Matter Concentration
+    domain_id: D20
+    reference_ids: [REF-0004, REF-0005]
+    reference_locator: "REF-0004, Table 1"
+
+    expression: "concentration * 100 / dry_matter_percent"
+
+    inputs:
+      - name: concentration
+        quantity: concentration_per_unit_feed_mass
+        unit: any_consistent_mass_based_concentration_unit
+        minimum: 0
+
+      - name: dry_matter_percent
+        quantity: mass_percentage
+        unit: percent
+        constraint: strictly_positive
+        maximum: 100
+
+    output:
+      name: dry_matter_concentration
+      unit: same_as_input_concentration
+      minimum: 0
+
+    constraints:
+      - dry_matter_percent > 0
+
+    applicability:
+      species_dependent: false
+      material: feed_sample
+
+    assumptions:
+      - The measured constituent is conserved.
+      - The concentration is expressed per unit feed mass.
+
+    limitations:
+      - Not applicable to moisture concentration itself.
+      - Does not account for processing losses.
+      - Does not verify constituent-specific physical limits.
+      - Measurement uncertainty is not modelled.
+
+    scientific_status: source_reviewed
+
+  - id: EQ-D20-0015
+    name: Dry Matter to As-Fed Concentration
+    domain_id: D20
+    reference_ids: [REF-0004, REF-0005]
+    reference_locator: "REF-0004, Table 1"
+
+    expression: "concentration * dry_matter_percent / 100"
+
+    inputs:
+      - name: concentration
+        quantity: concentration_per_unit_feed_mass
+        unit: any_consistent_mass_based_concentration_unit
+        minimum: 0
+
+      - name: dry_matter_percent
+        quantity: mass_percentage
+        unit: percent
+        minimum: 0
+        maximum: 100
+
+    output:
+      name: as_fed_concentration
+      unit: same_as_input_concentration
+      minimum: 0
+
+    applicability:
+      species_dependent: false
+      material: feed_sample
+
+    assumptions:
+      - The measured constituent is conserved.
+      - Only water content changes.
+
+    limitations:
+      - Not applicable to moisture concentration itself.
+      - Zero target dry matter is a mathematical boundary.
+      - Processing losses are not modelled.
+
+    scientific_status: source_reviewed
+
+  - id: EQ-D20-0016
+    name: General Nutrient Basis Conversion
+    domain_id: D20
+    reference_ids: [REF-0004, REF-0005]
+
+    reference_locator: >
+      Derived from the as-fed and dry matter
+      concentration relationships.
+
+    expression: >
+      concentration * target_dry_matter_percent
+      / source_dry_matter_percent
+
+    inputs:
+      - name: concentration
+        quantity: concentration_per_unit_feed_mass
+        unit: any_consistent_mass_based_concentration_unit
+        minimum: 0
+
+      - name: source_dry_matter_percent
+        quantity: mass_percentage
+        unit: percent
+        constraint: strictly_positive
+        maximum: 100
+
+      - name: target_dry_matter_percent
+        quantity: mass_percentage
+        unit: percent
+        minimum: 0
+        maximum: 100
+
+    output:
+      name: converted_concentration
+      unit: same_as_input_concentration
+      minimum: 0
+
+    constraints:
+      - source_dry_matter_percent > 0
+
+    applicability:
+      species_dependent: false
+      material: feed_sample
+
+    assumptions:
+      - The constituent concentration per unit dry matter is constant.
+      - Only water content changes.
+
+    limitations:
+      - Does not model nutrient degradation.
+      - Does not model processing losses.
+      - Not applicable to moisture concentration itself.
+
+    scientific_status: source_reviewed
+
+  - id: EQ-D20-0017
+    name: Dry Matter Mass
+    domain_id: D20
+    reference_ids: [REF-0005]
+    reference_locator: Video transcript
+
+    expression: "feed_mass * dry_matter_percent / 100"
+
+    inputs:
+      - name: feed_mass
+        quantity: mass
+        unit: any_consistent_mass_unit
+        minimum: 0
+
+      - name: dry_matter_percent
+        quantity: mass_percentage
+        unit: percent
+        minimum: 0
+        maximum: 100
+
+    output:
+      name: dry_matter_mass
+      unit: same_as_input_mass
+      minimum: 0
+
+    applicability:
+      species_dependent: false
+      material: feed_sample
+
+    assumptions:
+      - Dry matter percentage represents the feed material.
+
+    limitations:
+      - Measurement uncertainty is not modelled.
+
+    scientific_status: source_reviewed
+
+  - id: EQ-D20-0018
+    name: As-Fed Mass
+    domain_id: D20
+    reference_ids: [REF-0005]
+    reference_locator: Video transcript
+
+    expression: "dry_mass * 100 / dry_matter_percent"
+
+    inputs:
+      - name: dry_mass
+        quantity: mass
+        unit: any_consistent_mass_unit
+        minimum: 0
+
+      - name: dry_matter_percent
+        quantity: mass_percentage
+        unit: percent
+        constraint: strictly_positive
+        maximum: 100
+
+    output:
+      name: as_fed_mass
+      unit: same_as_input_mass
+      minimum: 0
+
+    constraints:
+      - dry_matter_percent > 0
+
+    applicability:
+      species_dependent: false
+      material: feed_sample
+
+    assumptions:
+      - Dry matter percentage represents the target feed.
+
+    limitations:
+      - Undefined at zero dry matter percentage.
+      - Measurement uncertainty is not modelled.
+
+    scientific_status: source_reviewed

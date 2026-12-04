@@ -6,13 +6,18 @@ import pytest
 import yaml
 
 from anscipy.feeds import (
+    as_fed_mass,
+    as_fed_to_dry_matter,
     ash_content,
     ash_content_from_crucible,
+    convert_nutrient_basis,
     crude_fibre,
     crude_fibre_from_crucible,
     crude_protein,
     dry_matter,
     dry_matter_from_dish,
+    dry_matter_mass,
+    dry_matter_to_as_fed,
     ether_extract,
     ether_extract_from_flask,
     moisture_content,
@@ -38,6 +43,11 @@ FUNCTIONS = {
     "FN-D20-0011": crude_fibre_from_crucible,
     "FN-D20-0012": nitrogen_free_extract,
     "FN-D20-0013": total_carbohydrate,
+    "FN-D20-0014": as_fed_to_dry_matter,
+    "FN-D20-0015": dry_matter_to_as_fed,
+    "FN-D20-0016": convert_nutrient_basis,
+    "FN-D20-0017": dry_matter_mass,
+    "FN-D20-0018": as_fed_mass,
 }
 
 
@@ -54,7 +64,7 @@ def load_benchmarks():
         function_id = record["function_id"]
 
         if function_id not in FUNCTIONS:
-            continue
+            raise ValueError(f"No benchmark function registered for {function_id}.")
 
         function = FUNCTIONS[function_id]
         tolerance = float(record["absolute_tolerance"])

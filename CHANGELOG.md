@@ -57,3 +57,16 @@ All notable changes to AnSciPy will be documented in this file.
 - Carbohydrate and organic matter identity tests.
 - Reporting basis consistency tests.
 - Validation of inconsistent proximate compositions.
+- Dedicated nutrient basis conversion module.
+- As-fed to dry matter concentration conversion.
+- Dry matter to as-fed concentration conversion.
+- General nutrient reporting basis conversion.
+- Dry matter and as-fed mass calculations.
+- Five scientific equation and function specifications.
+- Twenty-five synthetic analytical benchmarks.
+- Nutrient concentration round-trip tests.
+- Feed mass conservation tests.
+- Constituent conservation tests.
+- Numerical overflow and boundary tests.
+- Strict detection of unmapped benchmark functions.
+- Nutrient basis conversion documentation and examples.
