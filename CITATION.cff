@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+
+message: "If you use AnSciPy in your research, please cite this software."
+
+title: "AnSciPy: Scientific Computing for Animal Science"
+
+type: software
+
+authors:
+  - family-names: Oyelayo
+    given-names: Seye Daniel
+
+version: "0.1.0.dev0"
+
+license: BSD-3-Clause
+
+abstract: >
+  AnSciPy is an open-source Python library designed to provide
+  scientifically grounded computational tools for Animal Science,
+  including animal nutrition, feed science, biochemistry, genetics,
+  physiology, reproduction, production, welfare, sustainability,
+  and experimental research.
+
+keywords:
+  - Animal Science
+  - Animal Nutrition
+  - Scientific Computing
+  - Feed Science
+  - Animal Genetics
+  - Livestock Production
+  - Agricultural Research
+  - Python
