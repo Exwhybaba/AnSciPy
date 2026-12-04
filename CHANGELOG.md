@@ -18,3 +18,10 @@ All notable changes to AnSciPy will be documented in this file.
 - Academic citation metadata.
 - Initial contribution guidelines.
 - Community code of conduct.
+- Shared scientific measurement system using Pint.
+- Custom scientific exception hierarchy.
+- Scalar scientific input validation.
+- Referenced physical constants and conversion factors.
+- Scientific measurement and concentration conversions.
+- Automated boundary and round-trip conversion tests.
+- Statement and branch coverage reporting.

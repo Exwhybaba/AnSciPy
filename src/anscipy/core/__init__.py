@@ -1,5 +1,14 @@
 """Core scientific computing infrastructure for AnSciPy."""
 
+from anscipy.core.conversions import (
+    convert_units,
+    percentage_to_ppm,
+    percentage_to_proportion,
+    ppm_to_percentage,
+    ppm_to_proportion,
+    proportion_to_percentage,
+    proportion_to_ppm,
+)
 from anscipy.core.exceptions import (
     AnSciPyError,
     ModelApplicabilityError,
@@ -31,4 +40,11 @@ __all__ = [
     "validate_range",
     "validate_percentage",
     "validate_proportion",
+    "convert_units",
+    "percentage_to_proportion",
+    "proportion_to_percentage",
+    "proportion_to_ppm",
+    "ppm_to_proportion",
+    "percentage_to_ppm",
+    "ppm_to_percentage",
 ]
