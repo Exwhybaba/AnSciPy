@@ -1,0 +1,53 @@
+
+schema_version: "1.0"
+
+project: AnSciPy
+
+functions:
+  - id: FN-D20-0001
+    name: dry_matter
+    module: anscipy.feeds.proximate
+    domain_id: D20
+    equation_ids:
+      - EQ-D20-0001
+
+    parameters:
+      - original_mass
+      - dry_mass
+
+    return_type: float
+    return_unit: percent
+    implementation_status: planned
+    validation_status: pending
+
+  - id: FN-D20-0002
+    name: moisture_content
+    module: anscipy.feeds.proximate
+    domain_id: D20
+    equation_ids:
+      - EQ-D20-0002
+
+    parameters:
+      - dry_matter_percent
+
+    return_type: float
+    return_unit: percent
+    implementation_status: planned
+    validation_status: pending
+
+  - id: FN-D20-0003
+    name: dry_matter_from_dish
+    module: anscipy.feeds.proximate
+    domain_id: D20
+    equation_ids:
+      - EQ-D20-0003
+
+    parameters:
+      - dish_mass
+      - dish_original_mass
+      - dish_dry_mass
+
+    return_type: float
+    return_unit: percent
+    implementation_status: planned
+    validation_status: pending

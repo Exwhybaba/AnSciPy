@@ -1,0 +1,144 @@
+
+schema_version: "1.0"
+
+project: AnSciPy
+
+equations:
+  - id: EQ-D20-0001
+    name: Dry Matter Percentage
+    domain_id: D20
+
+    reference_ids:
+      - REF-0001
+
+    reference_locator: "Dry Matter, page 84, section 7"
+
+    expression: "(dry_mass / original_mass) * 100"
+
+    derivation: >
+      Derived from the laboratory dish equation after
+      subtracting the empty dish mass from both measurements.
+
+    inputs:
+      - name: original_mass
+        quantity: mass
+        unit: any_consistent_mass_unit
+        constraint: strictly_positive
+
+      - name: dry_mass
+        quantity: mass
+        unit: any_consistent_mass_unit
+        constraint: non_negative
+
+    output:
+      name: dry_matter
+      unit: percent
+      minimum: 0
+      maximum: 100
+
+    constraints:
+      - "dry_mass <= original_mass"
+
+    applicability:
+      species_dependent: false
+      material: feed_sample
+
+    assumptions:
+      - Both masses represent the same sample.
+      - Both masses use the same measurement unit.
+      - An appropriate drying procedure has been applied.
+
+    limitations:
+      - Drying may remove volatile compounds other than water.
+      - The calculation does not verify laboratory methodology.
+
+    scientific_status: source_reviewed
+
+  - id: EQ-D20-0002
+    name: Apparent Moisture Percentage
+    domain_id: D20
+
+    reference_ids:
+      - REF-0001
+
+    reference_locator: "Dry Matter, page 85"
+
+    expression: "100 - dry_matter"
+
+    inputs:
+      - name: dry_matter
+        quantity: mass_percentage
+        unit: percent
+        minimum: 0
+        maximum: 100
+
+    output:
+      name: moisture_content
+      unit: percent
+      minimum: 0
+      maximum: 100
+
+    applicability:
+      species_dependent: false
+      material: feed_sample
+
+    assumptions:
+      - Dry matter is expressed on the original sample basis.
+
+    limitations:
+      - Loss on drying may include non-water volatile compounds.
+
+    scientific_status: source_reviewed
+
+  - id: EQ-D20-0003
+    name: Dry Matter from Laboratory Dish Measurements
+    domain_id: D20
+
+    reference_ids:
+      - REF-0001
+
+    reference_locator: "Dry Matter, page 84, section 7"
+
+    expression: >
+      ((dish_dry_mass - dish_mass) /
+      (dish_original_mass - dish_mass)) * 100
+
+    inputs:
+      - name: dish_mass
+        quantity: mass
+        unit: any_consistent_mass_unit
+        constraint: strictly_positive
+
+      - name: dish_original_mass
+        quantity: mass
+        unit: any_consistent_mass_unit
+
+      - name: dish_dry_mass
+        quantity: mass
+        unit: any_consistent_mass_unit
+
+    output:
+      name: dry_matter
+      unit: percent
+      minimum: 0
+      maximum: 100
+
+    constraints:
+      - "dish_original_mass > dish_mass"
+      - "dish_dry_mass >= dish_mass"
+      - "dish_dry_mass <= dish_original_mass"
+
+    applicability:
+      species_dependent: false
+      material: feed_sample
+
+    assumptions:
+      - All measurements use the same dish assembly.
+      - All masses use the same measurement unit.
+      - The dish mass remains unchanged during drying.
+
+    limitations:
+      - Measurement uncertainty is not modelled.
+      - Laboratory method suitability must be established.
+
+    scientific_status: source_reviewed

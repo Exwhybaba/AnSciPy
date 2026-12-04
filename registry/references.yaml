@@ -1,0 +1,35 @@
+
+schema_version: "1.0"
+
+project: AnSciPy
+
+references:
+  - id: REF-0001
+    type: technical_manual
+    title: Quality Assurance for Animal Feed Analysis Laboratories
+    publisher: Food and Agriculture Organization of the United Nations
+    year: 2011
+    series: FAO Animal Production and Health Manual
+    number: 14
+    isbn: "978-92-5-107050-5"
+    url: https://www.fao.org/4/i2441e/i2441e00.pdf
+
+    domains:
+      - D02
+      - D20
+
+    verified_sections:
+      - title: Dry Matter
+        pages: "83-85"
+        calculation_pages: "84-85"
+
+    verification_status: partially_reviewed
+
+    access_status: publicly_accessible
+
+    redistribution_status: not_assessed
+
+    notes: >
+      Provides laboratory analytical procedures and calculations
+      for animal feed analysis. Individual methods must be
+      reviewed before implementation.

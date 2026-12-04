@@ -1,0 +1,89 @@
+
+schema_version: "1.0"
+
+project: AnSciPy
+
+validations:
+  - id: VAL-D20-0001
+    function_id: FN-D20-0001
+    equation_id: EQ-D20-0001
+    validation_type: analytical_benchmark
+    status: pending
+    data_origin: synthetic
+
+    cases:
+      - name: typical_feed_sample
+        inputs:
+          original_mass: 100
+          dry_mass: 88
+        expected: 88.0
+
+      - name: completely_dry_sample
+        inputs:
+          original_mass: 100
+          dry_mass: 100
+        expected: 100.0
+
+      - name: zero_dry_residue
+        inputs:
+          original_mass: 100
+          dry_mass: 0
+        expected: 0.0
+
+    absolute_tolerance: 1.0e-10
+
+  - id: VAL-D20-0002
+    function_id: FN-D20-0002
+    equation_id: EQ-D20-0002
+    validation_type: analytical_benchmark
+    status: pending
+    data_origin: synthetic
+
+    cases:
+      - name: typical_feed_moisture
+        inputs:
+          dry_matter_percent: 88
+        expected: 12.0
+
+      - name: completely_dry_sample
+        inputs:
+          dry_matter_percent: 100
+        expected: 0.0
+
+      - name: zero_dry_matter
+        inputs:
+          dry_matter_percent: 0
+        expected: 100.0
+
+    absolute_tolerance: 1.0e-10
+
+  - id: VAL-D20-0003
+    function_id: FN-D20-0003
+    equation_id: EQ-D20-0003
+    validation_type: analytical_benchmark
+    status: pending
+    data_origin: synthetic
+
+    cases:
+      - name: laboratory_feed_sample
+        inputs:
+          dish_mass: 30
+          dish_original_mass: 35
+          dish_dry_mass: 34.4
+        expected: 88.0
+
+      - name: completely_dry_sample
+        inputs:
+          dish_mass: 30
+          dish_original_mass: 35
+          dish_dry_mass: 35
+        expected: 100.0
+
+      - name: zero_dry_residue
+        inputs:
+          dish_mass: 30
+          dish_original_mass: 35
+          dish_dry_mass: 30
+        expected: 0.0
+
+    absolute_tolerance: 1.0e-10
