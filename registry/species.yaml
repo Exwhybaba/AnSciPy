@@ -1,0 +1,182 @@
+
+schema_version: "1.0"
+
+project: AnSciPy
+
+taxonomy_status: preliminary
+
+species:
+  - id: SP-0001
+    common_name: Cattle
+    scientific_name: Bos taurus
+    taxonomic_class: Mammalia
+    digestive_group: ruminant
+    tags: [livestock, dairy, meat]
+
+  - id: SP-0002
+    common_name: Sheep
+    scientific_name: Ovis aries
+    taxonomic_class: Mammalia
+    digestive_group: ruminant
+    tags: [livestock, meat, dairy, fibre]
+
+  - id: SP-0003
+    common_name: Goat
+    scientific_name: Capra hircus
+    taxonomic_class: Mammalia
+    digestive_group: ruminant
+    tags: [livestock, meat, dairy, fibre]
+
+  - id: SP-0004
+    common_name: Water buffalo
+    scientific_name: Bubalus bubalis
+    taxonomic_class: Mammalia
+    digestive_group: ruminant
+    tags: [livestock, dairy, meat, draught]
+
+  - id: SP-0005
+    common_name: Pig
+    scientific_name: Sus scrofa domesticus
+    taxonomic_class: Mammalia
+    digestive_group: monogastric
+    tags: [livestock, meat]
+
+  - id: SP-0006
+    common_name: Horse
+    scientific_name: Equus caballus
+    taxonomic_class: Mammalia
+    digestive_group: hindgut_fermenter
+    tags: [equine, working, companion]
+
+  - id: SP-0007
+    common_name: Donkey
+    scientific_name: Equus asinus
+    taxonomic_class: Mammalia
+    digestive_group: hindgut_fermenter
+    tags: [equine, working]
+
+  - id: SP-0008
+    common_name: Rabbit
+    scientific_name: Oryctolagus cuniculus
+    taxonomic_class: Mammalia
+    digestive_group: hindgut_fermenter
+    tags: [livestock, meat, laboratory, companion]
+
+  - id: SP-0009
+    common_name: Dromedary camel
+    scientific_name: Camelus dromedarius
+    taxonomic_class: Mammalia
+    digestive_group: camelid_foregut_fermenter
+    tags: [livestock, dairy, meat, working]
+
+  - id: SP-0010
+    common_name: Chicken
+    scientific_name: Gallus gallus domesticus
+    taxonomic_class: Aves
+    digestive_group: avian
+    tags: [poultry, meat, eggs]
+
+  - id: SP-0011
+    common_name: Turkey
+    scientific_name: Meleagris gallopavo
+    taxonomic_class: Aves
+    digestive_group: avian
+    tags: [poultry, meat]
+
+  - id: SP-0012
+    common_name: Japanese quail
+    scientific_name: Coturnix japonica
+    taxonomic_class: Aves
+    digestive_group: avian
+    tags: [poultry, meat, eggs, laboratory]
+
+  - id: SP-0013
+    common_name: Mallard-derived domestic duck
+    scientific_name: Anas platyrhynchos domesticus
+    taxonomic_class: Aves
+    digestive_group: avian
+    tags: [poultry, meat, eggs]
+
+  - id: SP-0014
+    common_name: Greylag-derived domestic goose
+    scientific_name: Anser anser domesticus
+    taxonomic_class: Aves
+    digestive_group: avian
+    tags: [poultry, meat, eggs]
+
+  - id: SP-0015
+    common_name: Helmeted guinea fowl
+    scientific_name: Numida meleagris
+    taxonomic_class: Aves
+    digestive_group: avian
+    tags: [poultry, meat, eggs]
+
+  - id: SP-0016
+    common_name: African catfish
+    scientific_name: Clarias gariepinus
+    taxonomic_class: Actinopterygii
+    digestive_group: fish
+    tags: [aquaculture, meat]
+
+  - id: SP-0017
+    common_name: Nile tilapia
+    scientific_name: Oreochromis niloticus
+    taxonomic_class: Actinopterygii
+    digestive_group: fish
+    tags: [aquaculture, meat]
+
+  - id: SP-0018
+    common_name: Common carp
+    scientific_name: Cyprinus carpio
+    taxonomic_class: Actinopterygii
+    digestive_group: fish
+    tags: [aquaculture, meat]
+
+  - id: SP-0019
+    common_name: Rainbow trout
+    scientific_name: Oncorhynchus mykiss
+    taxonomic_class: Actinopterygii
+    digestive_group: fish
+    tags: [aquaculture, meat]
+
+  - id: SP-0020
+    common_name: Pacific white shrimp
+    scientific_name: Litopenaeus vannamei
+    taxonomic_class: Malacostraca
+    digestive_group: crustacean
+    tags: [aquaculture, seafood]
+
+  - id: SP-0021
+    common_name: Laboratory rat
+    scientific_name: Rattus norvegicus
+    taxonomic_class: Mammalia
+    digestive_group: monogastric
+    tags: [laboratory, biomedical_research]
+
+  - id: SP-0022
+    common_name: Laboratory mouse
+    scientific_name: Mus musculus
+    taxonomic_class: Mammalia
+    digestive_group: monogastric
+    tags: [laboratory, biomedical_research]
+
+  - id: SP-0023
+    common_name: Dog
+    scientific_name: Canis lupus familiaris
+    taxonomic_class: Mammalia
+    digestive_group: monogastric
+    tags: [companion, working]
+
+  - id: SP-0024
+    common_name: Cat
+    scientific_name: Felis catus
+    taxonomic_class: Mammalia
+    digestive_group: monogastric
+    tags: [companion]
+
+  - id: SP-0025
+    common_name: Black soldier fly
+    scientific_name: Hermetia illucens
+    taxonomic_class: Insecta
+    digestive_group: insect
+    tags: [alternative_feed, waste_bioconversion]

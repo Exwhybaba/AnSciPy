@@ -1,0 +1,125 @@
+
+schema_version: "1.0"
+
+project: AnSciPy
+
+domains:
+  - id: D01
+    name: Scientific Units and Measurements
+    module: core
+
+  - id: D02
+    name: Animal Chemistry and Laboratory Analysis
+    module: analytical
+
+  - id: D03
+    name: Biostatistics and Experimental Design
+    module: research
+
+  - id: D04
+    name: Mathematical and Biological Modelling
+    module: modelling
+
+  - id: D05
+    name: Animal Biochemistry and Metabolism
+    module: biochemistry
+
+  - id: D06
+    name: Cellular and Molecular Biology
+    module: cellbiology
+
+  - id: D07
+    name: Animal Genetics and Genomics
+    module: genetics
+
+  - id: D08
+    name: Animal Microbiology
+    module: microbiology
+
+  - id: D09
+    name: Animal Immunology
+    module: immunology
+
+  - id: D10
+    name: Animal Endocrinology
+    module: endocrinology
+
+  - id: D11
+    name: Animal Anatomy and Morphometry
+    module: anatomy
+
+  - id: D12
+    name: Animal Physiology
+    module: physiology
+
+  - id: D13
+    name: Animal Reproduction
+    module: reproduction
+
+  - id: D14
+    name: Animal Growth and Development
+    module: growth
+
+  - id: D15
+    name: Animal Behaviour and Ethology
+    module: behaviour
+
+  - id: D16
+    name: Animal Welfare
+    module: welfare
+
+  - id: D17
+    name: Animal Health and Epidemiology
+    module: health
+
+  - id: D18
+    name: Animal Toxicology
+    module: toxicology
+
+  - id: D19
+    name: Animal Nutrition and Bioenergetics
+    module: nutrition
+
+  - id: D20
+    name: Feed Chemistry and Evaluation
+    module: feeds
+
+  - id: D21
+    name: Feed Formulation and Optimisation
+    module: formulation
+
+  - id: D22
+    name: Pasture, Forage and Range Science
+    module: forage
+
+  - id: D23
+    name: Animal Breeding and Improvement
+    module: breeding
+
+  - id: D24
+    name: Animal Production and Management
+    module: production
+
+  - id: D25
+    name: Animal Products and Processing
+    module: products
+
+  - id: D26
+    name: Animal Housing and Bioclimatology
+    module: environment
+
+  - id: D27
+    name: Livestock Economics
+    module: economics
+
+  - id: D28
+    name: Environmental Sustainability
+    module: sustainability
+
+  - id: D29
+    name: Animal Ecology and Biodiversity
+    module: ecology
+
+  - id: D30
+    name: Precision Animal Science and AI
+    module: precision
