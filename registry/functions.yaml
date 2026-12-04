@@ -302,3 +302,88 @@ functions:
     return_unit: same_as_input_mass
     implementation_status: implemented
     validation_status: analytical_benchmarks_passed
+
+
+
+  - id: FN-D20-0019
+    name: neutral_detergent_fibre
+    module: anscipy.feeds.fibre
+    domain_id: D20
+    equation_ids: [EQ-D20-0019]
+    parameters:
+      - sample_mass
+      - corrected_residue_mass
+    return_type: float
+    return_unit: percent
+    implementation_status: implemented
+    validation_status: analytical_benchmarks_passed
+
+  - id: FN-D20-0020
+    name: acid_detergent_fibre
+    module: anscipy.feeds.fibre
+    domain_id: D20
+    equation_ids: [EQ-D20-0020]
+    parameters:
+      - sample_mass
+      - corrected_residue_mass
+    return_type: float
+    return_unit: percent
+    implementation_status: implemented
+    validation_status: analytical_benchmarks_passed
+
+  - id: FN-D20-0021
+    name: acid_detergent_lignin
+    module: anscipy.feeds.fibre
+    domain_id: D20
+    equation_ids: [EQ-D20-0021]
+    parameters:
+      - sample_mass
+      - dry_residue_mass
+      - ash_mass
+    return_type: float
+    return_unit: percent
+    implementation_status: implemented
+    validation_status: analytical_benchmarks_passed
+
+  - id: FN-D20-0022
+    name: hemicellulose
+    module: anscipy.feeds.fibre
+    domain_id: D20
+    equation_ids: [EQ-D20-0022]
+    parameters:
+      - ndf_percent
+      - adf_percent
+    return_type: float
+    return_unit: percent
+    implementation_status: implemented
+    validation_status: analytical_benchmarks_passed
+
+  - id: FN-D20-0023
+    name: cellulose
+    module: anscipy.feeds.fibre
+    domain_id: D20
+    equation_ids: [EQ-D20-0023]
+    parameters:
+      - adf_percent
+      - adl_percent
+    return_type: float
+    return_unit: percent
+    implementation_status: implemented
+    validation_status: analytical_benchmarks_passed
+
+  - id: FN-D20-0024
+    name: non_fibre_carbohydrate
+    module: anscipy.feeds.fibre
+    domain_id: D20
+    equation_ids: [EQ-D20-0024]
+    parameters:
+      - dry_matter_percent
+      - crude_protein_percent
+      - ether_extract_percent
+      - ash_percent
+      - ndf_percent
+      - ndicp_percent
+    return_type: float
+    return_unit: percent
+    implementation_status: implemented
+    validation_status: analytical_benchmarks_passed

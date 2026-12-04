@@ -6,10 +6,13 @@ import pytest
 import yaml
 
 from anscipy.feeds import (
+    acid_detergent_fibre,
+    acid_detergent_lignin,
     as_fed_mass,
     as_fed_to_dry_matter,
     ash_content,
     ash_content_from_crucible,
+    cellulose,
     convert_nutrient_basis,
     crude_fibre,
     crude_fibre_from_crucible,
@@ -20,8 +23,11 @@ from anscipy.feeds import (
     dry_matter_to_as_fed,
     ether_extract,
     ether_extract_from_flask,
+    hemicellulose,
     moisture_content,
+    neutral_detergent_fibre,
     nitrogen_free_extract,
+    non_fibre_carbohydrate,
     organic_matter,
     total_carbohydrate,
 )
@@ -48,6 +54,12 @@ FUNCTIONS = {
     "FN-D20-0016": convert_nutrient_basis,
     "FN-D20-0017": dry_matter_mass,
     "FN-D20-0018": as_fed_mass,
+    "FN-D20-0019": neutral_detergent_fibre,
+    "FN-D20-0020": acid_detergent_fibre,
+    "FN-D20-0021": acid_detergent_lignin,
+    "FN-D20-0022": hemicellulose,
+    "FN-D20-0023": cellulose,
+    "FN-D20-0024": non_fibre_carbohydrate,
 }
 
 

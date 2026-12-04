@@ -70,104 +70,169 @@ Contribution guidelines will be introduced as the project develops.
 AnSciPy currently provides foundational scientific computing
 utilities and initial feed proximate analysis functions.
 
-### Feed Chemistry
+    ### Feed Chemistry
+
+    ```python
+    from anscipy.feeds import (
+        dry_matter,
+        moisture_content,
+        dry_matter_from_dish,
+    )
+
+    # Calculate dry matter percentage
+    dm = dry_matter(100, 88)
+    print(dm)  # 88.0
+
+    # Calculate apparent moisture percentage
+    moisture = moisture_content(dm)
+    print(moisture)  # 12.0
+
+    # Calculate dry matter from laboratory measurements
+    dm_lab = dry_matter_from_dish(
+        dish_mass=30,
+        dish_original_mass=35,
+        dish_dry_mass=34.4,
+    )
+
+    print(round(dm_lab, 2))  # 88.0
+    ```
+
+    ### Scientific Unit Conversion
+
+    ```python
+    from anscipy.core import convert_units
+
+    energy = convert_units(
+        3200,
+        "kilocalorie/kg",
+        "megajoule/kg",
+    )
+
+    print(energy)  # 13.3888
+    ```
+
+    ## Scientific Validation
+
+    AnSciPy maintains a structured scientific knowledge registry
+    connecting computational functions to scientific equations,
+    references, assumptions, limitations and benchmark cases.
+
+    The project currently uses:
+
+    - Automated unit tests
+    - Analytical benchmark tests
+    - Boundary condition tests
+    - Mathematical consistency tests
+    - Documentation tests
+    - Statement and branch coverage analysis
+
+    Passing computational benchmarks does not replace independent
+    experimental validation or scientific peer review.
+
+
+    ### Nutrient basis conversions
+
+    AnSciPy supports nutrient concentration and feed mass
+    conversions between as-fed and dry matter reporting bases.
+
+    ```python
+    from anscipy.feeds import (
+        as_fed_mass,
+        as_fed_to_dry_matter,
+        convert_nutrient_basis,
+        dry_matter_mass,
+        dry_matter_to_as_fed,
+    )
+
+    # Convert as-fed crude protein to dry matter basis.
+    as_fed_to_dry_matter(20, 80)
+    # 25.0
+
+    # Convert dry matter crude protein to as-fed basis.
+    dry_matter_to_as_fed(25, 80)
+    # 20.0
+
+    # Standardise a nutrient to another moisture basis.
+    convert_nutrient_basis(20, 80, 90)
+    # 22.5
+
+    # Calculate dry matter in 100 kg of fresh feed.
+    dry_matter_mass(100, 70)
+    # 70.0
+
+    # Calculate fresh feed required for 70 kg of dry matter.
+    as_fed_mass(70, 70)
+    # 100.0
+    ```
+
+    Concentration and mass units are preserved. These calculations
+    assume that the measured constituent is conserved and that
+    only water content changes.
+
+
+### Detergent fibre analysis
+
+AnSciPy provides functions for calculating detergent
+fibre fractions and estimating non-fibre carbohydrates.
 
 ```python
 from anscipy.feeds import (
-    dry_matter,
-    moisture_content,
-    dry_matter_from_dish,
+    neutral_detergent_fibre,
+    acid_detergent_fibre,
+    acid_detergent_lignin,
+    hemicellulose,
+    cellulose,
+    non_fibre_carbohydrate,
 )
 
-# Calculate dry matter percentage
-dm = dry_matter(100, 88)
-print(dm)  # 88.0
+# Calculate fibre fractions from laboratory measurements.
+ndf = neutral_detergent_fibre(1.0, 0.60)
+adf = acid_detergent_fibre(1.0, 0.35)
+adl = acid_detergent_lignin(1.0, 0.08, 0.02)
 
-# Calculate apparent moisture percentage
-moisture = moisture_content(dm)
-print(moisture)  # 12.0
+# Estimate fibre components by difference.
+hemi = hemicellulose(ndf, adf)
+cell = cellulose(adf, adl)
 
-# Calculate dry matter from laboratory measurements
-dm_lab = dry_matter_from_dish(
-    dish_mass=30,
-    dish_original_mass=35,
-    dish_dry_mass=34.4,
+# Estimate protein-corrected non-fibre carbohydrate.
+nfc = non_fibre_carbohydrate(
+    dry_matter_percent=100,
+    crude_protein_percent=12,
+    ether_extract_percent=3,
+    ash_percent=8,
+    ndf_percent=ndf,
+    ndicp_percent=2,
 )
 
-print(round(dm_lab, 2))  # 88.0
+print(f"NDF: {ndf:.2f}%")
+print(f"ADF: {adf:.2f}%")
+print(f"ADL: {adl:.2f}%")
+print(f"Hemicellulose: {hemi:.2f}%")
+print(f"Cellulose: {cell:.2f}%")
+print(f"NFC: {nfc:.2f}%")
 ```
 
-### Scientific Unit Conversion
+Expected output:
 
-```python
-from anscipy.core import convert_units
-
-energy = convert_units(
-    3200,
-    "kilocalorie/kg",
-    "megajoule/kg",
-)
-
-print(energy)  # 13.3888
+```text
+NDF: 60.00%
+ADF: 35.00%
+ADL: 6.00%
+Hemicellulose: 25.00%
+Cellulose: 29.00%
+NFC: 19.00%
 ```
 
-## Scientific Validation
+All composition measurements must use a consistent
+reporting basis.
 
-AnSciPy maintains a structured scientific knowledge registry
-connecting computational functions to scientific equations,
-references, assumptions, limitations and benchmark cases.
+Fibre component estimates require compatible analytical
+methods and appropriate residue corrections.
 
-The project currently uses:
+NFC is estimated by difference and is not a direct
+measurement of carbohydrate composition or digestibility.
 
-- Automated unit tests
-- Analytical benchmark tests
-- Boundary condition tests
-- Mathematical consistency tests
-- Documentation tests
-- Statement and branch coverage analysis
-
-Passing computational benchmarks does not replace independent
-experimental validation or scientific peer review.
-
-
-### Nutrient basis conversions
-
-AnSciPy supports nutrient concentration and feed mass
-conversions between as-fed and dry matter reporting bases.
-
-```python
-from anscipy.feeds import (
-    as_fed_mass,
-    as_fed_to_dry_matter,
-    convert_nutrient_basis,
-    dry_matter_mass,
-    dry_matter_to_as_fed,
-)
-
-# Convert as-fed crude protein to dry matter basis.
-as_fed_to_dry_matter(20, 80)
-# 25.0
-
-# Convert dry matter crude protein to as-fed basis.
-dry_matter_to_as_fed(25, 80)
-# 20.0
-
-# Standardise a nutrient to another moisture basis.
-convert_nutrient_basis(20, 80, 90)
-# 22.5
-
-# Calculate dry matter in 100 kg of fresh feed.
-dry_matter_mass(100, 70)
-# 70.0
-
-# Calculate fresh feed required for 70 kg of dry matter.
-as_fed_mass(70, 70)
-# 100.0
-```
-
-Concentration and mass units are preserved. These calculations
-assume that the measured constituent is conserved and that
-only water content changes.
+The examples use synthetic measurements for demonstration.
 
 
 

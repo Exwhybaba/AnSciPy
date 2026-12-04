@@ -70,3 +70,21 @@ All notable changes to AnSciPy will be documented in this file.
 - Numerical overflow and boundary tests.
 - Strict detection of unmapped benchmark functions.
 - Nutrient basis conversion documentation and examples.
+
+- Added a dedicated detergent fibre analysis module.
+- Added neutral detergent fibre (NDF) calculations.
+- Added acid detergent fibre (ADF) calculations.
+- Added acid detergent lignin (ADL) calculations.
+- Added hemicellulose and cellulose estimation by difference.
+- Added protein-corrected non-fibre carbohydrate estimation.
+- Registered four additional scientific references.
+- Registered six detergent fibre scientific equations.
+- Registered six scientific function specifications.
+- Added 30 synthetic analytical benchmark cases.
+- Added 232 dedicated detergent fibre tests.
+- Added fibre fraction consistency and composition balance tests.
+- Added integration tests for nutrient reporting basis conversions.
+- Added detergent fibre scientific literature review documentation.
+- Added integrated detergent fibre examples to the README.
+- Achieved 882 passing automated tests with 100% statement
+  and branch coverage.

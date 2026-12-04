@@ -964,3 +964,329 @@ equations:
       - Measurement uncertainty is not modelled.
 
     scientific_status: source_reviewed
+
+
+  - id: EQ-D20-0019
+    name: Neutral Detergent Fibre Percentage
+    domain_id: D20
+    reference_ids: [REF-0001, REF-0006, REF-0008]
+    reference_locator: "FAO, pages 101-102"
+
+    expression: "(corrected_residue_mass / sample_mass) * 100"
+
+    inputs:
+      - name: sample_mass
+        quantity: mass
+        unit: any_consistent_mass_unit
+        constraint: strictly_positive
+
+      - name: corrected_residue_mass
+        quantity: mass
+        unit: any_consistent_mass_unit
+        constraint: non_negative
+
+    output:
+      name: neutral_detergent_fibre
+      unit: percent
+      minimum: 0
+      maximum: 100
+
+    constraints:
+      - corrected_residue_mass <= sample_mass
+
+    applicability:
+      species_dependent: false
+      material: feed_sample
+
+    assumptions:
+      - All masses use consistent units.
+      - Residue mass excludes container tare.
+      - Method-specific corrections have been applied.
+
+    limitations:
+      - Does not perform laboratory extraction.
+      - Does not independently determine analytical corrections.
+      - NDF variants are not automatically interchangeable.
+      - Measurement uncertainty is not modelled.
+
+    scientific_status: pending_review
+
+  - id: EQ-D20-0020
+    name: Acid Detergent Fibre Percentage
+    domain_id: D20
+    reference_ids: [REF-0001, REF-0006]
+    reference_locator: "FAO, pages 103-105"
+
+    expression: "(corrected_residue_mass / sample_mass) * 100"
+
+    inputs:
+      - name: sample_mass
+        quantity: mass
+        unit: any_consistent_mass_unit
+        constraint: strictly_positive
+
+      - name: corrected_residue_mass
+        quantity: mass
+        unit: any_consistent_mass_unit
+        constraint: non_negative
+
+    output:
+      name: acid_detergent_fibre
+      unit: percent
+      minimum: 0
+      maximum: 100
+
+    constraints:
+      - corrected_residue_mass <= sample_mass
+
+    applicability:
+      species_dependent: false
+      material: feed_sample
+
+    assumptions:
+      - All masses use consistent units.
+      - Appropriate analytical procedures have been followed.
+      - Required residue corrections have been applied.
+
+    limitations:
+      - Does not directly measure digestibility.
+      - Does not verify analytical method suitability.
+      - Measurement uncertainty is not modelled.
+
+    scientific_status: pending_review
+
+  - id: EQ-D20-0021
+    name: Acid Detergent Lignin Percentage
+    domain_id: D20
+    reference_ids: [REF-0001, REF-0006]
+    reference_locator: "FAO, pages 103-105"
+
+    expression: >
+      ((dry_residue_mass - ash_mass) / sample_mass) * 100
+
+    inputs:
+      - name: sample_mass
+        quantity: mass
+        unit: any_consistent_mass_unit
+        constraint: strictly_positive
+
+      - name: dry_residue_mass
+        quantity: mass
+        unit: any_consistent_mass_unit
+        constraint: non_negative
+
+      - name: ash_mass
+        quantity: mass
+        unit: any_consistent_mass_unit
+        constraint: non_negative
+
+    output:
+      name: acid_detergent_lignin
+      unit: percent
+      minimum: 0
+      maximum: 100
+
+    constraints:
+      - ash_mass <= dry_residue_mass
+      - dry_residue_mass <= sample_mass
+
+    applicability:
+      species_dependent: false
+      material: feed_sample
+
+    assumptions:
+      - All masses use consistent units.
+      - Container tare has been removed.
+      - Ash originates from the same dry residue.
+      - Other required analytical corrections are applied.
+
+    limitations:
+      - Represents an operational lignin fraction.
+      - Does not necessarily recover total chemical lignin.
+      - Measurement uncertainty is not modelled.
+
+    scientific_status: pending_review
+
+  - id: EQ-D20-0022
+    name: Hemicellulose Estimation
+    domain_id: D20
+    reference_ids: [REF-0006, REF-0007]
+    reference_locator: "Detergent fibre fraction relationships"
+
+    expression: "ndf_percent - adf_percent"
+
+    inputs:
+      - name: ndf_percent
+        quantity: mass_percentage
+        unit: percent
+        minimum: 0
+        maximum: 100
+
+      - name: adf_percent
+        quantity: mass_percentage
+        unit: percent
+        minimum: 0
+        maximum: 100
+
+    output:
+      name: hemicellulose
+      unit: percent
+      minimum: 0
+      maximum: 100
+
+    constraints:
+      - adf_percent <= ndf_percent
+
+    applicability:
+      species_dependent: false
+      material: feed_sample
+
+    assumptions:
+      - Both measurements represent the same sample.
+      - Both measurements use the same reporting basis.
+      - Analytical methods and corrections are compatible.
+
+    limitations:
+      - Indirect estimate by difference.
+      - Does not directly measure hemicellulose polymers.
+      - Analytical errors may affect the result.
+
+    scientific_status: pending_review
+
+  - id: EQ-D20-0023
+    name: Cellulose Estimation
+    domain_id: D20
+    reference_ids: [REF-0006, REF-0007]
+    reference_locator: "Detergent fibre fraction relationships"
+
+    expression: "adf_percent - adl_percent"
+
+    inputs:
+      - name: adf_percent
+        quantity: mass_percentage
+        unit: percent
+        minimum: 0
+        maximum: 100
+
+      - name: adl_percent
+        quantity: mass_percentage
+        unit: percent
+        minimum: 0
+        maximum: 100
+
+    output:
+      name: cellulose
+      unit: percent
+      minimum: 0
+      maximum: 100
+
+    constraints:
+      - adl_percent <= adf_percent
+
+    applicability:
+      species_dependent: false
+      material: feed_sample
+
+    assumptions:
+      - Both measurements represent the same sample.
+      - Both measurements use the same reporting basis.
+      - Residue corrections are compatible.
+
+    limitations:
+      - Indirect estimate by difference.
+      - Does not directly measure pure cellulose.
+      - Residual ash and protein may affect the result.
+
+    scientific_status: pending_review
+
+  - id: EQ-D20-0024
+    name: Non-Fibre Carbohydrate Estimation
+    domain_id: D20
+    reference_ids: [REF-0009]
+
+    reference_locator: >
+      Chapter 2, page 14, Equation 2-4a,
+      composition component generalised to
+      the selected reporting basis.
+
+    expression: >
+      dry_matter_percent - (
+      crude_protein_percent + ether_extract_percent
+      + ash_percent + ndf_percent - ndicp_percent)
+
+    inputs:
+      - name: dry_matter_percent
+        quantity: mass_percentage
+        unit: percent
+        minimum: 0
+        maximum: 100
+
+      - name: crude_protein_percent
+        quantity: mass_percentage
+        unit: percent
+        minimum: 0
+        maximum: 100
+
+      - name: ether_extract_percent
+        quantity: mass_percentage
+        unit: percent
+        minimum: 0
+        maximum: 100
+
+      - name: ash_percent
+        quantity: mass_percentage
+        unit: percent
+        minimum: 0
+        maximum: 100
+
+      - name: ndf_percent
+        quantity: mass_percentage
+        unit: percent
+        minimum: 0
+        maximum: 100
+
+      - name: ndicp_percent
+        quantity: mass_percentage
+        unit: percent
+        minimum: 0
+        maximum: 100
+        default: 0.0
+
+    output:
+      name: non_fibre_carbohydrate
+      unit: percent
+      minimum: 0
+      maximum: 100
+
+    constraints:
+      - ndicp_percent <= ndf_percent
+      - ndicp_percent <= crude_protein_percent
+      - ndf_percent <= dry_matter_percent
+      - crude_protein_percent <= dry_matter_percent
+      - ether_extract_percent <= dry_matter_percent
+      - ash_percent <= dry_matter_percent
+      - >
+        Corrected composition must not exceed dry matter,
+        subject to a numerical tolerance of 1.0e-12
+        percentage points.
+
+    applicability:
+      species_dependent: false
+      material: feed_sample
+
+    assumptions:
+      - All inputs represent the same sample and basis.
+      - NDF excludes residual ash.
+      - NDICP has not already been removed from NDF.
+      - NDICP uses the same basis as total crude protein.
+      - Dry matter equals 100 on a dry matter basis.
+
+    limitations:
+      - Indirect carbohydrate estimate.
+      - Zero NDICP assumes no additional protein correction.
+      - Does not directly measure starch or sugars.
+      - Does not estimate digestible NFC.
+      - Specialised urea corrections are not implemented.
+      - Measurement uncertainty is not modelled.
+
+    scientific_status: pending_review

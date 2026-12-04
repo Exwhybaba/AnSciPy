@@ -46,6 +46,14 @@ references:
         pages: "98-100"
         calculation_pages: "100"
 
+      - title: Neutral Detergent Fibre - Filtration Method
+        pages: "101-102"
+        notes: Section location verified; calculation details pending review.
+
+      - title: Acid Detergent Fibre and Lignin - Filtration Method
+        pages: "103-105"
+        notes: Section location verified; calculation details pending review.
+
     verification_status: partially_reviewed
 
     access_status: publicly_accessible
@@ -154,3 +162,117 @@ references:
       Explains dry matter and moisture relationships,
       feed mass adjustments and the importance of
       consistent nutrient reporting bases.
+
+
+
+  - id: REF-0006
+    type: journal_article
+    title: >
+      Methods for Dietary Fiber, Neutral Detergent Fiber,
+      and Nonstarch Polysaccharides in Relation to
+      Animal Nutrition
+
+    authors:
+      - Van Soest, P. J.
+      - Robertson, J. B.
+      - Lewis, B. A.
+
+    year: 1991
+    journal: Journal of Dairy Science
+    volume: 74
+    pages: "3583-3597"
+    doi: "10.3168/jds.S0022-0302(91)78551-2"
+    url: https://doi.org/10.3168/jds.S0022-0302(91)78551-2
+
+    domains: [D19, D20, D22]
+
+    verification_status: pending_review
+    access_status: not_assessed
+    redistribution_status: not_assessed
+
+    notes: >
+      Foundational reference for detergent fibre
+      analytical methodology and interpretation.
+
+  - id: REF-0007
+    type: textbook
+    title: Nutritional Ecology of the Ruminant
+
+    authors:
+      - Van Soest, P. J.
+
+    year: 1994
+    edition: 2
+    publisher: Cornell University Press
+
+    domains: [D19, D20, D22]
+
+    verification_status: pending_review
+    access_status: not_assessed
+    redistribution_status: not_assessed
+
+    notes: >
+      Candidate reference for plant cell wall
+      composition, fibre fractions and ruminant
+      nutritional ecology.
+
+  - id: REF-0008
+    type: journal_article
+    title: >
+      Gravimetric Determination of Amylase-Treated
+      Neutral Detergent Fiber in Feeds with Refluxing
+      in Beakers or Crucibles: Collaborative Study
+
+    authors:
+      - Mertens, D. R.
+
+    year: 2002
+    journal: Journal of AOAC International
+    volume: 85
+    pages: "1217-1240"
+
+    domains: [D19, D20, D22]
+
+    verification_status: pending_review
+    access_status: not_assessed
+    redistribution_status: not_assessed
+
+    notes: >
+      Candidate reference for amylase-treated
+      neutral detergent fibre methodology,
+      gravimetric determination and analytical
+      reproducibility.
+
+  - id: REF-0009
+    type: scientific_report
+    title: Nutrient Requirements of Dairy Cattle
+
+    authors:
+      - National Research Council
+
+    year: 2001
+    edition: Seventh Revised Edition
+    publisher: National Academy Press
+    doi: "10.17226/9825"
+    url: https://doi.org/10.17226/9825
+
+    domains: [D19, D20, D22]
+
+    verified_sections:
+      - title: Energy
+        chapter: 2
+        pages: "14"
+        locator: Equation 2-4a
+
+    verification_status: partially_reviewed
+    access_status: publicly_accessible
+    redistribution_status: not_assessed
+
+    notes: >
+      Equation 2-4a includes a protein-corrected
+      non-fibre carbohydrate expression within
+      the truly digestible NFC model.
+
+      The initial AnSciPy implementation uses
+      only the composition estimation component,
+      not the complete digestibility model.

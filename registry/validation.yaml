@@ -136,7 +136,7 @@ validations:
     absolute_tolerance: 1.0e-10
 
 
-  
+
   - id: VAL-D20-0005
     function_id: FN-D20-0005
     equation_id: EQ-D20-0005
@@ -698,3 +698,264 @@ validations:
           dry_mass: 10
           dry_matter_percent: 5
         expected: 200.0
+
+
+
+  - id: VAL-D20-0019
+    function_id: FN-D20-0019
+    equation_id: EQ-D20-0019
+    validation_type: analytical_benchmark
+    status: passed
+    data_origin: synthetic
+    absolute_tolerance: 1.0e-10
+
+    cases:
+      - name: standard_ndf
+        inputs:
+          sample_mass: 1.0
+          corrected_residue_mass: 0.4
+        expected: 40.0
+
+      - name: high_fibre_sample
+        inputs:
+          sample_mass: 2.0
+          corrected_residue_mass: 1.5
+        expected: 75.0
+
+      - name: zero_residue
+        inputs:
+          sample_mass: 1.0
+          corrected_residue_mass: 0.0
+        expected: 0.0
+
+      - name: complete_residue_recovery
+        inputs:
+          sample_mass: 1.0
+          corrected_residue_mass: 1.0
+        expected: 100.0
+
+      - name: milligram_measurements
+        inputs:
+          sample_mass: 1000.0
+          corrected_residue_mass: 400.0
+        expected: 40.0
+
+  - id: VAL-D20-0020
+    function_id: FN-D20-0020
+    equation_id: EQ-D20-0020
+    validation_type: analytical_benchmark
+    status: passed
+    data_origin: synthetic
+    absolute_tolerance: 1.0e-10
+
+    cases:
+      - name: standard_adf
+        inputs:
+          sample_mass: 1.0
+          corrected_residue_mass: 0.25
+        expected: 25.0
+
+      - name: high_adf_sample
+        inputs:
+          sample_mass: 2.0
+          corrected_residue_mass: 1.2
+        expected: 60.0
+
+      - name: zero_residue
+        inputs:
+          sample_mass: 1.0
+          corrected_residue_mass: 0.0
+        expected: 0.0
+
+      - name: complete_residue_recovery
+        inputs:
+          sample_mass: 1.0
+          corrected_residue_mass: 1.0
+        expected: 100.0
+
+      - name: milligram_measurements
+        inputs:
+          sample_mass: 1000.0
+          corrected_residue_mass: 250.0
+        expected: 25.0
+
+  - id: VAL-D20-0021
+    function_id: FN-D20-0021
+    equation_id: EQ-D20-0021
+    validation_type: analytical_benchmark
+    status: passed
+    data_origin: synthetic
+    absolute_tolerance: 1.0e-10
+
+    cases:
+      - name: standard_adl
+        inputs:
+          sample_mass: 1.0
+          dry_residue_mass: 0.07
+          ash_mass: 0.02
+        expected: 5.0
+
+      - name: larger_sample
+        inputs:
+          sample_mass: 2.0
+          dry_residue_mass: 0.3
+          ash_mass: 0.1
+        expected: 10.0
+
+      - name: residue_without_ash
+        inputs:
+          sample_mass: 1.0
+          dry_residue_mass: 0.1
+          ash_mass: 0.0
+        expected: 10.0
+
+      - name: residue_entirely_ash
+        inputs:
+          sample_mass: 1.0
+          dry_residue_mass: 0.1
+          ash_mass: 0.1
+        expected: 0.0
+
+      - name: milligram_measurements
+        inputs:
+          sample_mass: 1000.0
+          dry_residue_mass: 70.0
+          ash_mass: 20.0
+        expected: 5.0
+
+  - id: VAL-D20-0022
+    function_id: FN-D20-0022
+    equation_id: EQ-D20-0022
+    validation_type: analytical_benchmark
+    status: passed
+    data_origin: synthetic
+    absolute_tolerance: 1.0e-10
+
+    cases:
+      - name: standard_hemicellulose
+        inputs:
+          ndf_percent: 40.0
+          adf_percent: 25.0
+        expected: 15.0
+
+      - name: forage_hemicellulose
+        inputs:
+          ndf_percent: 60.0
+          adf_percent: 35.0
+        expected: 25.0
+
+      - name: equal_fractions
+        inputs:
+          ndf_percent: 40.0
+          adf_percent: 40.0
+        expected: 0.0
+
+      - name: zero_fractions
+        inputs:
+          ndf_percent: 0.0
+          adf_percent: 0.0
+        expected: 0.0
+
+      - name: decimal_fractions
+        inputs:
+          ndf_percent: 45.5
+          adf_percent: 28.2
+        expected: 17.3
+
+  - id: VAL-D20-0023
+    function_id: FN-D20-0023
+    equation_id: EQ-D20-0023
+    validation_type: analytical_benchmark
+    status: passed
+    data_origin: synthetic
+    absolute_tolerance: 1.0e-10
+
+    cases:
+      - name: standard_cellulose
+        inputs:
+          adf_percent: 25.0
+          adl_percent: 5.0
+        expected: 20.0
+
+      - name: forage_cellulose
+        inputs:
+          adf_percent: 35.0
+          adl_percent: 6.0
+        expected: 29.0
+
+      - name: equal_fractions
+        inputs:
+          adf_percent: 10.0
+          adl_percent: 10.0
+        expected: 0.0
+
+      - name: zero_fractions
+        inputs:
+          adf_percent: 0.0
+          adl_percent: 0.0
+        expected: 0.0
+
+      - name: decimal_fractions
+        inputs:
+          adf_percent: 28.2
+          adl_percent: 5.7
+        expected: 22.5
+
+  - id: VAL-D20-0024
+    function_id: FN-D20-0024
+    equation_id: EQ-D20-0024
+    validation_type: analytical_benchmark
+    status: passed
+    data_origin: synthetic
+    absolute_tolerance: 1.0e-10
+
+    cases:
+      - name: conventional_nfc
+        inputs:
+          dry_matter_percent: 100.0
+          crude_protein_percent: 18.0
+          ether_extract_percent: 4.0
+          ash_percent: 8.0
+          ndf_percent: 40.0
+          ndicp_percent: 0.0
+        expected: 30.0
+
+      - name: protein_corrected_nfc
+        inputs:
+          dry_matter_percent: 100.0
+          crude_protein_percent: 18.0
+          ether_extract_percent: 4.0
+          ash_percent: 8.0
+          ndf_percent: 40.0
+          ndicp_percent: 3.0
+        expected: 33.0
+
+      - name: as_fed_basis
+        inputs:
+          dry_matter_percent: 90.0
+          crude_protein_percent: 16.2
+          ether_extract_percent: 3.6
+          ash_percent: 7.2
+          ndf_percent: 36.0
+          ndicp_percent: 2.7
+        expected: 29.7
+
+      - name: complete_composition_balance
+        inputs:
+          dry_matter_percent: 100.0
+          crude_protein_percent: 20.0
+          ether_extract_percent: 10.0
+          ash_percent: 10.0
+          ndf_percent: 60.0
+          ndicp_percent: 0.0
+        expected: 0.0
+
+      - name: zero_dry_matter
+        inputs:
+          dry_matter_percent: 0.0
+          crude_protein_percent: 0.0
+          ether_extract_percent: 0.0
+          ash_percent: 0.0
+          ndf_percent: 0.0
+          ndicp_percent: 0.0
+        expected: 0.0
