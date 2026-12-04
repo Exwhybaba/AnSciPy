@@ -356,3 +356,229 @@ equations:
     scientific_status: source_reviewed
 
 
+  - id: EQ-D20-0008
+    name: Ether Extract Percentage
+    domain_id: D20
+
+    reference_ids:
+      - REF-0001
+
+    reference_locator: "Crude Fat, page 97, section 7"
+
+    expression: "(extract_mass / sample_mass) * 100"
+
+    derivation: >
+      Gravimetric crude fat calculation using net
+      sample and recovered extract masses.
+
+    inputs:
+      - name: sample_mass
+        quantity: mass
+        unit: any_consistent_mass_unit
+        constraint: strictly_positive
+
+      - name: extract_mass
+        quantity: mass
+        unit: any_consistent_mass_unit
+        constraint: non_negative
+
+    output:
+      name: ether_extract
+      unit: percent
+      minimum: 0
+      maximum: 100
+
+    constraints:
+      - "extract_mass <= sample_mass"
+
+    applicability:
+      species_dependent: false
+      material: feed_sample
+
+    assumptions:
+      - Both masses use the same measurement unit.
+      - The extract originates from the measured sample.
+      - Appropriate extraction and drying have been performed.
+
+    limitations:
+      - Ether extract is not necessarily total lipid content.
+      - Non-lipid solvent-soluble compounds may contribute.
+      - Hydrolysis may influence extraction results.
+      - High-fat samples require method-specific consideration.
+      - Measurement uncertainty is not modelled.
+
+    scientific_status: source_reviewed
+
+  - id: EQ-D20-0009
+    name: Ether Extract from Flask Measurements
+    domain_id: D20
+
+    reference_ids:
+      - REF-0001
+
+    reference_locator: "Crude Fat, page 97, section 7"
+
+    expression: >
+      ((flask_extract_mass - flask_mass) /
+      sample_mass) * 100
+
+    inputs:
+      - name: sample_mass
+        quantity: mass
+        unit: any_consistent_mass_unit
+        constraint: strictly_positive
+
+      - name: flask_mass
+        quantity: mass
+        unit: any_consistent_mass_unit
+        constraint: strictly_positive
+
+      - name: flask_extract_mass
+        quantity: mass
+        unit: any_consistent_mass_unit
+
+    output:
+      name: ether_extract
+      unit: percent
+      minimum: 0
+      maximum: 100
+
+    constraints:
+      - "flask_extract_mass >= flask_mass"
+      - "flask_extract_mass - flask_mass <= sample_mass"
+
+    applicability:
+      species_dependent: false
+      material: feed_sample
+
+    assumptions:
+      - All measurements use the same mass unit.
+      - The same flask assembly is used throughout.
+      - Flask tare includes unchanged extraction accessories.
+      - Residual solvent has been appropriately removed.
+
+    limitations:
+      - Laboratory method suitability is not verified.
+      - Blank correction is not implemented.
+      - Measurement uncertainty is not modelled.
+
+    scientific_status: source_reviewed
+
+  - id: EQ-D20-0010
+    name: Crude Fibre Percentage
+    domain_id: D20
+
+    reference_ids:
+      - REF-0001
+
+    reference_locator: "Crude Fibre, page 100, section 7"
+
+    expression: >
+      ((dry_residue_mass - ash_mass) /
+      sample_mass) * 100
+
+    derivation: >
+      Ash-corrected gravimetric fibre determination
+      expressed using net residue masses.
+
+    inputs:
+      - name: sample_mass
+        quantity: mass
+        unit: any_consistent_mass_unit
+        constraint: strictly_positive
+
+      - name: dry_residue_mass
+        quantity: mass
+        unit: any_consistent_mass_unit
+        constraint: non_negative
+
+      - name: ash_mass
+        quantity: mass
+        unit: any_consistent_mass_unit
+        constraint: non_negative
+
+    output:
+      name: crude_fibre
+      unit: percent
+      minimum: 0
+      maximum: 100
+
+    constraints:
+      - "ash_mass <= dry_residue_mass"
+      - "dry_residue_mass <= sample_mass"
+
+    applicability:
+      species_dependent: false
+      material: feed_sample
+
+    assumptions:
+      - All measurements use the same mass unit.
+      - Appropriate digestion and drying have been performed.
+      - Ash originates from the same dried fibre residue.
+      - Sample mass represents the original analytical sample.
+
+    limitations:
+      - Crude fibre does not represent total dietary fibre.
+      - Crude fibre is not equivalent to NDF or ADF.
+      - The referenced method has a restricted analytical scope.
+      - Measurement uncertainty is not modelled.
+
+    scientific_status: source_reviewed
+
+  - id: EQ-D20-0011
+    name: Crude Fibre from Crucible Measurements
+    domain_id: D20
+
+    reference_ids:
+      - REF-0001
+
+    reference_locator: "Crude Fibre, page 100, section 7"
+
+    expression: >
+      ((crucible_dry_residue_mass - crucible_ash_mass) /
+      sample_mass) * 100
+
+    inputs:
+      - name: sample_mass
+        quantity: mass
+        unit: any_consistent_mass_unit
+        constraint: strictly_positive
+
+      - name: crucible_dry_residue_mass
+        quantity: mass
+        unit: any_consistent_mass_unit
+        constraint: strictly_positive
+
+      - name: crucible_ash_mass
+        quantity: mass
+        unit: any_consistent_mass_unit
+        constraint: strictly_positive
+
+    output:
+      name: crude_fibre
+      unit: percent
+      minimum: 0
+      maximum: 100
+
+    constraints:
+      - "crucible_ash_mass <= crucible_dry_residue_mass"
+      - "crucible_dry_residue_mass - crucible_ash_mass <= sample_mass"
+
+    applicability:
+      species_dependent: false
+      material: feed_sample
+
+    assumptions:
+      - All measurements use the same mass unit.
+      - The same crucible assembly is used throughout.
+      - Crucible tare remains unchanged.
+      - Appropriate laboratory procedures have been performed.
+
+    limitations:
+      - Individual net residue masses cannot be inferred.
+      - Method suitability is not verified.
+      - Blank correction is not implemented.
+      - Measurement uncertainty is not modelled.
+
+    scientific_status: source_reviewed
+

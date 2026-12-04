@@ -243,3 +243,151 @@ validations:
 
     absolute_tolerance: 1.0e-10
 
+
+  - id: VAL-D20-0008
+    function_id: FN-D20-0008
+    equation_id: EQ-D20-0008
+    validation_type: analytical_benchmark
+    status: passed
+    data_origin: synthetic
+
+    cases:
+      - name: typical_feed_extract
+        inputs:
+          sample_mass: 5
+          extract_mass: 0.25
+        expected: 5.0
+
+      - name: zero_extract
+        inputs:
+          sample_mass: 5
+          extract_mass: 0
+        expected: 0.0
+
+      - name: maximum_mathematical_boundary
+        inputs:
+          sample_mass: 5
+          extract_mass: 5
+        expected: 100.0
+
+      - name: alternative_feed_extract
+        inputs:
+          sample_mass: 10
+          extract_mass: 1.2
+        expected: 12.0
+
+    absolute_tolerance: 1.0e-10
+
+  - id: VAL-D20-0009
+    function_id: FN-D20-0009
+    equation_id: EQ-D20-0009
+    validation_type: analytical_benchmark
+    status: pending
+    data_origin: synthetic
+
+    cases:
+      - name: typical_flask_measurement
+        inputs:
+          sample_mass: 5
+          flask_mass: 50
+          flask_extract_mass: 50.25
+        expected: 5.0
+
+      - name: zero_extract
+        inputs:
+          sample_mass: 5
+          flask_mass: 50
+          flask_extract_mass: 50
+        expected: 0.0
+
+      - name: maximum_mathematical_boundary
+        inputs:
+          sample_mass: 5
+          flask_mass: 50
+          flask_extract_mass: 55
+        expected: 100.0
+
+      - name: alternative_flask_measurement
+        inputs:
+          sample_mass: 10
+          flask_mass: 100
+          flask_extract_mass: 101.2
+        expected: 12.0
+
+    absolute_tolerance: 1.0e-10
+
+  - id: VAL-D20-0010
+    function_id: FN-D20-0010
+    equation_id: EQ-D20-0010
+    validation_type: analytical_benchmark
+    status: pending
+    data_origin: synthetic
+
+    cases:
+      - name: typical_fibre_sample
+        inputs:
+          sample_mass: 5
+          dry_residue_mass: 0.85
+          ash_mass: 0.15
+        expected: 14.0
+
+      - name: zero_fibre
+        inputs:
+          sample_mass: 5
+          dry_residue_mass: 0.2
+          ash_mass: 0.2
+        expected: 0.0
+
+      - name: maximum_mathematical_boundary
+        inputs:
+          sample_mass: 5
+          dry_residue_mass: 5
+          ash_mass: 0
+        expected: 100.0
+
+      - name: alternative_fibre_sample
+        inputs:
+          sample_mass: 10
+          dry_residue_mass: 2
+          ash_mass: 0.5
+        expected: 15.0
+
+    absolute_tolerance: 1.0e-10
+
+  - id: VAL-D20-0011
+    function_id: FN-D20-0011
+    equation_id: EQ-D20-0011
+    validation_type: analytical_benchmark
+    status: pending
+    data_origin: synthetic
+
+    cases:
+      - name: typical_crucible_measurement
+        inputs:
+          sample_mass: 5
+          crucible_dry_residue_mass: 25.85
+          crucible_ash_mass: 25.15
+        expected: 14.0
+
+      - name: zero_fibre
+        inputs:
+          sample_mass: 5
+          crucible_dry_residue_mass: 25.2
+          crucible_ash_mass: 25.2
+        expected: 0.0
+
+      - name: maximum_mathematical_boundary
+        inputs:
+          sample_mass: 5
+          crucible_dry_residue_mass: 30
+          crucible_ash_mass: 25
+        expected: 100.0
+
+      - name: alternative_crucible_measurement
+        inputs:
+          sample_mass: 10
+          crucible_dry_residue_mass: 32
+          crucible_ash_mass: 30.5
+        expected: 15.0
+
+    absolute_tolerance: 1.0e-10

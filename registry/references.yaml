@@ -38,6 +38,14 @@ references:
       - title: Introduction - Organic Matter
         pages: "81"
 
+      - title: Crude Fat - Ether Extract
+        pages: "96-98"
+        calculation_pages: "97"
+
+      - title: Crude Fibre - Filtration Method
+        pages: "98-100"
+        calculation_pages: "100"
+
     verification_status: partially_reviewed
 
     access_status: publicly_accessible

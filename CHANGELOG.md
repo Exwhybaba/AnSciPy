@@ -38,3 +38,11 @@ All notable changes to AnSciPy will be documented in this file.
 - Crude protein scientific equation and reference specifications.
 - Six registered crude protein analytical benchmarks.
 - Crude protein boundary and numerical overflow tests.
+- Gravimetric ether extract calculation.
+- Ether extract calculation from laboratory flask measurements.
+- Ash-corrected crude fibre calculation.
+- Crude fibre calculation from crucible measurements.
+- Scientific specifications for ether extract and crude fibre.
+- Sixteen registered analytical benchmarks.
+- Fibre residue and extraction mass validation.
+- Laboratory tare and measurement scale invariance tests.

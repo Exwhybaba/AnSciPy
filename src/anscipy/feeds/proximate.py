@@ -479,3 +479,298 @@ def organic_matter(
         raise ScientificDomainError("ash_percent must not exceed dry_matter_percent.")
 
     return dm - ash
+
+
+def ether_extract(
+    sample_mass: Real,
+    extract_mass: Real,
+) -> float:
+    """Calculate crude fat from recovered solvent extract.
+
+    Scientific equation: EQ-D20-0008.
+    Scientific reference: REF-0001.
+
+    Parameters
+    ----------
+    sample_mass : Real
+        Original sample mass. Must be strictly positive.
+    extract_mass : Real
+        Recovered extract mass. Must be non-negative
+        and must not exceed the sample mass.
+
+    Returns
+    -------
+    float
+        Ether extract percentage on the sample basis.
+
+    Raises
+    ------
+    ValidationError
+        If an input is not a finite real number.
+    ScientificDomainError
+        If the masses violate the calculation constraints.
+
+    Notes
+    -----
+    Both masses must use the same measurement unit.
+
+    Ether extract may include solvent-soluble compounds
+    other than lipids. Laboratory method suitability
+    and extraction completeness are not verified.
+
+    References
+    ----------
+    FAO (2011). Quality Assurance for Animal Feed Analysis
+    Laboratories. Manual No. 14, page 97.
+
+    Examples
+    --------
+    >>> ether_extract(5, 0.25)
+    5.0
+    """
+    sample = validate_positive(
+        sample_mass,
+        "sample_mass",
+    )
+
+    extract = validate_non_negative(
+        extract_mass,
+        "extract_mass",
+    )
+
+    if extract > sample:
+        raise ScientificDomainError("extract_mass must not exceed sample_mass.")
+
+    return (extract / sample) * PERCENTAGE_FACTOR
+
+
+def ether_extract_from_flask(
+    sample_mass: Real,
+    flask_mass: Real,
+    flask_extract_mass: Real,
+) -> float:
+    """Calculate ether extract from laboratory flask masses.
+
+    Scientific equation: EQ-D20-0009.
+    Scientific reference: REF-0001.
+
+    Parameters
+    ----------
+    sample_mass : Real
+        Original analytical sample mass.
+    flask_mass : Real
+        Tare mass of the flask assembly.
+    flask_extract_mass : Real
+        Combined mass of the flask assembly and
+        recovered extract.
+
+    Returns
+    -------
+    float
+        Ether extract percentage on the sample basis.
+
+    Raises
+    ------
+    ValidationError
+        If an input is not a finite real number.
+    ScientificDomainError
+        If the measurements are inconsistent.
+
+    Notes
+    -----
+    All masses must use the same measurement unit.
+    The flask assembly must remain unchanged.
+
+    Residual solvent must have been appropriately
+    removed before weighing. Blank correction is
+    not performed by this function.
+
+    References
+    ----------
+    FAO (2011). Quality Assurance for Animal Feed Analysis
+    Laboratories. Manual No. 14, page 97.
+
+    Examples
+    --------
+    >>> ether_extract_from_flask(5, 50, 50.25)
+    5.0
+    """
+    sample = validate_positive(
+        sample_mass,
+        "sample_mass",
+    )
+
+    flask = validate_positive(
+        flask_mass,
+        "flask_mass",
+    )
+
+    combined = validate_positive(
+        flask_extract_mass,
+        "flask_extract_mass",
+    )
+
+    if combined < flask:
+        raise ScientificDomainError("flask_extract_mass must not be below flask_mass.")
+
+    extract_mass = combined - flask
+
+    return ether_extract(sample, extract_mass)
+
+
+def crude_fibre(
+    sample_mass: Real,
+    dry_residue_mass: Real,
+    ash_mass: Real,
+) -> float:
+    """Calculate crude fibre from ash-corrected residue.
+
+    Scientific equation: EQ-D20-0010.
+    Scientific reference: REF-0001.
+
+    Parameters
+    ----------
+    sample_mass : Real
+        Original analytical sample mass.
+    dry_residue_mass : Real
+        Net dried residue following appropriate digestion.
+    ash_mass : Real
+        Net ash remaining after incineration of the
+        dried fibre residue.
+
+    Returns
+    -------
+    float
+        Crude fibre percentage on the sample basis.
+
+    Raises
+    ------
+    ValidationError
+        If an input is not a finite real number.
+    ScientificDomainError
+        If the masses violate calculation constraints.
+
+    Notes
+    -----
+    All masses must use the same measurement unit.
+
+    Crude fibre is an operational analytical fraction
+    and is not equivalent to total dietary fibre,
+    neutral detergent fibre or acid detergent fibre.
+
+    References
+    ----------
+    FAO (2011). Quality Assurance for Animal Feed Analysis
+    Laboratories. Manual No. 14, page 100.
+
+    Examples
+    --------
+    >>> round(crude_fibre(5, 0.85, 0.15), 2)
+    14.0
+    """
+    sample = validate_positive(
+        sample_mass,
+        "sample_mass",
+    )
+
+    residue = validate_non_negative(
+        dry_residue_mass,
+        "dry_residue_mass",
+    )
+
+    ash = validate_non_negative(
+        ash_mass,
+        "ash_mass",
+    )
+
+    if residue > sample:
+        raise ScientificDomainError("dry_residue_mass must not exceed sample_mass.")
+
+    if ash > residue:
+        raise ScientificDomainError("ash_mass must not exceed dry_residue_mass.")
+
+    fibre_mass = residue - ash
+
+    return (fibre_mass / sample) * PERCENTAGE_FACTOR
+
+
+def crude_fibre_from_crucible(
+    sample_mass: Real,
+    crucible_dry_residue_mass: Real,
+    crucible_ash_mass: Real,
+) -> float:
+    """Calculate crude fibre from laboratory crucible masses.
+
+    Scientific equation: EQ-D20-0011.
+    Scientific reference: REF-0001.
+
+    Parameters
+    ----------
+    sample_mass : Real
+        Original analytical sample mass.
+    crucible_dry_residue_mass : Real
+        Combined mass of crucible and dried residue.
+    crucible_ash_mass : Real
+        Combined mass of crucible and ash remaining
+        after incineration.
+
+    Returns
+    -------
+    float
+        Crude fibre percentage on the sample basis.
+
+    Raises
+    ------
+    ValidationError
+        If an input is not a finite real number.
+    ScientificDomainError
+        If the measurements are inconsistent.
+
+    Notes
+    -----
+    All masses must use the same measurement unit.
+    Crucible tare must remain unchanged.
+
+    The crucible tare cancels when the combined ash
+    mass is subtracted from the combined dry residue
+    mass. Individual net residue masses cannot be
+    validated without additional measurements.
+
+    References
+    ----------
+    FAO (2011). Quality Assurance for Animal Feed Analysis
+    Laboratories. Manual No. 14, page 100.
+
+    Examples
+    --------
+    >>> round(crude_fibre_from_crucible(5, 25.85, 25.15), 2)
+    14.0
+    """
+    sample = validate_positive(
+        sample_mass,
+        "sample_mass",
+    )
+
+    residue = validate_positive(
+        crucible_dry_residue_mass,
+        "crucible_dry_residue_mass",
+    )
+
+    ash = validate_positive(
+        crucible_ash_mass,
+        "crucible_ash_mass",
+    )
+
+    if ash > residue:
+        raise ScientificDomainError(
+            "crucible_ash_mass must not exceed crucible_dry_residue_mass."
+        )
+
+    fibre_mass = residue - ash
+
+    if fibre_mass > sample:
+        raise ScientificDomainError(
+            "Calculated fibre mass must not exceed sample_mass."
+        )
+
+    return (fibre_mass / sample) * PERCENTAGE_FACTOR

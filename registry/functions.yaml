@@ -85,9 +85,8 @@ functions:
 
     return_type: float
     return_unit: percent
-    implementation_status: planned
-    validation_status: pending
-
+    implementation_status: implemented
+    validation_status: analytical_benchmarks_passed
   - id: FN-D20-0006
     name: ash_content_from_crucible
     module: anscipy.feeds.proximate
@@ -103,8 +102,8 @@ functions:
 
     return_type: float
     return_unit: percent
-    implementation_status: planned
-    validation_status: pending
+    implementation_status: implemented
+    validation_status: analytical_benchmarks_passed
 
   - id: FN-D20-0007
     name: organic_matter
@@ -120,5 +119,78 @@ functions:
 
     return_type: float
     return_unit: percent
-    implementation_status: planned
-    validation_status: pending
+    implementation_status: implemented
+    validation_status: analytical_benchmarks_passed
+
+
+
+  - id: FN-D20-0008
+    name: ether_extract
+    module: anscipy.feeds.proximate
+    domain_id: D20
+
+    equation_ids:
+      - EQ-D20-0008
+
+    parameters:
+      - sample_mass
+      - extract_mass
+
+    return_type: float
+    return_unit: percent
+    implementation_status: implemented
+    validation_status: analytical_benchmarks_passed
+
+  - id: FN-D20-0009
+    name: ether_extract_from_flask
+    module: anscipy.feeds.proximate
+    domain_id: D20
+
+    equation_ids:
+      - EQ-D20-0009
+
+    parameters:
+      - sample_mass
+      - flask_mass
+      - flask_extract_mass
+
+    return_type: float
+    return_unit: percent
+    implementation_status: implemented
+    validation_status: analytical_benchmarks_passed
+
+  - id: FN-D20-0010
+    name: crude_fibre
+    module: anscipy.feeds.proximate
+    domain_id: D20
+
+    equation_ids:
+      - EQ-D20-0010
+
+    parameters:
+      - sample_mass
+      - dry_residue_mass
+      - ash_mass
+
+    return_type: float
+    return_unit: percent
+    implementation_status: implemented
+    validation_status: analytical_benchmarks_passed
+
+  - id: FN-D20-0011
+    name: crude_fibre_from_crucible
+    module: anscipy.feeds.proximate
+    domain_id: D20
+
+    equation_ids:
+      - EQ-D20-0011
+
+    parameters:
+      - sample_mass
+      - crucible_dry_residue_mass
+      - crucible_ash_mass
+
+    return_type: float
+    return_unit: percent
+    implementation_status: implemented
+    validation_status: analytical_benchmarks_passed
