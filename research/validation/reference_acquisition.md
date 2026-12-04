@@ -1,0 +1,110 @@
+# AnSciPy Scientific Reference Acquisition Register
+
+## 1. Document Information
+
+| Attribute | Value |
+|---|---|
+| Project | AnSciPy |
+| Document identifier | ANSCIPY-RAR-001 |
+| Version | 1.0.0 |
+| Date established | 4 December 2026 |
+| Development phase | Phase 9 |
+| Document status | Active internal research register |
+
+## 2. Purpose
+
+This register tracks the acquisition, accessibility, examination and redistribution assessment of scientific publications supporting AnSciPy computational methods.
+
+Registration of a publication does not establish that its original content has been examined.
+
+## 3. Reference Acquisition Status
+
+| Reference ID | Publication | Acquisition | Source review | Redistribution |
+|---|---|---|---|---|
+| REF-0001 | FAO Feed Analysis Laboratories | Pending | Pending | Not assessed |
+| REF-0002 | FAO Nutrition of Fish and Crustaceans | Pending | Pending | Not assessed |
+| REF-0003 | A Guide to the Principles of Animal Nutrition | Pending | Pending | Not assessed |
+| REF-0004 | How's Your Forage Quality This Year? | Pending | Pending | Not assessed |
+| REF-0005 | Determining Forage Dry Matter | Pending | Pending | Not assessed |
+| REF-0006 | Van Soest et al. (1991) | Pending | Pending | Not assessed |
+| REF-0007 | Nutritional Ecology of the Ruminant | Pending | Pending | Not assessed |
+| REF-0008 | Mertens (2002) | Pending | Pending | Not assessed |
+| REF-0009 | Nutrient Requirements of Dairy Cattle | Pending | Pending | Not assessed |
+
+## 4. Acquisition Priorities
+
+### Priority 1: Laboratory analytical methodology
+
+- REF-0001
+
+### Priority 2: Proximate analysis and carbohydrate estimation
+
+- REF-0002
+- REF-0003
+
+### Priority 3: Nutrient reporting basis and feed mass conversions
+
+- REF-0004
+- REF-0005
+
+### Priority 4: Detergent fibre analytical methodology
+
+- REF-0006
+- REF-0007
+- REF-0008
+
+### Priority 5: Non-fibre carbohydrate estimation
+
+- REF-0009
+
+## 5. Acquisition Classification
+
+| Status | Meaning |
+|---|---|
+| Pending | Acquisition has not been documented |
+| Acquired | Relevant original content has been obtained |
+| Partial access | Only part of the required content is accessible |
+| Restricted access | Access requires authorisation or subscription |
+| Unavailable | Required content could not be obtained |
+
+## 6. Source Review Classification
+
+| Status | Meaning |
+|---|---|
+| Pending | Original content has not been adequately examined |
+| In progress | Examination is underway |
+| Partially reviewed | Some required evidence has been examined |
+| Completed | Defined source review scope has been completed |
+| Revision required | Identified discrepancies require further investigation |
+
+Completion of a source review does not automatically establish verification of every associated equation.
+
+## 7. Publication Storage
+
+Original publications requiring redistribution assessment should be stored in:
+
+`references/private/`
+
+This directory is excluded from Git tracking.
+
+Publicly distributable research summaries must be independently written and appropriately referenced.
+
+## 8. Acquisition History
+
+| Date | Reference ID | Activity | Outcome |
+|---|---|---|---|
+| 2026-12-04 | REF-0001 to REF-0009 | Established acquisition register | Acquisition and source reviews pending |
+
+## 9. Scientific Integrity
+
+Publication identity, accessibility, source verification and redistribution permission represent distinct assessments.
+
+No reference or equation verification status may be upgraded solely because a publication has been downloaded.
+
+The authoritative scientific reference identifiers remain defined in `registry/references.yaml`.
+
+## 10. Maintenance
+
+This register must be updated following each documented acquisition or source review activity.
+
+Any discrepancies between this register and the machine-readable scientific registry must be investigated and reconciled.

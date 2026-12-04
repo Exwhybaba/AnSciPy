@@ -14,6 +14,10 @@ recursive-include registry *.yaml
 # Scientific literature reviews
 recursive-include research/literature_reviews *.md
 
+# Scientific validation governance
+include research/validation/validation_protocol.md
+include research/validation/source_verification_template.md
+
 # Project documentation
 recursive-include docs *.md *.rst
 
@@ -25,6 +29,8 @@ include scripts/validate_registry.py
 
 # Exclude generated and private resources
 prune datasets/raw
+prune references/private
+prune research/private
 prune private
 prune .venv
 prune build
