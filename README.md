@@ -64,6 +64,72 @@ Animal Science | Agricultural Biochemistry and Nutrition | Scientific Computing
 
 Contribution guidelines will be introduced as the project develops.
 
+
+## Quick Start
+
+AnSciPy currently provides foundational scientific computing
+utilities and initial feed proximate analysis functions.
+
+### Feed Chemistry
+
+```python
+from anscipy.feeds import (
+    dry_matter,
+    moisture_content,
+    dry_matter_from_dish,
+)
+
+# Calculate dry matter percentage
+dm = dry_matter(100, 88)
+print(dm)  # 88.0
+
+# Calculate apparent moisture percentage
+moisture = moisture_content(dm)
+print(moisture)  # 12.0
+
+# Calculate dry matter from laboratory measurements
+dm_lab = dry_matter_from_dish(
+    dish_mass=30,
+    dish_original_mass=35,
+    dish_dry_mass=34.4,
+)
+
+print(round(dm_lab, 2))  # 88.0
+```
+
+### Scientific Unit Conversion
+
+```python
+from anscipy.core import convert_units
+
+energy = convert_units(
+    3200,
+    "kilocalorie/kg",
+    "megajoule/kg",
+)
+
+print(energy)  # 13.3888
+```
+
+## Scientific Validation
+
+AnSciPy maintains a structured scientific knowledge registry
+connecting computational functions to scientific equations,
+references, assumptions, limitations and benchmark cases.
+
+The project currently uses:
+
+- Automated unit tests
+- Analytical benchmark tests
+- Boundary condition tests
+- Mathematical consistency tests
+- Documentation tests
+- Statement and branch coverage analysis
+
+Passing computational benchmarks does not replace independent
+experimental validation or scientific peer review.
+
+
 ## License
 
 AnSciPy is distributed under the BSD 3-Clause License.

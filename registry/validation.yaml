@@ -8,7 +8,7 @@ validations:
     function_id: FN-D20-0001
     equation_id: EQ-D20-0001
     validation_type: analytical_benchmark
-    status: pending
+    status: passed
     data_origin: synthetic
 
     cases:
@@ -36,7 +36,7 @@ validations:
     function_id: FN-D20-0002
     equation_id: EQ-D20-0002
     validation_type: analytical_benchmark
-    status: pending
+    status: passed
     data_origin: synthetic
 
     cases:
@@ -61,7 +61,7 @@ validations:
     function_id: FN-D20-0003
     equation_id: EQ-D20-0003
     validation_type: analytical_benchmark
-    status: pending
+    status: passed
     data_origin: synthetic
 
     cases:

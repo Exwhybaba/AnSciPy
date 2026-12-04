@@ -17,8 +17,8 @@ functions:
 
     return_type: float
     return_unit: percent
-    implementation_status: planned
-    validation_status: pending
+    implementation_status: implemented
+    validation_status: analytical_benchmarks_passed
 
   - id: FN-D20-0002
     name: moisture_content
@@ -32,8 +32,8 @@ functions:
 
     return_type: float
     return_unit: percent
-    implementation_status: planned
-    validation_status: pending
+    implementation_status: implemented
+    validation_status: analytical_benchmarks_passed
 
   - id: FN-D20-0003
     name: dry_matter_from_dish
@@ -49,5 +49,5 @@ functions:
 
     return_type: float
     return_unit: percent
-    implementation_status: planned
-    validation_status: pending
+    implementation_status: implemented
+    validation_status: analytical_benchmarks_passed

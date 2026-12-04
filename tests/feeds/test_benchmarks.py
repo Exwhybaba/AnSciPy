@@ -1,0 +1,76 @@
+"""Execute registered feed science analytical benchmarks."""
+
+from pathlib import Path
+
+import pytest
+import yaml
+
+from anscipy.feeds import (
+    dry_matter,
+    dry_matter_from_dish,
+    moisture_content,
+)
+
+ROOT = Path(__file__).resolve().parents[2]
+REGISTRY = ROOT / "registry"
+
+FUNCTIONS = {
+    "FN-D20-0001": dry_matter,
+    "FN-D20-0002": moisture_content,
+    "FN-D20-0003": dry_matter_from_dish,
+}
+
+
+def load_benchmarks():
+    """Load registered analytical benchmark cases."""
+    path = REGISTRY / "validation.yaml"
+
+    with path.open(encoding="utf-8") as file:
+        data = yaml.safe_load(file)
+
+    cases = []
+
+    for record in data["validations"]:
+        function_id = record["function_id"]
+
+        if function_id not in FUNCTIONS:
+            continue
+
+        function = FUNCTIONS[function_id]
+        tolerance = float(record["absolute_tolerance"])
+
+        for case in record["cases"]:
+            cases.append(
+                pytest.param(
+                    function,
+                    case["inputs"],
+                    case["expected"],
+                    tolerance,
+                    id=f"{record['id']}-{case['name']}",
+                )
+            )
+
+    if not cases:
+        raise ValueError("No registered feed benchmarks were found.")
+
+    return cases
+
+
+@pytest.mark.parametrize(
+    "function, inputs, expected, tolerance",
+    load_benchmarks(),
+)
+def test_registered_benchmark(
+    function,
+    inputs,
+    expected,
+    tolerance,
+):
+    """Compare computed results with registered benchmarks."""
+    result = function(**inputs)
+
+    assert result == pytest.approx(
+        expected,
+        abs=tolerance,
+        rel=0,
+    )

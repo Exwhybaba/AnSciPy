@@ -25,3 +25,10 @@ All notable changes to AnSciPy will be documented in this file.
 - Scientific measurement and concentration conversions.
 - Automated boundary and round-trip conversion tests.
 - Statement and branch coverage reporting.
+- Initial feed proximate analysis module.
+- Dry matter percentage calculation.
+- Apparent moisture percentage calculation.
+- Dry matter calculation from laboratory dish measurements.
+- Registry-driven scientific benchmark testing.
+- Feed analysis boundary and mass balance tests.
+- Executable scientific documentation examples.
