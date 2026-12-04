@@ -87,3 +87,50 @@ validations:
         expected: 0.0
 
     absolute_tolerance: 1.0e-10
+
+
+  - id: VAL-D20-0004
+    function_id: FN-D20-0004
+    equation_id: EQ-D20-0004
+    validation_type: analytical_benchmark
+    status: passed
+    data_origin: synthetic
+
+    cases:
+      - name: general_feed
+        inputs:
+          nitrogen_percent: 3.2
+          conversion_factor: 6.25
+        expected: 20.0
+
+      - name: zero_nitrogen
+        inputs:
+          nitrogen_percent: 0
+          conversion_factor: 6.25
+        expected: 0.0
+
+      - name: wheat_grain
+        inputs:
+          nitrogen_percent: 2
+          conversion_factor: 5.70
+        expected: 11.4
+
+      - name: milk_protein
+        inputs:
+          nitrogen_percent: 0.5
+          conversion_factor: 6.38
+        expected: 3.19
+
+      - name: urea_protein_equivalent
+        inputs:
+          nitrogen_percent: 46.6
+          conversion_factor: 6.25
+        expected: 291.25
+
+      - name: soybean_meal_example
+        inputs:
+          nitrogen_percent: 7.04
+          conversion_factor: 6.25
+        expected: 44.0
+
+    absolute_tolerance: 1.0e-10

@@ -6,6 +6,7 @@ import pytest
 import yaml
 
 from anscipy.feeds import (
+    crude_protein,
     dry_matter,
     dry_matter_from_dish,
     moisture_content,
@@ -18,6 +19,7 @@ FUNCTIONS = {
     "FN-D20-0001": dry_matter,
     "FN-D20-0002": moisture_content,
     "FN-D20-0003": dry_matter_from_dish,
+    "FN-D20-0004": crude_protein,
 }
 
 

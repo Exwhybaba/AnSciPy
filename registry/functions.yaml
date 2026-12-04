@@ -51,3 +51,21 @@ functions:
     return_unit: percent
     implementation_status: implemented
     validation_status: analytical_benchmarks_passed
+
+
+  - id: FN-D20-0004
+    name: crude_protein
+    module: anscipy.feeds.proximate
+    domain_id: D20
+
+    equation_ids:
+      - EQ-D20-0004
+
+    parameters:
+      - nitrogen_percent
+      - conversion_factor
+
+    return_type: float
+    return_unit: percent
+    implementation_status: implemented
+    validation_status: analytical_benchmarks_passed

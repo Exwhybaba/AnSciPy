@@ -23,6 +23,14 @@ references:
         pages: "83-85"
         calculation_pages: "84-85"
 
+      - title: Nitrogen and Calculation of Crude Protein - Kjeldahl
+        pages: "90-93"
+        calculation_pages: "92"
+
+      - title: Nitrogen and Calculation of Crude Protein - Combustion
+        pages: "93-95"
+        calculation_pages: "94"
+
     verification_status: partially_reviewed
 
     access_status: publicly_accessible

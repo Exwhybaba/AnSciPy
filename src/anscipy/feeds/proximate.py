@@ -19,6 +19,7 @@ from anscipy.core.constants import PERCENTAGE_FACTOR
 from anscipy.core.exceptions import ScientificDomainError
 from anscipy.core.validation import (
     validate_non_negative,
+    validate_numeric,
     validate_percentage,
     validate_positive,
 )
@@ -178,3 +179,82 @@ def dry_matter_from_dish(
         original_sample,
         dry_sample,
     )
+
+
+def crude_protein(
+    nitrogen_percent: Real,
+    conversion_factor: Real = 6.25,
+) -> float:
+    """Estimate crude protein from measured nitrogen content.
+
+    Scientific equation: EQ-D20-0004.
+    Scientific reference: REF-0001.
+
+    Parameters
+    ----------
+    nitrogen_percent : Real
+        Measured nitrogen concentration expressed as a
+        percentage between zero and 100.
+    conversion_factor : Real, optional
+        Nitrogen-to-protein conversion factor.
+        Must be finite and strictly positive.
+        Defaults to 6.25 for conventional feed analysis.
+
+    Returns
+    -------
+    float
+        Estimated crude protein percentage on the same
+        measurement basis as the nitrogen input.
+
+    Raises
+    ------
+    ValidationError
+        If an input or calculated result is not finite.
+    ScientificDomainError
+        If nitrogen is outside its valid range or the
+        conversion factor is not positive.
+
+    Notes
+    -----
+    Crude protein is calculated as nitrogen percentage
+    multiplied by the conversion factor.
+
+    The conventional factor of 6.25 assumes an average
+    protein nitrogen concentration of 16 percent.
+
+    Non-protein nitrogen contributes to the calculated
+    crude protein equivalent. Therefore, the result may
+    exceed 100 percent for some nitrogen-rich materials.
+
+    This function does not measure true protein, amino
+    acid composition, digestibility or protein quality.
+
+    References
+    ----------
+    FAO (2011). Quality Assurance for Animal Feed Analysis
+    Laboratories. Manual No. 14, pages 92 and 94.
+
+    Examples
+    --------
+    >>> crude_protein(3.2)
+    20.0
+
+    >>> crude_protein(2, conversion_factor=5.70)
+    11.4
+
+    >>> crude_protein(46.6)
+    291.25
+    """
+    nitrogen = validate_percentage(
+        nitrogen_percent,
+        "nitrogen_percent",
+    )
+
+    factor = validate_positive(
+        conversion_factor,
+        "conversion_factor",
+    )
+
+    result = nitrogen * factor
+
+    return validate_numeric(result, "crude_protein")

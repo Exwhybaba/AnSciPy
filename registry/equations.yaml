@@ -142,3 +142,54 @@ equations:
       - Laboratory method suitability must be established.
 
     scientific_status: source_reviewed
+
+
+
+  - id: EQ-D20-0004
+    name: Crude Protein Percentage
+    domain_id: D20
+
+    reference_ids:
+      - REF-0001
+
+    reference_locator: >
+      Kjeldahl, page 92; Combustion, page 94.
+
+    expression: "nitrogen_percent * conversion_factor"
+
+    inputs:
+      - name: nitrogen_percent
+        quantity: mass_percentage
+        unit: percent
+        minimum: 0
+        maximum: 100
+
+      - name: conversion_factor
+        quantity: conversion_factor
+        unit: dimensionless
+        constraint: strictly_positive
+        default: 6.25
+
+    output:
+      name: crude_protein
+      unit: percent
+      minimum: 0
+
+    applicability:
+      species_dependent: false
+      material: nitrogen_containing_sample
+
+    assumptions:
+      - Nitrogen content has been appropriately measured.
+      - The conversion factor is appropriate for the material.
+      - The output retains the nitrogen measurement basis.
+
+    limitations:
+      - Non-protein nitrogen contributes to crude protein.
+      - Conversion factors vary between materials.
+      - Crude protein does not measure protein quality.
+      - Crude protein equivalent may exceed 100 percent.
+      - Laboratory measurement uncertainty is not modelled.
+
+    scientific_status: source_reviewed
+

@@ -32,3 +32,9 @@ All notable changes to AnSciPy will be documented in this file.
 - Registry-driven scientific benchmark testing.
 - Feed analysis boundary and mass balance tests.
 - Executable scientific documentation examples.
+- Crude protein estimation from measured nitrogen content.
+- Configurable nitrogen-to-protein conversion factors.
+- Support for crude protein equivalents exceeding 100%.
+- Crude protein scientific equation and reference specifications.
+- Six registered crude protein analytical benchmarks.
+- Crude protein boundary and numerical overflow tests.
