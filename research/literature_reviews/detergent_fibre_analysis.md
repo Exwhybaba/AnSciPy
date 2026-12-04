@@ -163,6 +163,15 @@ heat-stable alpha-amylase.
 
 aNDFom:
 Amylase-treated neutral detergent fibre corrected
+for residual ash.
+
+The ash-free residue is expressed relative to the original
+analytical sample mass or its dry matter mass, depending
+on the selected reporting basis.
+
+The suffix "om" indicates residual ash correction.
+It does not mean that the result is expressed as a
+percentage of the sample's total organic matter.Amylase-treated neutral detergent fibre corrected
 for residual ash and expressed as organic matter.
 
 These measurements must not be treated as

@@ -1,0 +1,37 @@
+# Project documentation and governance
+include README.md
+include LICENSE
+include CHANGELOG.md
+include CITATION.cff
+include CONTRIBUTING.md
+include CODE_OF_CONDUCT.md
+include pyproject.toml
+
+# Scientific knowledge registries
+include registry/README.md
+recursive-include registry *.yaml
+
+# Scientific literature reviews
+recursive-include research/literature_reviews *.md
+
+# Project documentation
+recursive-include docs *.md *.rst
+
+# Automated tests
+recursive-include tests *.py
+
+# Scientific registry validation
+include scripts/validate_registry.py
+
+# Exclude generated and private resources
+prune datasets/raw
+prune private
+prune .venv
+prune build
+prune dist
+
+global-exclude *.py[cod]
+global-exclude __pycache__
+global-exclude .DS_Store
+global-exclude .env
+global-exclude .env.*

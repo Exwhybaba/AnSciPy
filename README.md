@@ -48,11 +48,83 @@ The project is guided by the following principles:
 - Open-source collaboration
 - Continuous scientific validation
 
+
 ## Development Status
 
-AnSciPy is currently in the pre-alpha development stage.
+AnSciPy is currently in the pre-alpha development stage
+(version `0.1.0.dev0`).
 
-The scientific knowledge framework and initial software architecture are under development. The library is not yet intended for production use or professional scientific decision-making.
+The scientific knowledge framework, foundational computing
+infrastructure and initial feed chemistry modules are
+under active development.
+
+### Current Development Milestones
+
+| Metric | Current status |
+|---|---:|
+| Registered scientific domains | 30 |
+| Registered animal taxa | 25 |
+| Registered scientific references | 9 |
+| Registered scientific equations | 24 |
+| Implemented feed science functions | 25 |
+| Registered validation records | 25 |
+| Synthetic analytical benchmarks | 114 |
+| Passing automated tests | 1,477 |
+| Passing documentation tests | 29 |
+| Statement coverage | 100% |
+| Branch coverage | 100% |
+
+Coverage includes the AnSciPy package and the scientific
+registry validation infrastructure.
+
+All registered scientific references and equations remain
+pending detailed original source verification.
+
+### Implemented Scientific Capabilities
+
+- Scientific units and measurement conversions.
+- Scientific constants and numerical validation.
+- Dry matter and moisture analysis.
+- Crude protein estimation.
+- Ash and organic matter analysis.
+- Ether extract and crude fibre analysis.
+- Nitrogen-free extract estimation.
+- Total carbohydrate estimation by difference.
+- Nutrient reporting basis conversions.
+- Feed mass and dry matter mass conversions.
+- Detergent fibre analysis.
+- Hemicellulose and cellulose estimation.
+- Protein-corrected non-fibre carbohydrate estimation.
+- Integrated proximate composition analysis.
+- Immutable structured feed composition results.
+- Proximate composition mass balance verification.
+- Integrated as-fed and dry matter basis conversions.
+- Scientific registry integrity validation.
+- Structured analytical benchmark verification.
+
+### Scientific Readiness
+
+The implemented functions have undergone computational
+verification using automated tests and synthetic
+analytical benchmarks.
+
+All nine registered scientific references and all
+24 registered scientific equations remain pending
+detailed original source verification.
+
+Passing synthetic analytical benchmarks establishes
+agreement with specified mathematical expectations.
+It does not establish independent experimental accuracy,
+laboratory method suitability or biological validity.
+
+Independent laboratory validation and scientific
+expert review remain pending.
+
+AnSciPy is currently a pre-alpha research and
+development project and is not yet intended for
+production use or professional scientific
+decision-making.
+
 
 ## Founder
 
@@ -70,104 +142,85 @@ Contribution guidelines will be introduced as the project develops.
 AnSciPy currently provides foundational scientific computing
 utilities and initial feed proximate analysis functions.
 
-    ### Feed Chemistry
+### Feed Chemistry
 
-    ```python
-    from anscipy.feeds import (
-        dry_matter,
-        moisture_content,
-        dry_matter_from_dish,
-    )
+```python
+from anscipy.feeds import (
+    dry_matter,
+    moisture_content,
+    dry_matter_from_dish,
+)
 
-    # Calculate dry matter percentage
-    dm = dry_matter(100, 88)
-    print(dm)  # 88.0
+# Calculate dry matter percentage
+dm = dry_matter(100, 88)
+print(dm)  # 88.0
 
-    # Calculate apparent moisture percentage
-    moisture = moisture_content(dm)
-    print(moisture)  # 12.0
+# Calculate apparent moisture percentage
+moisture = moisture_content(dm)
+print(moisture)  # 12.0
 
-    # Calculate dry matter from laboratory measurements
-    dm_lab = dry_matter_from_dish(
-        dish_mass=30,
-        dish_original_mass=35,
-        dish_dry_mass=34.4,
-    )
+# Calculate dry matter from laboratory measurements
+dm_lab = dry_matter_from_dish(
+    dish_mass=30,
+    dish_original_mass=35,
+    dish_dry_mass=34.4,
+)
 
-    print(round(dm_lab, 2))  # 88.0
-    ```
+print(round(dm_lab, 2))  # 88.0
+```
 
-    ### Scientific Unit Conversion
+### Scientific Unit Conversion
 
-    ```python
-    from anscipy.core import convert_units
+```python
+from anscipy.core import convert_units
 
-    energy = convert_units(
-        3200,
-        "kilocalorie/kg",
-        "megajoule/kg",
-    )
+energy = convert_units(
+    3200,
+    "kilocalorie/kg",
+    "megajoule/kg",
+)
 
-    print(energy)  # 13.3888
-    ```
+print(energy)  # 13.3888
+```
 
-    ## Scientific Validation
+### Nutrient basis conversions
 
-    AnSciPy maintains a structured scientific knowledge registry
-    connecting computational functions to scientific equations,
-    references, assumptions, limitations and benchmark cases.
+AnSciPy supports nutrient concentration and feed mass
+conversions between as-fed and dry matter reporting bases.
 
-    The project currently uses:
+```python
+from anscipy.feeds import (
+    as_fed_mass,
+    as_fed_to_dry_matter,
+    convert_nutrient_basis,
+    dry_matter_mass,
+    dry_matter_to_as_fed,
+)
 
-    - Automated unit tests
-    - Analytical benchmark tests
-    - Boundary condition tests
-    - Mathematical consistency tests
-    - Documentation tests
-    - Statement and branch coverage analysis
+# Convert as-fed crude protein to dry matter basis.
+as_fed_to_dry_matter(20, 80)
+# 25.0
 
-    Passing computational benchmarks does not replace independent
-    experimental validation or scientific peer review.
+# Convert dry matter crude protein to as-fed basis.
+dry_matter_to_as_fed(25, 80)
+# 20.0
 
+# Standardise a nutrient to another moisture basis.
+convert_nutrient_basis(20, 80, 90)
+# 22.5
 
-    ### Nutrient basis conversions
+# Calculate dry matter in 100 kg of fresh feed.
+dry_matter_mass(100, 70)
+# 70.0
 
-    AnSciPy supports nutrient concentration and feed mass
-    conversions between as-fed and dry matter reporting bases.
+# Calculate fresh feed required for 70 kg of dry matter.
+as_fed_mass(70, 70)
+# 100.0
+```
 
-    ```python
-    from anscipy.feeds import (
-        as_fed_mass,
-        as_fed_to_dry_matter,
-        convert_nutrient_basis,
-        dry_matter_mass,
-        dry_matter_to_as_fed,
-    )
-
-    # Convert as-fed crude protein to dry matter basis.
-    as_fed_to_dry_matter(20, 80)
-    # 25.0
-
-    # Convert dry matter crude protein to as-fed basis.
-    dry_matter_to_as_fed(25, 80)
-    # 20.0
-
-    # Standardise a nutrient to another moisture basis.
-    convert_nutrient_basis(20, 80, 90)
-    # 22.5
-
-    # Calculate dry matter in 100 kg of fresh feed.
-    dry_matter_mass(100, 70)
-    # 70.0
-
-    # Calculate fresh feed required for 70 kg of dry matter.
-    as_fed_mass(70, 70)
-    # 100.0
-    ```
-
-    Concentration and mass units are preserved. These calculations
-    assume that the measured constituent is conserved and that
-    only water content changes.
+Concentration and mass units are preserved. These calculations
+assume that the measured constituent is conserved and that
+only water content changes.
 
 
 ### Detergent fibre analysis
@@ -235,6 +288,83 @@ measurement of carbohydrate composition or digestibility.
 The examples use synthetic measurements for demonstration.
 
 
+### Integrated proximate analysis
+
+AnSciPy provides a structured interface for integrating
+conventional proximate composition measurements.
+
+```python
+from anscipy.feeds import proximate_analysis
+
+composition = proximate_analysis(
+    dry_matter_percent=90,
+    crude_protein_percent=18,
+    ether_extract_percent=4,
+    crude_fibre_percent=7,
+    ash_percent=6,
+)
+
+print(composition.moisture_percent)
+# 10.0
+
+print(composition.organic_matter_percent)
+# 84.0
+
+print(composition.nitrogen_free_extract_percent)
+# 55.0
+
+print(composition.total_carbohydrate_percent)
+# 62.0
+
+print(composition.composition_total_percent)
+# 100.0
+
+# Convert the complete composition to dry matter basis.
+dry_basis = composition.to_dry_matter_basis()
+
+print(round(dry_basis.crude_protein_percent, 2))
+# 20.0
+
+# Restore the original as-fed reporting basis.
+as_fed = dry_basis.to_as_fed_basis()
+
+# Export the structured composition as a dictionary.
+results = composition.to_dict()
+```
+
+The returned `ProximateComposition` object is immutable
+and preserves the original sample dry matter percentage
+during reporting basis conversions.
+
+All input percentages must describe the same feed
+sample on a consistent reporting basis.
+
+Nitrogen-free extract and total carbohydrate are
+estimated by difference rather than measured directly.
+
+Composition closure is a mathematical consistency check
+and does not establish independent analytical accuracy.
+
+The example uses synthetic feed composition measurements.
+
+
+## Scientific Validation
+
+AnSciPy maintains a structured scientific knowledge registry
+connecting computational functions to scientific equations,
+references, assumptions, limitations and benchmark cases.
+
+The project currently uses:
+
+- Automated unit tests
+- Analytical benchmark tests
+- Boundary condition tests
+- Mathematical consistency tests
+- Documentation tests
+- Statement and branch coverage analysis
+
+Passing computational benchmarks does not replace independent
+experimental validation or scientific peer review.
 
 ## License
 

@@ -9,6 +9,8 @@ version = "0.1.0.dev0"
 description = "An open-source scientific computing library for Animal Science."
 readme = "README.md"
 requires-python = ">=3.11"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
 
 authors = [
     { name = "Oyelayo Seye Daniel" }

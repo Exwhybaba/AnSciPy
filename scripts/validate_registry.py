@@ -1,6 +1,7 @@
 """Validate AnSciPy scientific knowledge registries."""
 
 import re
+from math import isfinite
 from pathlib import Path
 
 import yaml
@@ -34,6 +35,17 @@ def validate_unique(records, field):
 
     if len(values) != len(set(values)):
         raise ValueError(f"Duplicate values in field: {field}")
+
+
+def is_finite_number(value):
+    """Return whether a value is a finite real numerical scalar."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+
+    try:
+        return isfinite(value)
+    except (OverflowError, ValueError):
+        return False
 
 
 def validate_domains():
@@ -196,16 +208,54 @@ def validate_scientific_records():
                 raise ValueError("Function equation domain mismatch.")
 
     for validation in validations:
+        tolerance = validation.get("absolute_tolerance")
+
+        if not is_finite_number(tolerance) or tolerance < 0:
+            raise ValueError(
+                "Benchmark absolute tolerance must be a finite non-negative number."
+            )
+
         function_id = validation["function_id"]
-        equation_id = validation["equation_id"]
 
         if function_id not in function_map:
             raise ValueError("Unknown validation function.")
 
         function = function_map[function_id]
 
-        if equation_id not in function["equation_ids"]:
+        has_single_equation = "equation_id" in validation
+        has_multiple_equations = "equation_ids" in validation
+
+        if has_single_equation == has_multiple_equations:
+            raise ValueError(
+                "Validation must define either equation_id "
+                "or equation_ids, but not both."
+            )
+
+        if has_single_equation:
+            equation_ids = [validation["equation_id"]]
+        else:
+            equation_ids = validation["equation_ids"]
+
+        if not isinstance(equation_ids, list) or not equation_ids:
+            raise ValueError("Validation has no scientific equations.")
+
+        if not all(isinstance(item, str) for item in equation_ids):
+            raise ValueError("Invalid validation equation identifier.")
+
+        if len(equation_ids) != len(set(equation_ids)):
+            raise ValueError("Duplicate validation equation identifiers.")
+
+        validation_equations = set(equation_ids)
+        function_equations = set(function["equation_ids"])
+
+        if not validation_equations <= function_equations:
             raise ValueError("Validation equation mismatch.")
+
+        if function["return_type"] == "ProximateComposition":
+            if validation_equations != function_equations:
+                raise ValueError(
+                    "Structured validation must cover all function equations."
+                )
 
         domain = function["domain_id"]
 
@@ -220,6 +270,46 @@ def validate_scientific_records():
         for case in validation["cases"]:
             if set(case["inputs"]) != set(function["parameters"]):
                 raise ValueError("Benchmark parameter mismatch.")
+
+            expected = case["expected"]
+            return_type = function["return_type"]
+
+            if return_type == "ProximateComposition":
+                return_fields = function.get("return_fields")
+
+                if not isinstance(return_fields, dict) or not return_fields:
+                    raise ValueError("Structured function must define return fields.")
+
+                if not isinstance(expected, dict):
+                    raise ValueError("Structured benchmark must contain a dictionary.")
+
+                if set(expected) != set(return_fields):
+                    raise ValueError("Structured benchmark return fields mismatch.")
+
+                for field, unit in return_fields.items():
+                    value = expected[field]
+
+                    if unit == "percent":
+                        if not is_finite_number(value) or not 0 <= value <= 100:
+                            raise ValueError(
+                                f"Invalid percentage benchmark field: {field}"
+                            )
+
+                    elif unit == "categorical":
+                        if value not in ("as_fed", "dry_matter"):
+                            raise ValueError(f"Invalid reporting basis: {field}")
+
+                    else:
+                        raise ValueError(f"Unsupported structured field unit: {unit}")
+
+            elif return_type == "float":
+                if not is_finite_number(expected):
+                    raise ValueError(
+                        "Scalar benchmark must contain a finite numerical value."
+                    )
+
+            else:
+                raise ValueError(f"Unsupported function return type: {return_type}")
 
     return {
         "references": len(references),

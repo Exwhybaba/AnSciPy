@@ -88,3 +88,53 @@ All notable changes to AnSciPy will be documented in this file.
 - Added integrated detergent fibre examples to the README.
 - Achieved 882 passing automated tests with 100% statement
   and branch coverage.
+- Added a dedicated integrated proximate composition module.
+- Added the immutable ProximateComposition data structure.
+- Added the proximate_analysis public computational interface.
+- Added integrated moisture, organic matter, nitrogen-free
+  extract and total carbohydrate calculations.
+- Added proximate composition mass balance verification.
+- Added relative floating-point composition tolerance.
+- Added integrated as-fed and dry matter basis conversions.
+- Added preservation of original sample dry matter metadata.
+- Added structured dictionary export for composition results.
+- Added 292 dedicated proximate composition tests.
+- Registered the integrated proximate analysis function.
+- Added six structured synthetic analytical benchmarks.
+- Extended the scientific registry to support structured
+  computational results and multiple equation relationships.
+- Added 156 dedicated scientific registry validator tests.
+- Added 141 dedicated benchmark engine tests.
+- Strengthened registry identifier and relationship validation.
+- Strengthened numerical benchmark tolerance validation.
+- Added structured benchmark result verification.
+- Added integrated proximate analysis literature review
+  documentation and executable examples.
+- Reconciled the master Excel scientific knowledge registry
+  with the authoritative YAML registries.
+- Achieved 1,477 passing automated tests and 29 passing
+  documentation tests.
+- Achieved 100% statement and branch coverage across the
+  AnSciPy package and scientific registry validator.
+- Added source distribution manifest for scientific
+  registries, research documentation, automated tests
+  and registry validation infrastructure.
+
+### Changed
+
+- Established the YAML registries as the authoritative
+  structured scientific knowledge source.
+- Updated the Excel master registry to serve as a
+  complementary research and planning resource.
+- Distinguished computational verification from original
+  scientific source verification and independent validation.
+- Updated all nine scientific reference verification
+  statuses to pending_review.
+- Updated all 24 scientific equation verification statuses
+  to pending_review.
+- Clarified detergent fibre methodology and protein
+  correction assumptions.
+- Updated project development statistics and scientific
+  readiness documentation.
+- Updated package licence metadata using an SPDX
+  licence expression and explicit licence file declaration.

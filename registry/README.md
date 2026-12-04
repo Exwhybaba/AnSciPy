@@ -36,6 +36,31 @@ Every scientific equation must have a traceable reference or documented mathemat
 
 Species applicability must be established for each species-dependent model.
 
+
+### Scientific Verification Status
+
+AnSciPy distinguishes between scientific source verification,
+computational implementation and independent scientific
+validation.
+
+Reference and equation verification statuses describe the
+extent to which original scientific publications have been
+examined.
+
+Candidate reference sections and equation locators must not
+be interpreted as independently confirmed source locations.
+
+Passing analytical benchmarks establishes agreement with
+specified mathematical expectations. It does not establish
+the accuracy of laboratory measurements, methodological
+suitability or biological predictions.
+
+Synthetic benchmark data must be explicitly distinguished
+from published measurements and independent experimental data.
+
+Independent scientific validation and expert review must
+be documented separately.
+
 ## Validation
 
 Run the following command from the project root:
@@ -48,4 +73,11 @@ Structural registry validation does not establish scientific accuracy.
 
 Registry changes should undergo technical and scientific review.
 
-Machine-readable YAML records will serve as the canonical structured registry once they have been reconciled with the Excel master registry.
+The machine-readable YAML files are the authoritative
+structured scientific registry.
+
+The Excel master registry serves as a complementary
+human-readable research, planning and reporting resource.
+
+Any discrepancies between the two systems must be
+investigated and reconciled through documented review.

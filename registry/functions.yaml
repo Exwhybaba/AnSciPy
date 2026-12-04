@@ -260,8 +260,8 @@ functions:
       - dry_matter_percent
     return_type: float
     return_unit: same_as_input_concentration
-    implementation_status: planned
-    validation_status: pending
+    implementation_status: implemented
+    validation_status: analytical_benchmarks_passed
 
   - id: FN-D20-0016
     name: convert_nutrient_basis
@@ -274,8 +274,8 @@ functions:
       - target_dry_matter_percent
     return_type: float
     return_unit: same_as_input_concentration
-    implementation_status: planned
-    validation_status: pending
+    implementation_status: implemented
+    validation_status: analytical_benchmarks_passed
 
   - id: FN-D20-0017
     name: dry_matter_mass
@@ -287,8 +287,8 @@ functions:
       - dry_matter_percent
     return_type: float
     return_unit: same_as_input_mass
-    implementation_status: planned
-    validation_status: pending
+    implementation_status: implemented
+    validation_status: analytical_benchmarks_passed
 
   - id: FN-D20-0018
     name: as_fed_mass
@@ -385,5 +385,38 @@ functions:
       - ndicp_percent
     return_type: float
     return_unit: percent
+    implementation_status: implemented
+    validation_status: analytical_benchmarks_passed
+
+  - id: FN-D20-0025
+    name: proximate_analysis
+    module: anscipy.feeds.composition
+    domain_id: D20
+    equation_ids:
+      - EQ-D20-0002
+      - EQ-D20-0007
+      - EQ-D20-0012
+      - EQ-D20-0013
+    parameters:
+      - dry_matter_percent
+      - crude_protein_percent
+      - ether_extract_percent
+      - crude_fibre_percent
+      - ash_percent
+    return_type: ProximateComposition
+    return_unit: structured
+    return_fields:
+      dry_matter_percent: percent
+      crude_protein_percent: percent
+      ether_extract_percent: percent
+      crude_fibre_percent: percent
+      ash_percent: percent
+      moisture_percent: percent
+      organic_matter_percent: percent
+      nitrogen_free_extract_percent: percent
+      total_carbohydrate_percent: percent
+      composition_total_percent: percent
+      basis: categorical
+      original_dry_matter_percent: percent
     implementation_status: implemented
     validation_status: analytical_benchmarks_passed

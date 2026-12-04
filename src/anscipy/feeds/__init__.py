@@ -7,6 +7,10 @@ from anscipy.feeds.basis import (
     dry_matter_mass,
     dry_matter_to_as_fed,
 )
+from anscipy.feeds.composition import (
+    ProximateComposition,
+    proximate_analysis,
+)
 from anscipy.feeds.fibre import (
     acid_detergent_fibre,
     acid_detergent_lignin,
@@ -56,4 +60,6 @@ __all__ = [
     "non_fibre_carbohydrate",
     "organic_matter",
     "total_carbohydrate",
+    "ProximateComposition",
+    "proximate_analysis",
 ]

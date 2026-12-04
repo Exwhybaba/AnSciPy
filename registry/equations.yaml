@@ -52,7 +52,7 @@ equations:
       - Drying may remove volatile compounds other than water.
       - The calculation does not verify laboratory methodology.
 
-    scientific_status: source_reviewed
+    scientific_status: pending_review
 
   - id: EQ-D20-0002
     name: Apparent Moisture Percentage
@@ -88,7 +88,7 @@ equations:
     limitations:
       - Loss on drying may include non-water volatile compounds.
 
-    scientific_status: source_reviewed
+    scientific_status: pending_review
 
   - id: EQ-D20-0003
     name: Dry Matter from Laboratory Dish Measurements
@@ -141,7 +141,7 @@ equations:
       - Measurement uncertainty is not modelled.
       - Laboratory method suitability must be established.
 
-    scientific_status: source_reviewed
+    scientific_status: pending_review
 
 
 
@@ -191,7 +191,7 @@ equations:
       - Crude protein equivalent may exceed 100 percent.
       - Laboratory measurement uncertainty is not modelled.
 
-    scientific_status: source_reviewed
+    scientific_status: pending_review
 
 
   
@@ -246,7 +246,7 @@ equations:
       - The referenced method excludes mineral mixtures.
       - Measurement uncertainty is not modelled.
 
-    scientific_status: source_reviewed
+    scientific_status: pending_review
 
   - id: EQ-D20-0006
     name: Crude Ash from Crucible Measurements
@@ -301,7 +301,7 @@ equations:
       - The referenced method excludes mineral mixtures.
       - Laboratory method suitability is not verified.
 
-    scientific_status: source_reviewed
+    scientific_status: pending_review
 
   - id: EQ-D20-0007
     name: Organic Matter Percentage
@@ -353,7 +353,7 @@ equations:
       - Errors in dry matter and ash affect the result.
       - Measurement basis cannot be inferred from numbers.
 
-    scientific_status: source_reviewed
+    scientific_status: pending_review
 
 
   - id: EQ-D20-0008
@@ -407,7 +407,7 @@ equations:
       - High-fat samples require method-specific consideration.
       - Measurement uncertainty is not modelled.
 
-    scientific_status: source_reviewed
+    scientific_status: pending_review
 
   - id: EQ-D20-0009
     name: Ether Extract from Flask Measurements
@@ -462,7 +462,7 @@ equations:
       - Blank correction is not implemented.
       - Measurement uncertainty is not modelled.
 
-    scientific_status: source_reviewed
+    scientific_status: pending_review
 
   - id: EQ-D20-0010
     name: Crude Fibre Percentage
@@ -523,7 +523,7 @@ equations:
       - The referenced method has a restricted analytical scope.
       - Measurement uncertainty is not modelled.
 
-    scientific_status: source_reviewed
+    scientific_status: pending_review
 
   - id: EQ-D20-0011
     name: Crude Fibre from Crucible Measurements
@@ -580,7 +580,7 @@ equations:
       - Blank correction is not implemented.
       - Measurement uncertainty is not modelled.
 
-    scientific_status: source_reviewed
+    scientific_status: pending_review
 
 
   - id: EQ-D20-0012
@@ -667,7 +667,7 @@ equations:
       - Inconsistent compositions are rejected.
       - Measurement uncertainty is not modelled.
 
-    scientific_status: source_reviewed
+    scientific_status: pending_review
 
   - id: EQ-D20-0013
     name: Total Carbohydrate by Difference
@@ -745,7 +745,7 @@ equations:
       - Non-protein nitrogen may distort the calculation.
       - Measurement uncertainty is not modelled.
 
-    scientific_status: source_reviewed
+    scientific_status: pending_review
 
 
 
@@ -791,7 +791,7 @@ equations:
       - Does not verify constituent-specific physical limits.
       - Measurement uncertainty is not modelled.
 
-    scientific_status: source_reviewed
+    scientific_status: pending_review
 
   - id: EQ-D20-0015
     name: Dry Matter to As-Fed Concentration
@@ -831,7 +831,7 @@ equations:
       - Zero target dry matter is a mathematical boundary.
       - Processing losses are not modelled.
 
-    scientific_status: source_reviewed
+    scientific_status: pending_review
 
   - id: EQ-D20-0016
     name: General Nutrient Basis Conversion
@@ -885,7 +885,7 @@ equations:
       - Does not model processing losses.
       - Not applicable to moisture concentration itself.
 
-    scientific_status: source_reviewed
+    scientific_status: pending_review
 
   - id: EQ-D20-0017
     name: Dry Matter Mass
@@ -922,7 +922,7 @@ equations:
     limitations:
       - Measurement uncertainty is not modelled.
 
-    scientific_status: source_reviewed
+    scientific_status: pending_review
 
   - id: EQ-D20-0018
     name: As-Fed Mass
@@ -963,7 +963,7 @@ equations:
       - Undefined at zero dry matter percentage.
       - Measurement uncertainty is not modelled.
 
-    scientific_status: source_reviewed
+    scientific_status: pending_review
 
 
   - id: EQ-D20-0019
@@ -1277,13 +1277,13 @@ equations:
     assumptions:
       - All inputs represent the same sample and basis.
       - NDF excludes residual ash.
-      - NDICP has not already been removed from NDF.
+      - Any supplied NDICP correction represents protein still included in NDF.
       - NDICP uses the same basis as total crude protein.
       - Dry matter equals 100 on a dry matter basis.
 
     limitations:
       - Indirect carbohydrate estimate.
-      - Zero NDICP assumes no additional protein correction.
+      - Zero NDICP is appropriate only when additional protein correction is unnecessary or negligible.
       - Does not directly measure starch or sugars.
       - Does not estimate digestible NFC.
       - Specialised urea corrections are not implemented.

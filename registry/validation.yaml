@@ -141,7 +141,7 @@ validations:
     function_id: FN-D20-0005
     equation_id: EQ-D20-0005
     validation_type: analytical_benchmark
-    status: pending
+    status: passed
     data_origin: synthetic
 
     cases:
@@ -175,7 +175,7 @@ validations:
     function_id: FN-D20-0006
     equation_id: EQ-D20-0006
     validation_type: analytical_benchmark
-    status: pending
+    status: passed
     data_origin: synthetic
 
     cases:
@@ -213,7 +213,7 @@ validations:
     function_id: FN-D20-0007
     equation_id: EQ-D20-0007
     validation_type: analytical_benchmark
-    status: pending
+    status: passed
     data_origin: synthetic
 
     cases:
@@ -358,7 +358,7 @@ validations:
     function_id: FN-D20-0011
     equation_id: EQ-D20-0011
     validation_type: analytical_benchmark
-    status: pending
+    status: passed
     data_origin: synthetic
 
     cases:
@@ -542,7 +542,7 @@ validations:
     function_id: FN-D20-0015
     equation_id: EQ-D20-0015
     validation_type: analytical_benchmark
-    status: pending
+    status: passed
     data_origin: synthetic
     absolute_tolerance: 1.0e-10
 
@@ -581,7 +581,7 @@ validations:
     function_id: FN-D20-0016
     equation_id: EQ-D20-0016
     validation_type: analytical_benchmark
-    status: pending
+    status: passed
     data_origin: synthetic
     absolute_tolerance: 1.0e-10
 
@@ -625,7 +625,7 @@ validations:
     function_id: FN-D20-0017
     equation_id: EQ-D20-0017
     validation_type: analytical_benchmark
-    status: pending
+    status: passed
     data_origin: synthetic
     absolute_tolerance: 1.0e-10
 
@@ -959,3 +959,143 @@ validations:
           ndf_percent: 0.0
           ndicp_percent: 0.0
         expected: 0.0
+
+
+  - id: VAL-D20-0025
+    function_id: FN-D20-0025
+    equation_ids:
+      - EQ-D20-0002
+      - EQ-D20-0007
+      - EQ-D20-0012
+      - EQ-D20-0013
+    validation_type: analytical_benchmark
+    status: passed
+    data_origin: synthetic
+    absolute_tolerance: 1.0e-10
+
+    cases:
+      - name: standard_feed_composition
+        inputs:
+          dry_matter_percent: 90.0
+          crude_protein_percent: 18.0
+          ether_extract_percent: 4.0
+          crude_fibre_percent: 7.0
+          ash_percent: 6.0
+        expected:
+          dry_matter_percent: 90.0
+          crude_protein_percent: 18.0
+          ether_extract_percent: 4.0
+          crude_fibre_percent: 7.0
+          ash_percent: 6.0
+          moisture_percent: 10.0
+          organic_matter_percent: 84.0
+          nitrogen_free_extract_percent: 55.0
+          total_carbohydrate_percent: 62.0
+          composition_total_percent: 100.0
+          basis: as_fed
+          original_dry_matter_percent: 90.0
+
+      - name: complete_dry_matter_sample
+        inputs:
+          dry_matter_percent: 100.0
+          crude_protein_percent: 20.0
+          ether_extract_percent: 5.0
+          crude_fibre_percent: 10.0
+          ash_percent: 8.0
+        expected:
+          dry_matter_percent: 100.0
+          crude_protein_percent: 20.0
+          ether_extract_percent: 5.0
+          crude_fibre_percent: 10.0
+          ash_percent: 8.0
+          moisture_percent: 0.0
+          organic_matter_percent: 92.0
+          nitrogen_free_extract_percent: 57.0
+          total_carbohydrate_percent: 67.0
+          composition_total_percent: 100.0
+          basis: as_fed
+          original_dry_matter_percent: 100.0
+
+      - name: zero_dry_matter
+        inputs:
+          dry_matter_percent: 0.0
+          crude_protein_percent: 0.0
+          ether_extract_percent: 0.0
+          crude_fibre_percent: 0.0
+          ash_percent: 0.0
+        expected:
+          dry_matter_percent: 0.0
+          crude_protein_percent: 0.0
+          ether_extract_percent: 0.0
+          crude_fibre_percent: 0.0
+          ash_percent: 0.0
+          moisture_percent: 100.0
+          organic_matter_percent: 0.0
+          nitrogen_free_extract_percent: 0.0
+          total_carbohydrate_percent: 0.0
+          composition_total_percent: 100.0
+          basis: as_fed
+          original_dry_matter_percent: 0.0
+
+      - name: complete_component_balance
+        inputs:
+          dry_matter_percent: 80.0
+          crude_protein_percent: 30.0
+          ether_extract_percent: 10.0
+          crude_fibre_percent: 25.0
+          ash_percent: 15.0
+        expected:
+          dry_matter_percent: 80.0
+          crude_protein_percent: 30.0
+          ether_extract_percent: 10.0
+          crude_fibre_percent: 25.0
+          ash_percent: 15.0
+          moisture_percent: 20.0
+          organic_matter_percent: 65.0
+          nitrogen_free_extract_percent: 0.0
+          total_carbohydrate_percent: 25.0
+          composition_total_percent: 100.0
+          basis: as_fed
+          original_dry_matter_percent: 80.0
+
+      - name: high_moisture_feed
+        inputs:
+          dry_matter_percent: 25.0
+          crude_protein_percent: 4.0
+          ether_extract_percent: 1.0
+          crude_fibre_percent: 7.0
+          ash_percent: 2.0
+        expected:
+          dry_matter_percent: 25.0
+          crude_protein_percent: 4.0
+          ether_extract_percent: 1.0
+          crude_fibre_percent: 7.0
+          ash_percent: 2.0
+          moisture_percent: 75.0
+          organic_matter_percent: 23.0
+          nitrogen_free_extract_percent: 11.0
+          total_carbohydrate_percent: 18.0
+          composition_total_percent: 100.0
+          basis: as_fed
+          original_dry_matter_percent: 25.0
+
+      - name: decimal_composition
+        inputs:
+          dry_matter_percent: 88.5
+          crude_protein_percent: 16.2
+          ether_extract_percent: 3.7
+          crude_fibre_percent: 8.4
+          ash_percent: 5.6
+        expected:
+          dry_matter_percent: 88.5
+          crude_protein_percent: 16.2
+          ether_extract_percent: 3.7
+          crude_fibre_percent: 8.4
+          ash_percent: 5.6
+          moisture_percent: 11.5
+          organic_matter_percent: 82.9
+          nitrogen_free_extract_percent: 54.6
+          total_carbohydrate_percent: 63.0
+          composition_total_percent: 100.0
+          basis: as_fed
+          original_dry_matter_percent: 88.5

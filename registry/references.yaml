@@ -18,7 +18,7 @@ references:
       - D02
       - D20
 
-    verified_sections:
+    candidate_sections:
       - title: Dry Matter
         pages: "83-85"
         calculation_pages: "84-85"
@@ -48,13 +48,13 @@ references:
 
       - title: Neutral Detergent Fibre - Filtration Method
         pages: "101-102"
-        notes: Section location verified; calculation details pending review.
+        notes: Candidate section location; original source verification pending.
 
       - title: Acid Detergent Fibre and Lignin - Filtration Method
         pages: "103-105"
-        notes: Section location verified; calculation details pending review.
+        notes: Candidate section location; original source verification pending.
 
-    verification_status: partially_reviewed
+    verification_status: pending_review
 
     access_status: publicly_accessible
 
@@ -76,11 +76,11 @@ references:
       - D19
       - D20
 
-    verified_sections:
+    candidate_sections:
       - title: Nitrogen-free extract
         section: "3.6"
 
-    verification_status: partially_reviewed
+    verification_status: pending_review
     access_status: publicly_accessible
     redistribution_status: not_assessed
 
@@ -101,11 +101,11 @@ references:
       - D19
       - D20
 
-    verified_sections:
+    candidate_sections:
       - title: Introduction to Nutrition
         subsection: Nitrogen-Free Extract
 
-    verification_status: partially_reviewed
+    verification_status: pending_review
     access_status: publicly_accessible
     redistribution_status: not_assessed
 
@@ -126,11 +126,11 @@ references:
       - D20
       - D22
 
-    verified_sections:
+    candidate_sections:
       - title: Comparison of nutrient content for generic grass pasture and hay
         locator: Table 1
 
-    verification_status: partially_reviewed
+    verification_status: pending_review
     access_status: publicly_accessible
     redistribution_status: not_assessed
 
@@ -150,11 +150,11 @@ references:
       - D20
       - D22
 
-    verified_sections:
+    candidate_sections:
       - title: Determining Forage Dry Matter
         locator: Video transcript
 
-    verification_status: partially_reviewed
+    verification_status: pending_review
     access_status: publicly_accessible
     redistribution_status: not_assessed
 
@@ -258,21 +258,23 @@ references:
 
     domains: [D19, D20, D22]
 
-    verified_sections:
+    candidate_sections:
       - title: Energy
         chapter: 2
         pages: "14"
         locator: Equation 2-4a
 
-    verification_status: partially_reviewed
+    verification_status: pending_review
     access_status: publicly_accessible
     redistribution_status: not_assessed
 
     notes: >
-      Equation 2-4a includes a protein-corrected
-      non-fibre carbohydrate expression within
-      the truly digestible NFC model.
+      Candidate reference for protein-corrected non-fibre
+      carbohydrate estimation.
 
-      The initial AnSciPy implementation uses
-      only the composition estimation component,
-      not the complete digestibility model.
+      The proposed equation locator and methodological
+      assumptions require confirmation against the original
+      publication.
+
+      AnSciPy estimates carbohydrate composition rather
+      than truly digestible non-fibre carbohydrate.
