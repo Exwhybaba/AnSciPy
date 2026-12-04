@@ -123,21 +123,6 @@ def validate_species():
     return len(species)
 
 
-def main():
-    """Validate the available scientific registries."""
-    domain_count = validate_domains()
-    species_count = validate_species()
-
-    print("AnSciPy Scientific Registry")
-    print("-" * 35)
-    print(f"Scientific domains: {domain_count}")
-    print(f"Animal taxa: {species_count}")
-    print("Domain registry validation passed.")
-    print("Species registry validation passed.")
-    print("-" * 35)
-    print("All configured registry checks passed.")
-
-
 def validate_scientific_records():
     """Validate scientific registry identifiers and relationships."""
     domains = load_registry("domains.yaml")["domains"]
@@ -243,6 +228,25 @@ def validate_scientific_records():
         "validations": len(validations),
         "benchmark_cases": sum(len(record["cases"]) for record in validations),
     }
+
+
+def main():
+    """Validate all configured scientific registries."""
+    domain_count = validate_domains()
+    species_count = validate_species()
+    counts = validate_scientific_records()
+
+    print("AnSciPy Scientific Registry")
+    print("-" * 40)
+    print(f"Scientific domains: {domain_count}")
+    print(f"Animal taxa: {species_count}")
+    print(f"Scientific references: {counts['references']}")
+    print(f"Scientific equations: {counts['equations']}")
+    print(f"Function specifications: {counts['functions']}")
+    print(f"Validation records: {counts['validations']}")
+    print(f"Benchmark cases: {counts['benchmark_cases']}")
+    print("-" * 40)
+    print("All configured registry checks passed.")
 
 
 if __name__ == "__main__":
