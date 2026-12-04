@@ -56,3 +56,52 @@ references:
       Provides laboratory analytical procedures and calculations
       for animal feed analysis. Individual methods must be
       reviewed before implementation.
+
+
+  - id: REF-0002
+    type: technical_manual
+    title: "Nutrition of Fish and Crustaceans: A Laboratory Manual"
+    publisher: Food and Agriculture Organization of the United Nations
+    url: https://www.fao.org/4/ab479e/AB479E03.htm
+
+    domains:
+      - D19
+      - D20
+
+    verified_sections:
+      - title: Nitrogen-free extract
+        section: "3.6"
+
+    verification_status: partially_reviewed
+    access_status: publicly_accessible
+    redistribution_status: not_assessed
+
+    notes: >
+      Provides the conventional nitrogen-free extract
+      calculation by difference and discusses the
+      accumulation of analytical errors.
+
+  - id: REF-0003
+    type: textbook
+    title: A Guide to the Principles of Animal Nutrition
+    authors:
+      - Gita Cherian
+    publisher: Oregon State University
+    url: https://open.oregonstate.education/animalnutrition/chapter/introduction-nutrition/
+
+    domains:
+      - D19
+      - D20
+
+    verified_sections:
+      - title: Introduction to Nutrition
+        subsection: Nitrogen-Free Extract
+
+    verification_status: partially_reviewed
+    access_status: publicly_accessible
+    redistribution_status: not_assessed
+
+    notes: >
+      Describes conventional proximate analysis,
+      nitrogen-free extract and the limitations
+      of carbohydrate estimation by difference.

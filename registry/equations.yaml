@@ -582,3 +582,167 @@ equations:
 
     scientific_status: source_reviewed
 
+
+  - id: EQ-D20-0012
+    name: Nitrogen-Free Extract Percentage
+    domain_id: D20
+
+    reference_ids:
+      - REF-0002
+      - REF-0003
+
+    reference_locator: >
+      FAO section 3.6; Oregon State University,
+      Introduction to Nutrition, Nitrogen-Free Extract.
+
+    expression: >
+      dry_matter_percent -
+      (crude_protein_percent + ether_extract_percent +
+      crude_fibre_percent + ash_percent)
+
+    derivation: >
+      Substitution of dry matter for 100 minus
+      moisture in the conventional proximate
+      analysis equation.
+
+    inputs:
+      - name: dry_matter_percent
+        quantity: mass_percentage
+        unit: percent
+        minimum: 0
+        maximum: 100
+
+      - name: crude_protein_percent
+        quantity: mass_percentage
+        unit: percent
+        minimum: 0
+        maximum: 100
+
+      - name: ether_extract_percent
+        quantity: mass_percentage
+        unit: percent
+        minimum: 0
+        maximum: 100
+
+      - name: crude_fibre_percent
+        quantity: mass_percentage
+        unit: percent
+        minimum: 0
+        maximum: 100
+
+      - name: ash_percent
+        quantity: mass_percentage
+        unit: percent
+        minimum: 0
+        maximum: 100
+
+    output:
+      name: nitrogen_free_extract
+      unit: percent
+      minimum: 0
+      maximum: 100
+
+    constraints:
+      - >
+        crude_protein_percent + ether_extract_percent +
+        crude_fibre_percent + ash_percent
+        <= dry_matter_percent
+
+    applicability:
+      species_dependent: false
+      material: feed_sample
+
+    assumptions:
+      - All measurements describe the same feed material.
+      - All percentages use the same reporting basis.
+      - Dry matter is 100 on a dry matter basis.
+      - Conventional proximate analysis is applicable.
+
+    limitations:
+      - NFE is calculated rather than directly measured.
+      - Errors in other measurements affect the result.
+      - NFE is not a direct measure of digestible carbohydrate.
+      - NFE is not equivalent to non-fibre carbohydrate.
+      - Non-protein nitrogen may distort the calculation.
+      - Inconsistent compositions are rejected.
+      - Measurement uncertainty is not modelled.
+
+    scientific_status: source_reviewed
+
+  - id: EQ-D20-0013
+    name: Total Carbohydrate by Difference
+    domain_id: D20
+
+    reference_ids:
+      - REF-0002
+      - REF-0003
+
+    reference_locator: >
+      Derived from the conventional proximate
+      analysis framework and NFE equation.
+
+    expression: >
+      dry_matter_percent -
+      (crude_protein_percent +
+      ether_extract_percent + ash_percent)
+
+    derivation: >
+      Total carbohydrate by difference is
+      conventionally represented by crude fibre
+      plus nitrogen-free extract. Substitution
+      of the NFE equation eliminates crude fibre.
+
+    inputs:
+      - name: dry_matter_percent
+        quantity: mass_percentage
+        unit: percent
+        minimum: 0
+        maximum: 100
+
+      - name: crude_protein_percent
+        quantity: mass_percentage
+        unit: percent
+        minimum: 0
+        maximum: 100
+
+      - name: ether_extract_percent
+        quantity: mass_percentage
+        unit: percent
+        minimum: 0
+        maximum: 100
+
+      - name: ash_percent
+        quantity: mass_percentage
+        unit: percent
+        minimum: 0
+        maximum: 100
+
+    output:
+      name: total_carbohydrate
+      unit: percent
+      minimum: 0
+      maximum: 100
+
+    constraints:
+      - >
+        crude_protein_percent + ether_extract_percent +
+        ash_percent <= dry_matter_percent
+
+    applicability:
+      species_dependent: false
+      material: feed_sample
+
+    assumptions:
+      - All percentages use the same reporting basis.
+      - Measurements describe the same feed material.
+      - Conventional proximate analysis is applicable.
+
+    limitations:
+      - This is an operational estimate by difference.
+      - Non-carbohydrate organic compounds may contribute.
+      - Individual carbohydrates are not quantified.
+      - Carbohydrate digestibility is not estimated.
+      - Non-protein nitrogen may distort the calculation.
+      - Measurement uncertainty is not modelled.
+
+    scientific_status: source_reviewed

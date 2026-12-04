@@ -46,3 +46,14 @@ All notable changes to AnSciPy will be documented in this file.
 - Sixteen registered analytical benchmarks.
 - Fibre residue and extraction mass validation.
 - Laboratory tare and measurement scale invariance tests.
+- Nitrogen-free extract estimation by difference.
+- Total carbohydrate estimation by difference.
+- Shared composition difference calculation helper.
+- Floating-point tolerance for composition boundaries.
+- Two additional scientific references.
+- Scientific specifications for carbohydrate estimation.
+- Ten registered analytical benchmarks.
+- Proximate composition mass balance tests.
+- Carbohydrate and organic matter identity tests.
+- Reporting basis consistency tests.
+- Validation of inconsistent proximate compositions.

@@ -13,6 +13,7 @@ https://www.fao.org/4/i2441e/i2441e00.pdf
 Scientific reference identifier: REF-0001.
 """
 
+from math import fsum
 from numbers import Real
 
 from anscipy.core.constants import PERCENTAGE_FACTOR
@@ -23,6 +24,8 @@ from anscipy.core.validation import (
     validate_percentage,
     validate_positive,
 )
+
+_COMPOSITION_TOLERANCE = 1e-12
 
 
 def dry_matter(
@@ -774,3 +777,225 @@ def crude_fibre_from_crucible(
         )
 
     return (fibre_mass / sample) * PERCENTAGE_FACTOR
+
+
+def _composition_difference(
+    dry_matter_percent: float,
+    *components: float,
+) -> float:
+    """Calculate a non-negative composition remainder.
+
+    Inputs must already have been validated.
+
+    Negligible negative differences caused by floating-point
+    arithmetic are corrected to zero. Larger negative
+    differences indicate an inconsistent composition.
+    """
+    remainder = fsum((dry_matter_percent, *(-value for value in components)))
+
+    if remainder < -_COMPOSITION_TOLERANCE:
+        raise ScientificDomainError(
+            "The sum of the supplied components must not exceed dry matter."
+        )
+
+    return max(0.0, remainder)
+
+
+def nitrogen_free_extract(
+    dry_matter_percent: Real,
+    crude_protein_percent: Real,
+    ether_extract_percent: Real,
+    crude_fibre_percent: Real,
+    ash_percent: Real,
+) -> float:
+    """Estimate nitrogen-free extract by difference.
+
+    Scientific equation: EQ-D20-0012.
+    Scientific references: REF-0002, REF-0003.
+
+    Parameters
+    ----------
+    dry_matter_percent : Real
+        Dry matter percentage of the sample.
+        Use 100 for dry matter basis calculations.
+    crude_protein_percent : Real
+        Crude protein percentage.
+    ether_extract_percent : Real
+        Ether extract percentage.
+    crude_fibre_percent : Real
+        Crude fibre percentage.
+    ash_percent : Real
+        Crude ash percentage.
+
+    Returns
+    -------
+    float
+        Nitrogen-free extract percentage on the
+        supplied reporting basis.
+
+    Raises
+    ------
+    ValidationError
+        If an input is not a finite real number.
+    ScientificDomainError
+        If an input is outside the valid percentage
+        range or the component sum exceeds dry matter.
+
+    Notes
+    -----
+    All measurements must describe the same feed
+    material and use the same reporting basis.
+
+    Nitrogen-free extract is an operational estimate
+    by difference, not a direct measurement of
+    carbohydrate content or digestibility.
+
+    Errors in the individual analytical measurements
+    contribute to the calculated result.
+
+    Crude protein equivalents above 100 percent are
+    not supported by this composition calculation.
+
+    References
+    ----------
+    FAO. Nutrition of Fish and Crustaceans:
+    A Laboratory Manual, section 3.6.
+
+    Cherian, G. A Guide to the Principles of Animal
+    Nutrition. Introduction to Nutrition.
+
+    Examples
+    --------
+    >>> nitrogen_free_extract(90, 20, 5, 14, 7)
+    44.0
+    >>> nitrogen_free_extract(100, 20, 5, 14, 7)
+    54.0
+    """
+    dm = validate_percentage(
+        dry_matter_percent,
+        "dry_matter_percent",
+    )
+
+    cp = validate_percentage(
+        crude_protein_percent,
+        "crude_protein_percent",
+    )
+
+    ee = validate_percentage(
+        ether_extract_percent,
+        "ether_extract_percent",
+    )
+
+    cf = validate_percentage(
+        crude_fibre_percent,
+        "crude_fibre_percent",
+    )
+
+    ash = validate_percentage(
+        ash_percent,
+        "ash_percent",
+    )
+
+    return _composition_difference(
+        dm,
+        cp,
+        ee,
+        cf,
+        ash,
+    )
+
+
+def total_carbohydrate(
+    dry_matter_percent: Real,
+    crude_protein_percent: Real,
+    ether_extract_percent: Real,
+    ash_percent: Real,
+) -> float:
+    """Estimate total carbohydrate by difference.
+
+    Scientific equation: EQ-D20-0013.
+    Scientific references: REF-0002, REF-0003.
+
+    Parameters
+    ----------
+    dry_matter_percent : Real
+        Dry matter percentage of the sample.
+        Use 100 for dry matter basis calculations.
+    crude_protein_percent : Real
+        Crude protein percentage.
+    ether_extract_percent : Real
+        Ether extract percentage.
+    ash_percent : Real
+        Crude ash percentage.
+
+    Returns
+    -------
+    float
+        Estimated total carbohydrate percentage
+        on the supplied reporting basis.
+
+    Raises
+    ------
+    ValidationError
+        If an input is not a finite real number.
+    ScientificDomainError
+        If an input is outside the valid percentage
+        range or the component sum exceeds dry matter.
+
+    Notes
+    -----
+    All measurements must describe the same feed
+    material and use the same reporting basis.
+
+    Under conventional proximate analysis, this
+    estimate equals crude fibre plus nitrogen-free
+    extract for a consistent composition.
+
+    The result may include non-carbohydrate organic
+    compounds and does not quantify individual
+    carbohydrates or their digestibility.
+
+    Crude protein equivalents above 100 percent are
+    not supported by this composition calculation.
+
+    References
+    ----------
+    FAO. Nutrition of Fish and Crustaceans:
+    A Laboratory Manual, section 3.6.
+
+    Cherian, G. A Guide to the Principles of Animal
+    Nutrition. Introduction to Nutrition.
+
+    Examples
+    --------
+    >>> total_carbohydrate(90, 20, 5, 7)
+    58.0
+    >>> total_carbohydrate(100, 20, 5, 7)
+    68.0
+    """
+    dm = validate_percentage(
+        dry_matter_percent,
+        "dry_matter_percent",
+    )
+
+    cp = validate_percentage(
+        crude_protein_percent,
+        "crude_protein_percent",
+    )
+
+    ee = validate_percentage(
+        ether_extract_percent,
+        "ether_extract_percent",
+    )
+
+    ash = validate_percentage(
+        ash_percent,
+        "ash_percent",
+    )
+
+    return _composition_difference(
+        dm,
+        cp,
+        ee,
+        ash,
+    )

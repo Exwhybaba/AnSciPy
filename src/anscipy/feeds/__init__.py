@@ -11,7 +11,9 @@ from anscipy.feeds.proximate import (
     ether_extract,
     ether_extract_from_flask,
     moisture_content,
+    nitrogen_free_extract,
     organic_matter,
+    total_carbohydrate,
 )
 
 __all__ = [
@@ -25,5 +27,7 @@ __all__ = [
     "ether_extract",
     "ether_extract_from_flask",
     "moisture_content",
+    "nitrogen_free_extract",
     "organic_matter",
+    "total_carbohydrate",
 ]

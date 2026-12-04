@@ -282,7 +282,7 @@ validations:
     function_id: FN-D20-0009
     equation_id: EQ-D20-0009
     validation_type: analytical_benchmark
-    status: pending
+    status: passed
     data_origin: synthetic
 
     cases:
@@ -320,7 +320,7 @@ validations:
     function_id: FN-D20-0010
     equation_id: EQ-D20-0010
     validation_type: analytical_benchmark
-    status: pending
+    status: passed
     data_origin: synthetic
 
     cases:
@@ -389,5 +389,111 @@ validations:
           crucible_dry_residue_mass: 32
           crucible_ash_mass: 30.5
         expected: 15.0
+
+    absolute_tolerance: 1.0e-10
+
+
+  - id: VAL-D20-0012
+    function_id: FN-D20-0012
+    equation_id: EQ-D20-0012
+    validation_type: analytical_benchmark
+    status: passed
+    data_origin: synthetic
+
+    cases:
+      - name: typical_as_fed_sample
+        inputs:
+          dry_matter_percent: 90
+          crude_protein_percent: 20
+          ether_extract_percent: 5
+          crude_fibre_percent: 14
+          ash_percent: 7
+        expected: 44.0
+
+      - name: dry_matter_basis
+        inputs:
+          dry_matter_percent: 100
+          crude_protein_percent: 20
+          ether_extract_percent: 5
+          crude_fibre_percent: 14
+          ash_percent: 7
+        expected: 54.0
+
+      - name: zero_nitrogen_free_extract
+        inputs:
+          dry_matter_percent: 90
+          crude_protein_percent: 40
+          ether_extract_percent: 20
+          crude_fibre_percent: 20
+          ash_percent: 10
+        expected: 0.0
+
+      - name: maximum_mathematical_boundary
+        inputs:
+          dry_matter_percent: 100
+          crude_protein_percent: 0
+          ether_extract_percent: 0
+          crude_fibre_percent: 0
+          ash_percent: 0
+        expected: 100.0
+
+      - name: zero_dry_matter
+        inputs:
+          dry_matter_percent: 0
+          crude_protein_percent: 0
+          ether_extract_percent: 0
+          crude_fibre_percent: 0
+          ash_percent: 0
+        expected: 0.0
+
+    absolute_tolerance: 1.0e-10
+
+  - id: VAL-D20-0013
+    function_id: FN-D20-0013
+    equation_id: EQ-D20-0013
+    validation_type: analytical_benchmark
+    status: passed
+    data_origin: synthetic
+
+    cases:
+      - name: typical_as_fed_sample
+        inputs:
+          dry_matter_percent: 90
+          crude_protein_percent: 20
+          ether_extract_percent: 5
+          ash_percent: 7
+        expected: 58.0
+
+      - name: dry_matter_basis
+        inputs:
+          dry_matter_percent: 100
+          crude_protein_percent: 20
+          ether_extract_percent: 5
+          ash_percent: 7
+        expected: 68.0
+
+      - name: zero_carbohydrate
+        inputs:
+          dry_matter_percent: 90
+          crude_protein_percent: 50
+          ether_extract_percent: 30
+          ash_percent: 10
+        expected: 0.0
+
+      - name: maximum_mathematical_boundary
+        inputs:
+          dry_matter_percent: 100
+          crude_protein_percent: 0
+          ether_extract_percent: 0
+          ash_percent: 0
+        expected: 100.0
+
+      - name: zero_dry_matter
+        inputs:
+          dry_matter_percent: 0
+          crude_protein_percent: 0
+          ether_extract_percent: 0
+          ash_percent: 0
+        expected: 0.0
 
     absolute_tolerance: 1.0e-10

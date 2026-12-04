@@ -194,3 +194,43 @@ functions:
     return_unit: percent
     implementation_status: implemented
     validation_status: analytical_benchmarks_passed
+
+
+  - id: FN-D20-0012
+    name: nitrogen_free_extract
+    module: anscipy.feeds.proximate
+    domain_id: D20
+
+    equation_ids:
+      - EQ-D20-0012
+
+    parameters:
+      - dry_matter_percent
+      - crude_protein_percent
+      - ether_extract_percent
+      - crude_fibre_percent
+      - ash_percent
+
+    return_type: float
+    return_unit: percent
+    implementation_status: implemented
+    validation_status: analytical_benchmarks_passed
+
+  - id: FN-D20-0013
+    name: total_carbohydrate
+    module: anscipy.feeds.proximate
+    domain_id: D20
+
+    equation_ids:
+      - EQ-D20-0013
+
+    parameters:
+      - dry_matter_percent
+      - crude_protein_percent
+      - ether_extract_percent
+      - ash_percent
+
+    return_type: float
+    return_unit: percent
+    implementation_status: implemented
+    validation_status: analytical_benchmarks_passed

@@ -16,7 +16,9 @@ from anscipy.feeds import (
     ether_extract,
     ether_extract_from_flask,
     moisture_content,
+    nitrogen_free_extract,
     organic_matter,
+    total_carbohydrate,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -34,6 +36,8 @@ FUNCTIONS = {
     "FN-D20-0009": ether_extract_from_flask,
     "FN-D20-0010": crude_fibre,
     "FN-D20-0011": crude_fibre_from_crucible,
+    "FN-D20-0012": nitrogen_free_extract,
+    "FN-D20-0013": total_carbohydrate,
 }
 
 
