@@ -193,3 +193,166 @@ equations:
 
     scientific_status: source_reviewed
 
+
+  
+  - id: EQ-D20-0005
+    name: Crude Ash Percentage
+    domain_id: D20
+
+    reference_ids:
+      - REF-0001
+
+    reference_locator: "Crude Ash, page 86, section 7"
+
+    expression: "(ash_mass / sample_mass) * 100"
+
+    derivation: >
+      Gravimetric ash calculation expressed using
+      net sample and residue masses.
+
+    inputs:
+      - name: sample_mass
+        quantity: mass
+        unit: any_consistent_mass_unit
+        constraint: strictly_positive
+
+      - name: ash_mass
+        quantity: mass
+        unit: any_consistent_mass_unit
+        constraint: non_negative
+
+    output:
+      name: ash_content
+      unit: percent
+      minimum: 0
+      maximum: 100
+
+    constraints:
+      - "ash_mass <= sample_mass"
+
+    applicability:
+      species_dependent: false
+      material: feed_sample
+
+    assumptions:
+      - Both masses use the same measurement unit.
+      - Both measurements relate to the same sample.
+      - Appropriate incineration has been performed.
+
+    limitations:
+      - Ash does not identify individual minerals.
+      - Mineral volatilisation may affect recovery.
+      - Incomplete combustion may affect the result.
+      - The referenced method excludes mineral mixtures.
+      - Measurement uncertainty is not modelled.
+
+    scientific_status: source_reviewed
+
+  - id: EQ-D20-0006
+    name: Crude Ash from Crucible Measurements
+    domain_id: D20
+
+    reference_ids:
+      - REF-0001
+
+    reference_locator: "Crude Ash, page 86, section 7"
+
+    expression: >
+      ((crucible_ash_mass - crucible_mass) /
+      (crucible_sample_mass - crucible_mass)) * 100
+
+    inputs:
+      - name: crucible_mass
+        quantity: mass
+        unit: any_consistent_mass_unit
+        constraint: strictly_positive
+
+      - name: crucible_sample_mass
+        quantity: mass
+        unit: any_consistent_mass_unit
+
+      - name: crucible_ash_mass
+        quantity: mass
+        unit: any_consistent_mass_unit
+
+    output:
+      name: ash_content
+      unit: percent
+      minimum: 0
+      maximum: 100
+
+    constraints:
+      - "crucible_sample_mass > crucible_mass"
+      - "crucible_ash_mass >= crucible_mass"
+      - "crucible_ash_mass <= crucible_sample_mass"
+
+    applicability:
+      species_dependent: false
+      material: feed_sample
+
+    assumptions:
+      - The same crucible is used throughout.
+      - All measurements use the same mass unit.
+      - Crucible mass remains unchanged.
+      - Appropriate incineration has been performed.
+
+    limitations:
+      - Measurement uncertainty is not modelled.
+      - The referenced method excludes mineral mixtures.
+      - Laboratory method suitability is not verified.
+
+    scientific_status: source_reviewed
+
+  - id: EQ-D20-0007
+    name: Organic Matter Percentage
+    domain_id: D20
+
+    reference_ids:
+      - REF-0001
+
+    reference_locator: "Introduction, page 81"
+
+    expression: "dry_matter_percent - ash_percent"
+
+    derivation: >
+      Organic matter is calculated by subtracting
+      ash from dry matter on a consistent basis.
+
+    inputs:
+      - name: dry_matter_percent
+        quantity: mass_percentage
+        unit: percent
+        minimum: 0
+        maximum: 100
+
+      - name: ash_percent
+        quantity: mass_percentage
+        unit: percent
+        minimum: 0
+        maximum: 100
+
+    output:
+      name: organic_matter
+      unit: percent
+      minimum: 0
+      maximum: 100
+
+    constraints:
+      - "ash_percent <= dry_matter_percent"
+
+    applicability:
+      species_dependent: false
+      material: feed_sample
+
+    assumptions:
+      - Both percentages use the same measurement basis.
+      - Both measurements represent the same material.
+
+    limitations:
+      - Organic matter does not measure digestibility.
+      - Errors in dry matter and ash affect the result.
+      - Measurement basis cannot be inferred from numbers.
+
+    scientific_status: source_reviewed
+
+

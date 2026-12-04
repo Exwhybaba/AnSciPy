@@ -69,3 +69,56 @@ functions:
     return_unit: percent
     implementation_status: implemented
     validation_status: analytical_benchmarks_passed
+
+
+  - id: FN-D20-0005
+    name: ash_content
+    module: anscipy.feeds.proximate
+    domain_id: D20
+
+    equation_ids:
+      - EQ-D20-0005
+
+    parameters:
+      - sample_mass
+      - ash_mass
+
+    return_type: float
+    return_unit: percent
+    implementation_status: planned
+    validation_status: pending
+
+  - id: FN-D20-0006
+    name: ash_content_from_crucible
+    module: anscipy.feeds.proximate
+    domain_id: D20
+
+    equation_ids:
+      - EQ-D20-0006
+
+    parameters:
+      - crucible_mass
+      - crucible_sample_mass
+      - crucible_ash_mass
+
+    return_type: float
+    return_unit: percent
+    implementation_status: planned
+    validation_status: pending
+
+  - id: FN-D20-0007
+    name: organic_matter
+    module: anscipy.feeds.proximate
+    domain_id: D20
+
+    equation_ids:
+      - EQ-D20-0007
+
+    parameters:
+      - dry_matter_percent
+      - ash_percent
+
+    return_type: float
+    return_unit: percent
+    implementation_status: planned
+    validation_status: pending

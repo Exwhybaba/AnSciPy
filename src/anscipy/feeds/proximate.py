@@ -258,3 +258,224 @@ def crude_protein(
     result = nitrogen * factor
 
     return validate_numeric(result, "crude_protein")
+
+
+def ash_content(
+    sample_mass: Real,
+    ash_mass: Real,
+) -> float:
+    """Calculate crude ash from net sample and residue masses.
+
+    Scientific equation: EQ-D20-0005.
+    Scientific reference: REF-0001.
+
+    Parameters
+    ----------
+    sample_mass : Real
+        Original sample mass. Must be strictly positive.
+    ash_mass : Real
+        Residue mass following appropriate incineration.
+        Must be non-negative and not exceed sample mass.
+
+    Returns
+    -------
+    float
+        Crude ash percentage on the original sample basis.
+
+    Raises
+    ------
+    ValidationError
+        If an input is not a finite real number.
+    ScientificDomainError
+        If the supplied masses violate physical constraints.
+
+    Notes
+    -----
+    Both masses must use the same measurement unit.
+
+    Crude ash is an operational analytical measurement,
+    not a determination of individual mineral concentrations.
+
+    The referenced laboratory method excludes mineral
+    mixtures.
+
+    References
+    ----------
+    FAO (2011). Quality Assurance for Animal Feed Analysis
+    Laboratories. Manual No. 14, page 86.
+
+    Examples
+    --------
+    >>> round(ash_content(5, 0.35), 2)
+    7.0
+
+    >>> ash_content(100, 8)
+    8.0
+    """
+    sample = validate_positive(
+        sample_mass,
+        "sample_mass",
+    )
+
+    ash = validate_non_negative(
+        ash_mass,
+        "ash_mass",
+    )
+
+    if ash > sample:
+        raise ScientificDomainError("ash_mass must not exceed sample_mass.")
+
+    return (ash / sample) * 100.0
+
+
+def ash_content_from_crucible(
+    crucible_mass: Real,
+    crucible_sample_mass: Real,
+    crucible_ash_mass: Real,
+) -> float:
+    """Calculate crude ash from laboratory crucible masses.
+
+    Scientific equation: EQ-D20-0006.
+    Scientific reference: REF-0001.
+
+    Parameters
+    ----------
+    crucible_mass : Real
+        Mass of the empty crucible.
+    crucible_sample_mass : Real
+        Combined mass of crucible and original sample.
+    crucible_ash_mass : Real
+        Combined mass of crucible and ash residue.
+
+    Returns
+    -------
+    float
+        Crude ash percentage on the original sample basis.
+
+    Raises
+    ------
+    ValidationError
+        If an input is not a finite real number.
+    ScientificDomainError
+        If the crucible measurements are inconsistent.
+
+    Notes
+    -----
+    All measurements must use the same mass unit.
+    The same crucible must be used throughout.
+
+    This function performs the gravimetric calculation
+    but does not verify laboratory method suitability.
+
+    References
+    ----------
+    FAO (2011). Quality Assurance for Animal Feed Analysis
+    Laboratories. Manual No. 14, page 86.
+
+    Examples
+    --------
+    >>> round(ash_content_from_crucible(25, 30, 25.35), 2)
+    7.0
+    """
+    crucible = validate_positive(
+        crucible_mass,
+        "crucible_mass",
+    )
+
+    sample = validate_positive(
+        crucible_sample_mass,
+        "crucible_sample_mass",
+    )
+
+    ash = validate_non_negative(
+        crucible_ash_mass,
+        "crucible_ash_mass",
+    )
+
+    if sample <= crucible:
+        raise ScientificDomainError("crucible_sample_mass must exceed crucible_mass.")
+
+    if ash < crucible:
+        raise ScientificDomainError(
+            "crucible_ash_mass must not be below crucible_mass."
+        )
+
+    if ash > sample:
+        raise ScientificDomainError(
+            "crucible_ash_mass must not exceed crucible_sample_mass."
+        )
+
+    net_sample_mass = sample - crucible
+    net_ash_mass = ash - crucible
+
+    return ash_content(
+        net_sample_mass,
+        net_ash_mass,
+    )
+
+
+def organic_matter(
+    dry_matter_percent: Real,
+    ash_percent: Real,
+) -> float:
+    """Calculate organic matter from dry matter and ash.
+
+    Scientific equation: EQ-D20-0007.
+    Scientific reference: REF-0001.
+
+    Parameters
+    ----------
+    dry_matter_percent : Real
+        Dry matter percentage between zero and 100.
+        Use 100 for calculations on a dry matter basis.
+    ash_percent : Real
+        Ash percentage on the same measurement basis
+        as the supplied dry matter percentage.
+
+    Returns
+    -------
+    float
+        Organic matter percentage on the input basis.
+
+    Raises
+    ------
+    ValidationError
+        If an input is not a finite real number.
+    ScientificDomainError
+        If percentages are outside their valid range
+        or ash exceeds dry matter.
+
+    Notes
+    -----
+    Both percentages must use the same measurement basis.
+
+    Organic matter is calculated by difference and does
+    not represent digestible organic matter.
+
+    References
+    ----------
+    FAO (2011). Quality Assurance for Animal Feed Analysis
+    Laboratories. Manual No. 14, page 81.
+
+    Examples
+    --------
+    >>> organic_matter(90, 7)
+    83.0
+
+    >>> organic_matter(100, 8)
+    92.0
+    """
+    dm = validate_percentage(
+        dry_matter_percent,
+        "dry_matter_percent",
+    )
+
+    ash = validate_percentage(
+        ash_percent,
+        "ash_percent",
+    )
+
+    if ash > dm:
+        raise ScientificDomainError("ash_percent must not exceed dry_matter_percent.")
+
+    return dm - ash

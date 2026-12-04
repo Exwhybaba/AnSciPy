@@ -134,3 +134,112 @@ validations:
         expected: 44.0
 
     absolute_tolerance: 1.0e-10
+
+
+  
+  - id: VAL-D20-0005
+    function_id: FN-D20-0005
+    equation_id: EQ-D20-0005
+    validation_type: analytical_benchmark
+    status: pending
+    data_origin: synthetic
+
+    cases:
+      - name: typical_feed_sample
+        inputs:
+          sample_mass: 5
+          ash_mass: 0.35
+        expected: 7.0
+
+      - name: zero_ash
+        inputs:
+          sample_mass: 5
+          ash_mass: 0
+        expected: 0.0
+
+      - name: maximum_mathematical_boundary
+        inputs:
+          sample_mass: 5
+          ash_mass: 5
+        expected: 100.0
+
+      - name: larger_feed_sample
+        inputs:
+          sample_mass: 100
+          ash_mass: 8
+        expected: 8.0
+
+    absolute_tolerance: 1.0e-10
+
+  - id: VAL-D20-0006
+    function_id: FN-D20-0006
+    equation_id: EQ-D20-0006
+    validation_type: analytical_benchmark
+    status: pending
+    data_origin: synthetic
+
+    cases:
+      - name: typical_crucible_measurement
+        inputs:
+          crucible_mass: 25
+          crucible_sample_mass: 30
+          crucible_ash_mass: 25.35
+        expected: 7.0
+
+      - name: zero_ash_residue
+        inputs:
+          crucible_mass: 25
+          crucible_sample_mass: 30
+          crucible_ash_mass: 25
+        expected: 0.0
+
+      - name: maximum_mathematical_boundary
+        inputs:
+          crucible_mass: 25
+          crucible_sample_mass: 30
+          crucible_ash_mass: 30
+        expected: 100.0
+
+      - name: alternative_crucible_measurement
+        inputs:
+          crucible_mass: 30
+          crucible_sample_mass: 40
+          crucible_ash_mass: 31
+        expected: 10.0
+
+    absolute_tolerance: 1.0e-10
+
+  - id: VAL-D20-0007
+    function_id: FN-D20-0007
+    equation_id: EQ-D20-0007
+    validation_type: analytical_benchmark
+    status: pending
+    data_origin: synthetic
+
+    cases:
+      - name: as_fed_organic_matter
+        inputs:
+          dry_matter_percent: 90
+          ash_percent: 7
+        expected: 83.0
+
+      - name: dry_basis_organic_matter
+        inputs:
+          dry_matter_percent: 100
+          ash_percent: 8
+        expected: 92.0
+
+      - name: zero_ash
+        inputs:
+          dry_matter_percent: 90
+          ash_percent: 0
+        expected: 90.0
+
+      - name: zero_organic_matter
+        inputs:
+          dry_matter_percent: 80
+          ash_percent: 80
+        expected: 0.0
+
+    absolute_tolerance: 1.0e-10
+

@@ -30,6 +30,13 @@ references:
       - title: Nitrogen and Calculation of Crude Protein - Combustion
         pages: "93-95"
         calculation_pages: "94"
+      
+      - title: Crude Ash
+        pages: "86"
+        calculation_pages: "86"
+
+      - title: Introduction - Organic Matter
+        pages: "81"
 
     verification_status: partially_reviewed
 

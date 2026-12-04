@@ -6,10 +6,13 @@ import pytest
 import yaml
 
 from anscipy.feeds import (
+    ash_content,
+    ash_content_from_crucible,
     crude_protein,
     dry_matter,
     dry_matter_from_dish,
     moisture_content,
+    organic_matter,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -20,6 +23,9 @@ FUNCTIONS = {
     "FN-D20-0002": moisture_content,
     "FN-D20-0003": dry_matter_from_dish,
     "FN-D20-0004": crude_protein,
+    "FN-D20-0005": ash_content,
+    "FN-D20-0006": ash_content_from_crucible,
+    "FN-D20-0007": organic_matter,
 }
 
 
