@@ -151,3 +151,23 @@ All notable changes to AnSciPy will be documented in this file.
 - Included supporting scientific review documents and workbook maintenance scripts in the source distribution while excluding private publications and the master workbook.
 - Verified the distribution build, Twine checks, 19 required source resources, extracted registry validation and 60 extracted workbook tests, and isolated wheel installation and smoke tests.
 - Independent experimental validation and independent expert review remain outstanding.
+
+### Crude Protein Scientific Verification — 2026-12-06
+
+- Completed original-source examination of the Kjeldahl
+  and combustion crude protein conversion equations.
+- Registered EQ-D20-0004 as source verified under
+  scientific review SV-D20-0002.
+- Added two direct-equation scientific evidence records.
+- Expanded crude protein scientific assumptions,
+  methodological limitations and API documentation.
+- Confirmed that the existing computational implementation
+  remains unchanged.
+- Passed 38 dedicated crude protein tests, 114 registered
+  analytical benchmarks and 29 documentation tests.
+- Updated the scientific reference acquisition register
+  and reconciled the master scientific workbook.
+- Increased source verification progress to four of
+  24 registered equations (16.67%).
+- Independent experimental validation and expert review
+  remain outstanding.

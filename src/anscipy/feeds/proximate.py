@@ -326,27 +326,29 @@ def crude_protein(
 
     Scientific equation: EQ-D20-0004.
     Scientific reference: REF-0001.
+    Scientific source review: SV-D20-0002.
 
     Parameters
     ----------
     nitrogen_percent : Real
         Measured nitrogen concentration expressed as a
-        percentage between zero and 100.
+        mass percentage between zero and 100.
     conversion_factor : Real, optional
-        Nitrogen-to-protein conversion factor.
+        Dimensionless nitrogen-to-protein conversion factor.
         Must be finite and strictly positive.
         Defaults to 6.25 for conventional feed analysis.
 
     Returns
     -------
     float
-        Estimated crude protein percentage on the same
-        measurement basis as the nitrogen input.
+        Estimated crude protein equivalent percentage on
+        the same measurement basis as the nitrogen input.
 
     Raises
     ------
     ValidationError
-        If an input or calculated result is not finite.
+        If an input or calculated result is not finite,
+        or an input is not a supported real number.
     ScientificDomainError
         If nitrogen is outside its valid range or the
         conversion factor is not positive.
@@ -356,8 +358,24 @@ def crude_protein(
     Crude protein is calculated as nitrogen percentage
     multiplied by the conversion factor.
 
+    The equation is documented in both the Kjeldahl and
+    combustion calculation sections of FAO (2011).
+
     The conventional factor of 6.25 assumes an average
     protein nitrogen concentration of 16 percent.
+
+    FAO (2011) identifies conversion factors of 6.25 for
+    conventional feeds and forages, 5.70 for wheat grains,
+    and 6.38 for milk and milk products.
+
+    The appropriate factor depends on the material and
+    analytical convention. This function does not select
+    the conversion factor automatically.
+
+    Nitrogen measurements obtained using Kjeldahl and
+    combustion methods may differ. This function accepts
+    measured nitrogen and does not perform laboratory
+    nitrogen determination.
 
     Non-protein nitrogen contributes to the calculated
     crude protein equivalent. Therefore, the result may
@@ -366,10 +384,24 @@ def crude_protein(
     This function does not measure true protein, amino
     acid composition, digestibility or protein quality.
 
+    The calculation retains floating-point precision.
+    Laboratory reporting precision should follow the
+    applicable analytical method and reporting requirements.
+
+    Original-source equation verification does not establish
+    independent experimental accuracy or expert approval.
+
     References
     ----------
     FAO (2011). Quality Assurance for Animal Feed Analysis
-    Laboratories. Manual No. 14, pages 92 and 94.
+    Laboratories. FAO Animal Production and Health Manual
+    No. 14, Rome.
+
+    Kjeldahl method: printed pages 90-93, calculation
+    on page 92, Section 7.
+
+    Combustion method: printed pages 93-95, calculation
+    on page 94, Section 7.
 
     Examples
     --------

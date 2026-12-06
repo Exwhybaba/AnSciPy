@@ -164,8 +164,6 @@ equations:
         source_locator: "Printed page 84, Section 7; PDF page 96"
         review_document: research/validation/equation_reviews/REF-0001_dry_matter_and_moisture.md
 
-
-
   - id: EQ-D20-0004
     name: Crude Protein Percentage
     domain_id: D20
@@ -174,9 +172,10 @@ equations:
       - REF-0001
 
     reference_locator: >
-      Kjeldahl, page 92; Combustion, page 94.
+      Kjeldahl, printed page 92, Section 7, PDF page 104;
+      Combustion, printed page 94, Section 7, PDF page 106.
 
-    expression: "nitrogen_percent * conversion_factor"
+    expression: nitrogen_percent * conversion_factor
 
     inputs:
       - name: nitrogen_percent
@@ -204,6 +203,8 @@ equations:
       - Nitrogen content has been appropriately measured.
       - The conversion factor is appropriate for the material.
       - The output retains the nitrogen measurement basis.
+      - The nitrogen input is expressed as a mass percentage.
+      - The conversion factor is dimensionless.
 
     limitations:
       - Non-protein nitrogen contributes to crude protein.
@@ -211,11 +212,29 @@ equations:
       - Crude protein does not measure protein quality.
       - Crude protein equivalent may exceed 100 percent.
       - Laboratory measurement uncertainty is not modelled.
+      - Nitrogen measurements may differ between analytical methods.
+      - The equation does not perform laboratory nitrogen determination.
+      - The equation does not automatically select a conversion factor.
+      - Computational precision does not establish laboratory accuracy.
 
-    scientific_status: pending_review
+    scientific_status: source_verified
+
+    verification_evidence:
+      - review_id: SV-D20-0002
+        reference_id: REF-0001
+        review_date: "2026-12-06"
+        evidence_type: direct_equation
+        source_locator: "Kjeldahl: printed page 92, Section 7; PDF page 104"
+        review_document: research/validation/equation_reviews/REF-0001_crude_protein.md
+
+      - review_id: SV-D20-0002
+        reference_id: REF-0001
+        review_date: "2026-12-06"
+        evidence_type: direct_equation
+        source_locator: "Combustion: printed page 94, Section 7; PDF page 106"
+        review_document: research/validation/equation_reviews/REF-0001_crude_protein.md
 
 
-  
   - id: EQ-D20-0005
     name: Crude Ash Percentage
     domain_id: D20

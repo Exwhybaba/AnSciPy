@@ -1,3 +1,4 @@
+
 # AnSciPy
 
 **Animal Science Python**
@@ -54,8 +55,12 @@ AnSciPy is currently in the pre-alpha development stage
 (version `0.1.0.dev0`).
 
 The scientific knowledge framework, foundational computing
-infrastructure and initial feed chemistry modules are
-under active development.
+infrastructure and initial feed chemistry modules have
+been established and remain under active development.
+
+Current development focuses on original-source scientific
+verification, expansion of computational capabilities
+and preparation for the first public release.
 
 ### Current Development Milestones
 
@@ -65,27 +70,48 @@ under active development.
 | Registered animal taxa | 25 |
 | Registered scientific references | 9 |
 | Registered scientific equations | 24 |
-| Source-verified scientific equations | 3 |
-| Equations pending source verification | 21 |
+| Source-verified scientific equations | 4 |
+| Equations pending source verification | 20 |
+| Original-source verification progress | 16.67% |
 | Partially reviewed scientific references | 1 |
 | Scientific references pending review | 8 |
+| Fully reviewed scientific references | 0 |
 | Implemented feed science functions | 25 |
 | Registered validation records | 25 |
 | Synthetic analytical benchmarks | 114 |
-| Passing regression tests | 1,716 |
+| Passing regression tests (last full run) | 1,716 |
 | Passing documentation tests | 29 |
-| Statement coverage | 100% |
-| Branch coverage | 100% |
+| Statement coverage (last full run) | 100% |
+| Branch coverage (last full run) | 100% |
 | Executable statements covered | 820 / 820 |
 | Branches covered | 334 / 334 |
 
-Results recorded on 6 December 2026 using Python 3.11.9 on Windows.
-Coverage includes the AnSciPy package, scientific registry validator
-and workbook synchronisation script.
+The latest full regression and coverage results were
+recorded on 6 December 2026 using Python 3.11.9 on Windows.
+
+Coverage includes the AnSciPy package, scientific registry
+validator and workbook synchronisation script.
+
+Subsequent crude protein scientific verification on
+6 December 2026 confirmed:
+
+- 38 dedicated crude protein tests passed.
+- 114 registered analytical benchmark tests passed.
+- 29 documentation tests passed.
+- Scientific registry validation passed.
+- Scientific evidence audit passed.
+- Ruff linting and formatting checks passed.
+- Master scientific workbook reconciliation passed.
+- Python computational structure remained unchanged.
+
+The complete regression suite was not rerun during
+the crude protein documentation-focused milestone.
 
 Original-source scientific verification is underway.
-Three of the 24 registered scientific equations have
-undergone documented original-source examination.
+
+Four of the 24 registered scientific equations have
+undergone documented original-source examination,
+representing 16.67% of the current equation registry.
 
 One scientific reference has been partially reviewed,
 while eight references remain pending review.
@@ -118,32 +144,49 @@ The implemented functions have undergone computational
 verification using automated tests and synthetic
 analytical benchmarks.
 
-Three registered scientific equations have undergone
+Four registered scientific equations have undergone
 documented original-source verification:
 
-- EQ-D20-0001: Dry matter percentage.
-- EQ-D20-0002: Apparent moisture percentage.
-- EQ-D20-0003: Dry matter from laboratory dish measurements.
+| Equation ID | Scientific equation | Scientific review |
+|---|---|---|
+| EQ-D20-0001 | Dry matter percentage | SV-D20-0001 |
+| EQ-D20-0002 | Apparent moisture percentage | SV-D20-0001 |
+| EQ-D20-0003 | Dry matter from laboratory dish measurements | SV-D20-0001 |
+| EQ-D20-0004 | Crude protein percentage | SV-D20-0002 |
 
-These equations are supported by scientific review
-SV-D20-0001, based on the original FAO 2011 publication
-Quality Assurance for Animal Feed Analysis Laboratories.
+These equations are supported by scientific reviews
+based on the original FAO 2011 publication:
 
-The remaining 21 equations require original-source
+*Quality Assurance for Animal Feed Analysis Laboratories.*
+
+FAO Animal Production and Health Manual No. 14, Rome.
+
+The dry matter and apparent moisture calculations were
+examined under scientific review SV-D20-0001.
+
+The crude protein conversion equation was examined
+under scientific review SV-D20-0002 and verified
+against both the Kjeldahl and combustion calculation
+sections of the original publication.
+
+The remaining 20 equations require original-source
 verification.
 
 Source verification represents documented mathematical
-and methodological agreement with the examined scientific
-publication. It does not constitute independent
-experimental validation, laboratory accreditation or expert approval.
+agreement with the examined scientific equations and
+their applicable methodological assumptions.
+
+It does not constitute independent experimental
+validation, laboratory accreditation or expert approval.
 
 Passing synthetic analytical benchmarks establishes
 agreement with specified mathematical expectations.
+
 It does not establish independent experimental accuracy,
 laboratory method suitability or biological validity.
 
-Independent laboratory validation and scientific
-expert review remain pending.
+Independent numerical validation, laboratory validation
+and scientific expert review remain pending.
 
 AnSciPy is currently a pre-alpha research and
 development project and is not yet intended for
@@ -185,7 +228,7 @@ not been confirmed.
 ## Quick Start
 
 AnSciPy currently provides foundational scientific computing
-utilities and initial feed proximate analysis functions.
+utilities and initial feed chemistry analysis functions.
 
 ### Feed Chemistry
 
@@ -196,15 +239,15 @@ from anscipy.feeds import (
     dry_matter_from_dish,
 )
 
-# Calculate dry matter percentage
+# Calculate dry matter percentage.
 dm = dry_matter(100, 88)
 print(dm)  # 88.0
 
-# Calculate apparent moisture percentage
+# Calculate apparent moisture percentage.
 moisture = moisture_content(dm)
 print(moisture)  # 12.0
 
-# Calculate dry matter from laboratory measurements
+# Calculate dry matter from laboratory measurements.
 dm_lab = dry_matter_from_dish(
     dish_mass=30,
     dish_original_mass=35,
@@ -213,6 +256,79 @@ dm_lab = dry_matter_from_dish(
 
 print(round(dm_lab, 2))  # 88.0
 ```
+
+The dry matter and apparent moisture equations have
+undergone documented original-source verification
+under scientific review SV-D20-0001.
+
+### Crude Protein Estimation
+
+AnSciPy supports crude protein estimation from measured
+nitrogen concentration using a specified nitrogen-to-protein
+conversion factor.
+
+```python
+from anscipy.feeds import crude_protein
+
+# Conventional feed analysis.
+cp = crude_protein(3.2)
+
+print(cp)
+# 20.0
+
+# Wheat grain conversion factor.
+wheat_cp = crude_protein(
+    nitrogen_percent=2,
+    conversion_factor=5.70,
+)
+
+print(wheat_cp)
+# 11.4
+
+# Milk and milk products conversion factor.
+milk_cp = crude_protein(
+    nitrogen_percent=0.5,
+    conversion_factor=6.38,
+)
+
+print(milk_cp)
+# 3.19
+
+# Crude protein equivalent of a nitrogen-rich material.
+urea_cp_equivalent = crude_protein(46.6)
+
+print(urea_cp_equivalent)
+# 291.25
+```
+
+The conventional nitrogen-to-protein conversion factor
+is 6.25, corresponding to an assumed average protein
+nitrogen concentration of 16%.
+
+Alternative conversion factors depend on the material
+and applicable analytical convention.
+
+The function does not automatically select a conversion
+factor or perform laboratory nitrogen determination.
+
+Nitrogen measurements obtained using different analytical
+methods may differ.
+
+Non-protein nitrogen contributes to the calculated crude
+protein equivalent. Consequently, the calculated value
+may exceed 100% for nitrogen-rich materials.
+
+Crude protein equivalent does not necessarily represent
+true protein mass, amino acid composition, digestibility
+or protein quality.
+
+The conversion equation has undergone documented
+original-source verification under scientific review
+SV-D20-0002, based on both the Kjeldahl and combustion
+calculation sections of FAO (2011).
+
+The examples use synthetic nitrogen concentrations
+for computational demonstration.
 
 ### Scientific Unit Conversion
 
@@ -228,7 +344,7 @@ energy = convert_units(
 print(energy)  # 13.3888
 ```
 
-### Nutrient basis conversions
+### Nutrient Basis Conversions
 
 AnSciPy supports nutrient concentration and feed mass
 conversions between as-fed and dry matter reporting bases.
@@ -267,7 +383,7 @@ Concentration and mass units are preserved. These calculations
 assume that the measured constituent is conserved and that
 only water content changes.
 
-### Detergent fibre analysis
+### Detergent Fibre Analysis
 
 AnSciPy provides functions for calculating detergent
 fibre fractions and estimating non-fibre carbohydrates.
@@ -328,6 +444,7 @@ methods and appropriate residue corrections.
 
 NFC is estimated by difference and is not a direct
 measurement of carbohydrate composition or digestibility.
+
 The example assumes NDF is corrected for residual ash and that the
 2% neutral detergent insoluble crude protein (NDICP) is protein still
 included in the reported NDF. Use zero NDICP only when additional
@@ -335,7 +452,7 @@ protein correction is unnecessary or negligible.
 
 The examples use synthetic measurements for demonstration.
 
-### Integrated proximate analysis
+### Integrated Proximate Analysis
 
 AnSciPy provides a structured interface for integrating
 conventional proximate composition measurements.
@@ -402,31 +519,51 @@ references, assumptions, limitations and benchmark cases.
 
 The project currently uses:
 
-- Automated unit tests
-- Analytical benchmark tests
-- Boundary condition tests
-- Mathematical consistency tests
-- Documentation tests
-- Statement and branch coverage analysis
+- Automated unit tests.
+- Analytical benchmark tests.
+- Boundary condition tests.
+- Mathematical consistency tests.
+- Documentation tests.
+- Statement and branch coverage analysis.
+- Original-source scientific equation examination.
+- Structured scientific verification evidence.
+- Scientific registry integrity validation.
 
 Passing computational benchmarks does not replace independent
 experimental validation or scientific peer review.
 
-### Scientific evidence and registry maintenance
+### Scientific Evidence and Registry Maintenance
 
 The [YAML registries](registry/README.md) are authoritative. Equations
 marked `source_verified` require documented verification evidence,
 including the reference, review identifier, date, evidence type, source
-locator and review document. The validator checks evidence structure,
-reference associations and supporting document paths; it does not
-independently establish scientific truth.
+locator and review document.
 
-The first source review is [SV-D20-0001](research/validation/equation_reviews/REF-0001_dry_matter_and_moisture.md).
+The validator checks evidence structure, reference associations
+and supporting document paths; it does not independently
+establish scientific truth.
+
+Completed original-source scientific reviews:
+
+| Review | Scientific scope | Equations verified |
+|---|---|---:|
+| [SV-D20-0001](research/validation/equation_reviews/REF-0001_dry_matter_and_moisture.md) | Dry matter and apparent moisture | 3 |
+| [SV-D20-0002](research/validation/equation_reviews/REF-0001_crude_protein.md) | Crude protein conversion | 1 |
+| **Total** | | **4** |
+
+The completed reviews document scientific equation
+provenance, source locations, mathematical agreement,
+implementation comparisons, methodological assumptions
+and scientific limitations.
+
 See the [validation protocol](research/validation/validation_protocol.md)
 for the distinction between computational verification, source verification,
 independent numerical benchmarks, experimental validation and expert review.
 
-### Developer checks
+See the [reference acquisition register](research/validation/reference_acquisition.md)
+for scientific reference acquisition and review history.
+
+### Developer Checks
 
 ```powershell
 python scripts/validate_registry.py
@@ -436,7 +573,7 @@ python -m pytest --cov=anscipy --cov=scripts --cov-branch --cov-report=term-miss
 python -m pytest --doctest-modules src/anscipy -q
 ```
 
-### Scientific workbook
+### Scientific Workbook
 
 The master Excel workbook is a derived research resource, not the
 authoritative registry. In a repository checkout containing the workbook,
@@ -450,7 +587,19 @@ python scripts/sync_scientific_workbook.py --apply
 
 The utility verifies candidate cell values and creates a backup before
 replacement. Other registry collections require separate reconciliation.
+
 Preservation of every Excel formatting property has not been established.
+
+The latest workbook reconciliation on 6 December 2026
+confirmed:
+
+- 21 worksheets retained.
+- Two scientific registry worksheets updated.
+- One project overview worksheet updated.
+- Cell values in 18 unmanaged worksheets preserved.
+- Four source-verified scientific equations.
+- Twenty equations pending original-source verification.
+- Scientific verification progress of 16.67%.
 
 ## License
 

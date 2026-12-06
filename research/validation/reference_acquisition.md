@@ -96,6 +96,7 @@ Publicly distributable research summaries must be independently written and appr
 | 2026-12-04 | REF-0001 to REF-0009 | Established acquisition register | Acquisition and source reviews pending |
 | 2026-12-04 | REF-0001 | Original publication acquired and checksum verified | Acquisition completed |
 | 2026-12-04 | REF-0001 | Dry matter and moisture methodology examined | Partial source review completed |
+| 2026-12-06 | REF-0001	| Original-source examination of Kjeldahl and combustion crude protein calculations |	EQ-D20-0004 source verified under SV-D20-0002 |
 
 ### 8.1 REF-0001 Acquisition Details
 
@@ -115,6 +116,46 @@ Publicly distributable research summaries must be independently written and appr
 | Local file integrity | Confirmed |
 | Source review | Partially reviewed |
 | Redistribution permission | Not obtained |
+
+
+
+#### Crude Protein Scientific Review
+
+- Review identifier: SV-D20-0002
+- Review date: 2026-12-06
+- Equation identifier: EQ-D20-0004
+- Function identifier: FN-D20-0004
+- Validation identifier: VAL-D20-0004
+- Baseline commit: 5eb18d9
+- Kjeldahl source pages: printed pages 90-93
+- Kjeldahl calculation: printed page 92, Section 7
+- Kjeldahl PDF pages: 102-105
+- Combustion source pages: printed pages 93-95
+- Combustion calculation: printed page 94, Section 7
+- Combustion PDF pages: 105-107
+- Evidence type: direct equation
+- Scientific decision: source verified
+- Computational changes required: none
+- Dedicated crude protein tests: 38 passed
+- Registered analytical benchmark tests: 114 passed
+- Documentation tests: 29 passed
+
+Review document:
+
+`research/validation/equation_reviews/REF-0001_crude_protein.md`
+
+Both analytical methods support the same nitrogen-to-crude-protein
+conversion equation. The conventional conversion factor of 6.25
+and alternative factors of 5.70 for wheat grains and 6.38 for milk
+and milk products were confirmed.
+
+The existing computational implementation agrees with the source
+equation. Scientific documentation was expanded without changing
+the computational logic.
+
+The reference remains partially reviewed. Independent experimental
+validation and expert review remain outstanding.
+
 
 **Original source URL:**
 

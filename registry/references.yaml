@@ -19,27 +19,36 @@ references:
       - D20
 
     verified_sections:
-    - title: Dry Matter
-      pages: "83-85"
-      calculation_pages: "84-85"
-      pdf_pages: "95-97"
-      review_id: SV-D20-0001
-      review_document: research/validation/equation_reviews/REF-0001_dry_matter_and_moisture.md
-      equation_ids:
-        - EQ-D20-0001
-        - EQ-D20-0002
-        - EQ-D20-0003
-
-    candidate_sections:
+      - title: Dry Matter
+        pages: "83-85"
+        calculation_pages: "84-85"
+        pdf_pages: "95-97"
+        review_id: SV-D20-0001
+        review_document: research/validation/equation_reviews/REF-0001_dry_matter_and_moisture.md
+        equation_ids:
+          - EQ-D20-0001
+          - EQ-D20-0002
+          - EQ-D20-0003
 
       - title: Nitrogen and Calculation of Crude Protein - Kjeldahl
         pages: "90-93"
         calculation_pages: "92"
+        pdf_pages: "102-105"
+        review_id: SV-D20-0002
+        review_document: research/validation/equation_reviews/REF-0001_crude_protein.md
+        equation_ids:
+          - EQ-D20-0004
 
       - title: Nitrogen and Calculation of Crude Protein - Combustion
         pages: "93-95"
         calculation_pages: "94"
+        pdf_pages: "105-107"
+        review_id: SV-D20-0002
+        review_document: research/validation/equation_reviews/REF-0001_crude_protein.md
+        equation_ids:
+          - EQ-D20-0004
 
+    candidate_sections:
       - title: Crude Ash
         pages: "86"
         calculation_pages: "86"
@@ -69,12 +78,13 @@ references:
 
     notes: >
       Provides laboratory analytical procedures and calculations
-      for animal feed analysis. The dry matter and apparent
-      moisture calculations have undergone documented original
-      source examination. Remaining analytical methods require
-      individual scientific review. Independent expert review
-      and experimental validation remain outstanding.
-
+      for animal feed analysis. Dry matter, apparent moisture
+      and crude protein conversion equations have undergone
+      documented original-source examination. The crude protein
+      conversion has been verified against both Kjeldahl and
+      combustion calculation sections. Remaining analytical
+      methods require individual scientific review. Independent
+      expert review and experimental validation remain outstanding.
 
   - id: REF-0002
     type: technical_manual
@@ -124,7 +134,6 @@ references:
       nitrogen-free extract and the limitations
       of carbohydrate estimation by difference.
 
-
   - id: REF-0004
     type: extension_publication
     title: How's Your Forage Quality This Year?
@@ -172,8 +181,6 @@ references:
       Explains dry matter and moisture relationships,
       feed mass adjustments and the importance of
       consistent nutrient reporting bases.
-
-
 
   - id: REF-0006
     type: journal_article
