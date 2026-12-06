@@ -48,7 +48,6 @@ The project is guided by the following principles:
 - Open-source collaboration
 - Continuous scientific validation
 
-
 ## Development Status
 
 AnSciPy is currently in the pre-alpha development stage
@@ -66,19 +65,30 @@ under active development.
 | Registered animal taxa | 25 |
 | Registered scientific references | 9 |
 | Registered scientific equations | 24 |
+| Source-verified scientific equations | 3 |
+| Equations pending source verification | 21 |
+| Partially reviewed scientific references | 1 |
+| Scientific references pending review | 8 |
 | Implemented feed science functions | 25 |
 | Registered validation records | 25 |
 | Synthetic analytical benchmarks | 114 |
-| Passing automated tests | 1,477 |
+| Passing regression tests | 1,716 |
 | Passing documentation tests | 29 |
 | Statement coverage | 100% |
 | Branch coverage | 100% |
+| Executable statements covered | 820 / 820 |
+| Branches covered | 334 / 334 |
 
-Coverage includes the AnSciPy package and the scientific
-registry validation infrastructure.
+Results recorded on 6 December 2026 using Python 3.11.9 on Windows.
+Coverage includes the AnSciPy package, scientific registry validator
+and workbook synchronisation script.
 
-All registered scientific references and equations remain
-pending detailed original source verification.
+Original-source scientific verification is underway.
+Three of the 24 registered scientific equations have
+undergone documented original-source examination.
+
+One scientific reference has been partially reviewed,
+while eight references remain pending review.
 
 ### Implemented Scientific Capabilities
 
@@ -108,9 +118,24 @@ The implemented functions have undergone computational
 verification using automated tests and synthetic
 analytical benchmarks.
 
-All nine registered scientific references and all
-24 registered scientific equations remain pending
-detailed original source verification.
+Three registered scientific equations have undergone
+documented original-source verification:
+
+- EQ-D20-0001: Dry matter percentage.
+- EQ-D20-0002: Apparent moisture percentage.
+- EQ-D20-0003: Dry matter from laboratory dish measurements.
+
+These equations are supported by scientific review
+SV-D20-0001, based on the original FAO 2011 publication
+Quality Assurance for Animal Feed Analysis Laboratories.
+
+The remaining 21 equations require original-source
+verification.
+
+Source verification represents documented mathematical
+and methodological agreement with the examined scientific
+publication. It does not constitute independent
+experimental validation, laboratory accreditation or expert approval.
 
 Passing synthetic analytical benchmarks establishes
 agreement with specified mathematical expectations.
@@ -125,7 +150,6 @@ development project and is not yet intended for
 production use or professional scientific
 decision-making.
 
-
 ## Founder
 
 Oyelayo Seye Daniel
@@ -134,8 +158,29 @@ Animal Science | Agricultural Biochemistry and Nutrition | Scientific Computing
 
 ## Contributing
 
-Contribution guidelines will be introduced as the project develops.
+Contributions from animal scientists, researchers, educators and software
+developers are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Scientific contributions should
+include traceable references, equations, units, assumptions, applicability,
+limitations and appropriate tests.
 
+## Installation
+
+Python 3.11 or later is required. From the local project root, install
+AnSciPy in editable mode:
+
+```powershell
+python -m pip install -e .
+```
+
+For development and testing:
+
+```powershell
+python -m pip install -e ".[dev]"
+```
+
+The project is in pre-alpha development. Public PyPI availability has
+not been confirmed.
 
 ## Quick Start
 
@@ -222,7 +267,6 @@ Concentration and mass units are preserved. These calculations
 assume that the measured constituent is conserved and that
 only water content changes.
 
-
 ### Detergent fibre analysis
 
 AnSciPy provides functions for calculating detergent
@@ -284,9 +328,12 @@ methods and appropriate residue corrections.
 
 NFC is estimated by difference and is not a direct
 measurement of carbohydrate composition or digestibility.
+The example assumes NDF is corrected for residual ash and that the
+2% neutral detergent insoluble crude protein (NDICP) is protein still
+included in the reported NDF. Use zero NDICP only when additional
+protein correction is unnecessary or negligible.
 
 The examples use synthetic measurements for demonstration.
-
 
 ### Integrated proximate analysis
 
@@ -347,7 +394,6 @@ and does not establish independent analytical accuracy.
 
 The example uses synthetic feed composition measurements.
 
-
 ## Scientific Validation
 
 AnSciPy maintains a structured scientific knowledge registry
@@ -365,6 +411,46 @@ The project currently uses:
 
 Passing computational benchmarks does not replace independent
 experimental validation or scientific peer review.
+
+### Scientific evidence and registry maintenance
+
+The [YAML registries](registry/README.md) are authoritative. Equations
+marked `source_verified` require documented verification evidence,
+including the reference, review identifier, date, evidence type, source
+locator and review document. The validator checks evidence structure,
+reference associations and supporting document paths; it does not
+independently establish scientific truth.
+
+The first source review is [SV-D20-0001](research/validation/equation_reviews/REF-0001_dry_matter_and_moisture.md).
+See the [validation protocol](research/validation/validation_protocol.md)
+for the distinction between computational verification, source verification,
+independent numerical benchmarks, experimental validation and expert review.
+
+### Developer checks
+
+```powershell
+python scripts/validate_registry.py
+python -m ruff check .
+python -m ruff format --check .
+python -m pytest --cov=anscipy --cov=scripts --cov-branch --cov-report=term-missing -q
+python -m pytest --doctest-modules src/anscipy -q
+```
+
+### Scientific workbook
+
+The master Excel workbook is a derived research resource, not the
+authoritative registry. In a repository checkout containing the workbook,
+run the following commands to preview and apply reference, equation and
+verification overview updates:
+
+```powershell
+python scripts/sync_scientific_workbook.py
+python scripts/sync_scientific_workbook.py --apply
+```
+
+The utility verifies candidate cell values and creates a backup before
+replacement. Other registry collections require separate reconciliation.
+Preservation of every Excel formatting property has not been established.
 
 ## License
 

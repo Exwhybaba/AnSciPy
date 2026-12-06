@@ -138,3 +138,16 @@ All notable changes to AnSciPy will be documented in this file.
   readiness documentation.
 - Updated package licence metadata using an SPDX
   licence expression and explicit licence file declaration.
+
+### Scientific verification and infrastructure (6 December 2026)
+
+- Established scientific verification governance, a source review template and a reference acquisition register.
+- Examined REF-0001 and registered three source-verified dry matter and apparent moisture equations under SV-D20-0001; the other 21 equations remain pending source verification.
+- Added controlled scientific statuses and mandatory supporting evidence checks for source-verified equations, including review identifiers, reference associations and review document paths.
+- Improved registry test isolation and expanded dry matter and apparent moisture documentation without changing the reviewed computational implementations.
+- Implemented reference and equation workbook synchronisation with dry-run mode, candidate verification, backups and worksheet cell-value preservation checks.
+- Added 60 workbook synchronisation tests and reconciled workbook scientific records and metadata.
+- Increased the regression suite from 1,477 to 1,716 passing tests; all 29 documentation tests passed. Measured coverage reached 100% across 820 statements and 334 branches.
+- Included supporting scientific review documents and workbook maintenance scripts in the source distribution while excluding private publications and the master workbook.
+- Verified the distribution build, Twine checks, 19 required source resources, extracted registry validation and 60 extracted workbook tests, and isolated wheel installation and smoke tests.
+- Independent experimental validation and independent expert review remain outstanding.

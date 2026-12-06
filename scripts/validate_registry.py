@@ -1,6 +1,7 @@
 """Validate AnSciPy scientific knowledge registries."""
 
 import re
+from datetime import date
 from math import isfinite
 from pathlib import Path
 
@@ -8,6 +9,51 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "registry"
+
+REFERENCE_VERIFICATION_STATUSES = frozenset(
+    {
+        "pending_review",
+        "under_review",
+        "partially_reviewed",
+        "reviewed",
+        "revision_required",
+    }
+)
+
+EQUATION_SCIENTIFIC_STATUSES = frozenset(
+    {
+        "pending_review",
+        "under_review",
+        "source_verified",
+        "revision_required",
+        "unsupported",
+    }
+)
+
+SCIENTIFIC_EVIDENCE_TYPES = frozenset(
+    {
+        "direct_equation",
+        "mathematical_derivation",
+    }
+)
+
+REVIEWED_REFERENCE_STATUSES = frozenset(
+    {
+        "partially_reviewed",
+        "reviewed",
+    }
+)
+
+VERIFICATION_EVIDENCE_FIELDS = frozenset(
+    {
+        "review_id",
+        "reference_id",
+        "review_date",
+        "evidence_type",
+        "source_locator",
+        "review_document",
+    }
+)
 
 
 def load_registry(filename):
@@ -46,6 +92,137 @@ def is_finite_number(value):
         return isfinite(value)
     except (OverflowError, ValueError):
         return False
+
+
+def validate_status(record, field, allowed_statuses):
+    """Validate a controlled scientific status field."""
+    status = record.get(field)
+
+    if not isinstance(status, str) or status not in allowed_statuses:
+        raise ValueError(f"Invalid {field} for {record['id']}: {status!r}")
+
+    return status
+
+
+def validate_verification_evidence(
+    equation,
+    references_by_id,
+    project_root,
+):
+    """Validate evidence supporting source-verified equations."""
+    if equation["scientific_status"] != "source_verified":
+        return
+
+    equation_id = equation["id"]
+
+    evidence_records = equation.get("verification_evidence")
+
+    if not isinstance(evidence_records, list) or not evidence_records:
+        raise ValueError(f"Missing verification evidence for {equation_id}.")
+
+    review_directory = (
+        project_root / "research" / "validation" / "equation_reviews"
+    ).resolve()
+
+    seen = set()
+
+    for evidence in evidence_records:
+        if not isinstance(evidence, dict):
+            raise ValueError(f"Invalid evidence record for {equation_id}.")
+
+        missing = VERIFICATION_EVIDENCE_FIELDS - evidence.keys()
+
+        if missing:
+            raise ValueError(
+                f"Missing evidence fields for {equation_id}: {sorted(missing)}"
+            )
+
+        for field in sorted(VERIFICATION_EVIDENCE_FIELDS):
+            value = evidence[field]
+
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"Invalid evidence field {field} for {equation_id}.")
+
+        review_id = evidence["review_id"]
+        reference_id = evidence["reference_id"]
+        review_date = evidence["review_date"]
+        evidence_type = evidence["evidence_type"]
+
+        if not re.fullmatch(
+            r"SV-D\d{2}-\d{4}",
+            review_id,
+        ):
+            raise ValueError(f"Invalid review identifier for {equation_id}.")
+
+        expected_prefix = f"SV-{equation['domain_id']}-"
+
+        if not review_id.startswith(expected_prefix):
+            raise ValueError(f"Review domain mismatch for {equation_id}.")
+
+        if reference_id not in references_by_id:
+            raise ValueError(f"Unknown evidence reference for {equation_id}.")
+
+        if reference_id not in equation["reference_ids"]:
+            raise ValueError(f"Unassociated evidence reference for {equation_id}.")
+
+        reference = references_by_id[reference_id]
+
+        if reference["verification_status"] not in REVIEWED_REFERENCE_STATUSES:
+            raise ValueError(
+                f"Evidence reference has not been reviewed for {equation_id}."
+            )
+
+        try:
+            parsed_date = date.fromisoformat(review_date)
+        except ValueError as exc:
+            raise ValueError(f"Invalid review date for {equation_id}.") from exc
+
+        if parsed_date.isoformat() != review_date:
+            raise ValueError(f"Noncanonical review date for {equation_id}.")
+
+        if evidence_type not in SCIENTIFIC_EVIDENCE_TYPES:
+            raise ValueError(f"Invalid evidence type for {equation_id}.")
+
+        relative_path = Path(evidence["review_document"])
+
+        if relative_path.is_absolute():
+            raise ValueError(f"Absolute review document path for {equation_id}.")
+
+        document = (project_root / relative_path).resolve()
+
+        if not document.is_relative_to(review_directory):
+            raise ValueError(f"Invalid review document location for {equation_id}.")
+
+        if document.suffix.lower() != ".md":
+            raise ValueError(f"Invalid review document format for {equation_id}.")
+
+        if not document.is_file():
+            raise ValueError(f"Missing review document for {equation_id}.")
+
+        evidence_key = (
+            review_id,
+            reference_id,
+            evidence_type,
+            evidence["source_locator"],
+            document,
+        )
+
+        if evidence_key in seen:
+            raise ValueError(f"Duplicate verification evidence for {equation_id}.")
+
+        seen.add(evidence_key)
+
+        content = document.read_text(encoding="utf-8")
+
+        for identifier in (
+            equation_id,
+            reference_id,
+            review_id,
+        ):
+            if identifier not in content:
+                raise ValueError(
+                    f"Review document missing {identifier} for {equation_id}."
+                )
 
 
 def validate_domains():
@@ -159,15 +336,31 @@ def validate_scientific_records():
             if not re.fullmatch(pattern, record["id"]):
                 raise ValueError(f"Invalid identifier: {record['id']}")
 
-    reference_ids = {record["id"] for record in references}
+    references_by_id = {record["id"]: record for record in references}
+
+    reference_ids = set(references_by_id)
+
     equation_map = {record["id"]: record for record in equations}
+
     function_map = {record["id"]: record for record in functions}
 
     for reference in references:
+        validate_status(
+            reference,
+            "verification_status",
+            REFERENCE_VERIFICATION_STATUSES,
+        )
+
         if not set(reference["domains"]) <= domain_ids:
             raise ValueError("Unknown reference domain.")
 
     for equation in equations:
+        validate_status(
+            equation,
+            "scientific_status",
+            EQUATION_SCIENTIFIC_STATUSES,
+        )
+
         domain = equation["domain_id"]
 
         if domain not in domain_ids:
@@ -184,6 +377,12 @@ def validate_scientific_records():
 
         if not equation["expression"].strip():
             raise ValueError("Equation expression is empty.")
+
+        validate_verification_evidence(
+            equation,
+            references_by_id,
+            REGISTRY.parent,
+        )
 
     for function in functions:
         domain = function["domain_id"]

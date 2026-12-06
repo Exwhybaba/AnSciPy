@@ -23,14 +23,62 @@ SPEC.loader.exec_module(validator)
 
 @pytest.fixture
 def isolated_registry(tmp_path, monkeypatch):
-    """Create an isolated copy of the scientific YAML registries."""
+    """Create a controlled registry for synthetic validation tests."""
     registry_path = tmp_path / "registry"
     registry_path.mkdir()
 
     for source in (ROOT / "registry").glob("*.yaml"):
-        shutil.copy2(source, registry_path / source.name)
+        shutil.copy2(
+            source,
+            registry_path / source.name,
+        )
 
-    monkeypatch.setattr(validator, "REGISTRY", registry_path)
+    references_path = registry_path / "references.yaml"
+
+    reference_data = yaml.safe_load(references_path.read_text(encoding="utf-8"))
+
+    for reference in reference_data["references"]:
+        reference["verification_status"] = "pending_review"
+        reference.pop("verified_sections", None)
+
+    references_path.write_text(
+        yaml.safe_dump(
+            reference_data,
+            sort_keys=False,
+            allow_unicode=True,
+        ),
+        encoding="utf-8",
+    )
+
+    equations_path = registry_path / "equations.yaml"
+
+    equation_data = yaml.safe_load(equations_path.read_text(encoding="utf-8"))
+
+    for equation in equation_data["equations"]:
+        equation["scientific_status"] = "pending_review"
+        equation.pop("verification_evidence", None)
+
+    equations_path.write_text(
+        yaml.safe_dump(
+            equation_data,
+            sort_keys=False,
+            allow_unicode=True,
+        ),
+        encoding="utf-8",
+    )
+
+    review_directory = tmp_path / "research" / "validation" / "equation_reviews"
+
+    review_directory.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    monkeypatch.setattr(
+        validator,
+        "REGISTRY",
+        registry_path,
+    )
 
     return registry_path
 
@@ -1368,3 +1416,1152 @@ def test_registry_script_entry_point(capsys):
     assert "AnSciPy Scientific Registry" in captured.out
     assert "All configured registry checks passed." in captured.out
     assert captured.err == ""
+
+
+# ============================================================
+# Scientific verification status integrity
+# ============================================================
+
+
+@pytest.mark.parametrize(
+    "status",
+    [
+        "pending_review",
+        "under_review",
+        "partially_reviewed",
+        "reviewed",
+        "revision_required",
+    ],
+)
+def test_valid_reference_verification_status(status):
+    """Accept recognised reference verification statuses."""
+    record = {
+        "id": "REF-0001",
+        "verification_status": status,
+    }
+
+    result = validator.validate_status(
+        record,
+        "verification_status",
+        validator.REFERENCE_VERIFICATION_STATUSES,
+    )
+
+    assert result == status
+
+
+@pytest.mark.parametrize(
+    "status",
+    [
+        "pending_review",
+        "under_review",
+        "source_verified",
+        "revision_required",
+        "unsupported",
+    ],
+)
+def test_valid_equation_scientific_status(status):
+    """Accept recognised equation scientific statuses."""
+    record = {
+        "id": "EQ-D20-0001",
+        "scientific_status": status,
+    }
+
+    result = validator.validate_status(
+        record,
+        "scientific_status",
+        validator.EQUATION_SCIENTIFIC_STATUSES,
+    )
+
+    assert result == status
+
+
+@pytest.mark.parametrize(
+    "status",
+    [
+        None,
+        True,
+        False,
+        100,
+        0.5,
+        [],
+        {},
+        "",
+        " ",
+        "verified",
+        "invalid_status",
+        "SOURCE_VERIFIED",
+    ],
+)
+@pytest.mark.parametrize(
+    "field, allowed_statuses",
+    [
+        (
+            "verification_status",
+            validator.REFERENCE_VERIFICATION_STATUSES,
+        ),
+        (
+            "scientific_status",
+            validator.EQUATION_SCIENTIFIC_STATUSES,
+        ),
+    ],
+)
+def test_invalid_scientific_status(
+    status,
+    field,
+    allowed_statuses,
+):
+    """Reject unsupported or malformed scientific statuses."""
+    record = {
+        "id": "TEST-0001",
+        field: status,
+    }
+
+    with pytest.raises(
+        ValueError,
+        match=f"Invalid {field}",
+    ):
+        validator.validate_status(
+            record,
+            field,
+            allowed_statuses,
+        )
+
+
+@pytest.mark.parametrize(
+    "field, allowed_statuses",
+    [
+        (
+            "verification_status",
+            validator.REFERENCE_VERIFICATION_STATUSES,
+        ),
+        (
+            "scientific_status",
+            validator.EQUATION_SCIENTIFIC_STATUSES,
+        ),
+    ],
+)
+def test_missing_scientific_status(
+    field,
+    allowed_statuses,
+):
+    """Reject records without required scientific statuses."""
+    record = {"id": "TEST-0001"}
+
+    with pytest.raises(
+        ValueError,
+        match=f"Invalid {field}",
+    ):
+        validator.validate_status(
+            record,
+            field,
+            allowed_statuses,
+        )
+
+
+@pytest.mark.parametrize(
+    "status",
+    ["partially_reviewed", "reviewed"],
+)
+def test_reference_status_rejected_for_equation(status):
+    """Prevent reference-only statuses on equations."""
+    record = {
+        "id": "EQ-D20-0001",
+        "scientific_status": status,
+    }
+
+    with pytest.raises(
+        ValueError,
+        match="Invalid scientific_status",
+    ):
+        validator.validate_status(
+            record,
+            "scientific_status",
+            validator.EQUATION_SCIENTIFIC_STATUSES,
+        )
+
+
+@pytest.mark.parametrize(
+    "status",
+    ["source_verified", "unsupported"],
+)
+def test_equation_status_rejected_for_reference(status):
+    """Prevent equation-only statuses on references."""
+    record = {
+        "id": "REF-0001",
+        "verification_status": status,
+    }
+
+    with pytest.raises(
+        ValueError,
+        match="Invalid verification_status",
+    ):
+        validator.validate_status(
+            record,
+            "verification_status",
+            validator.REFERENCE_VERIFICATION_STATUSES,
+        )
+
+
+# ============================================================
+# Registry-wide scientific status enforcement
+# ============================================================
+
+
+@pytest.mark.parametrize(
+    "status",
+    [
+        None,
+        True,
+        100,
+        [],
+        {},
+        "",
+        "verified",
+        "source_verified",
+    ],
+)
+def test_registry_rejects_invalid_reference_status(
+    isolated_registry,
+    status,
+):
+    """Reject invalid reference verification statuses."""
+    update_record(
+        isolated_registry,
+        "references.yaml",
+        "references",
+        "REF-0001",
+        "verification_status",
+        status,
+    )
+
+    with pytest.raises(
+        ValueError,
+        match="Invalid verification_status",
+    ):
+        validator.validate_scientific_records()
+
+
+@pytest.mark.parametrize(
+    "status",
+    [
+        None,
+        True,
+        100,
+        [],
+        {},
+        "",
+        "verified",
+        "partially_reviewed",
+    ],
+)
+def test_registry_rejects_invalid_equation_status(
+    isolated_registry,
+    status,
+):
+    """Reject invalid equation scientific statuses."""
+    update_record(
+        isolated_registry,
+        "equations.yaml",
+        "equations",
+        "EQ-D20-0001",
+        "scientific_status",
+        status,
+    )
+
+    with pytest.raises(
+        ValueError,
+        match="Invalid scientific_status",
+    ):
+        validator.validate_scientific_records()
+
+
+@pytest.mark.parametrize(
+    "filename, collection, record_id, field",
+    [
+        (
+            "references.yaml",
+            "references",
+            "REF-0001",
+            "verification_status",
+        ),
+        (
+            "equations.yaml",
+            "equations",
+            "EQ-D20-0001",
+            "scientific_status",
+        ),
+    ],
+)
+def test_registry_rejects_missing_status(
+    isolated_registry,
+    filename,
+    collection,
+    record_id,
+    field,
+):
+    """Require scientific status fields in registry records."""
+    data = read_registry(
+        isolated_registry,
+        filename,
+    )
+
+    record = get_record(
+        data,
+        collection,
+        record_id,
+    )
+
+    del record[field]
+
+    write_registry(
+        isolated_registry,
+        filename,
+        data,
+    )
+
+    with pytest.raises(
+        ValueError,
+        match=f"Invalid {field}",
+    ):
+        validator.validate_scientific_records()
+
+
+@pytest.mark.parametrize(
+    "status",
+    [
+        "pending_review",
+        "under_review",
+        "partially_reviewed",
+        "reviewed",
+        "revision_required",
+    ],
+)
+def test_registry_accepts_reference_status(
+    isolated_registry,
+    status,
+):
+    """Accept recognised reference status classifications."""
+    update_record(
+        isolated_registry,
+        "references.yaml",
+        "references",
+        "REF-0001",
+        "verification_status",
+        status,
+    )
+
+    validator.validate_scientific_records()
+
+
+@pytest.mark.parametrize(
+    "status",
+    [
+        "pending_review",
+        "under_review",
+        "revision_required",
+        "unsupported",
+    ],
+)
+def test_registry_accepts_equation_status(
+    isolated_registry,
+    status,
+):
+    """Accept recognised non-verified equation statuses."""
+    update_record(
+        isolated_registry,
+        "equations.yaml",
+        "equations",
+        "EQ-D20-0001",
+        "scientific_status",
+        status,
+    )
+
+    validator.validate_scientific_records()
+
+
+# ============================================================
+# Scientific verification evidence integrity
+# ============================================================
+
+
+@pytest.fixture
+def scientific_evidence_context(tmp_path):
+    """Create an isolated scientific evidence environment."""
+    review_directory = tmp_path / "research" / "validation" / "equation_reviews"
+
+    review_directory.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    document = review_directory / "test_review.md"
+
+    document.write_text(
+        "# Scientific review\n\nSV-D20-0001\nREF-0001\nEQ-D20-0001\n",
+        encoding="utf-8",
+    )
+
+    references = {
+        "REF-0001": {
+            "id": "REF-0001",
+            "verification_status": "partially_reviewed",
+        }
+    }
+
+    equation = {
+        "id": "EQ-D20-0001",
+        "domain_id": "D20",
+        "reference_ids": ["REF-0001"],
+        "scientific_status": "source_verified",
+        "verification_evidence": [
+            {
+                "review_id": "SV-D20-0001",
+                "reference_id": "REF-0001",
+                "review_date": "2026-12-04",
+                "evidence_type": "mathematical_derivation",
+                "source_locator": "Printed page 84",
+                "review_document": (document.relative_to(tmp_path).as_posix()),
+            }
+        ],
+    }
+
+    return equation, references, tmp_path
+
+
+def test_valid_verification_evidence(
+    scientific_evidence_context,
+):
+    """Accept a structurally valid evidence record."""
+    validator.validate_verification_evidence(*scientific_evidence_context)
+
+
+@pytest.mark.parametrize(
+    "status",
+    [
+        "pending_review",
+        "under_review",
+        "revision_required",
+        "unsupported",
+    ],
+)
+def test_unverified_equation_requires_no_evidence(
+    scientific_evidence_context,
+    status,
+):
+    """Allow non-verified equations without evidence."""
+    equation, references, root = scientific_evidence_context
+
+    equation["scientific_status"] = status
+    del equation["verification_evidence"]
+
+    validator.validate_verification_evidence(
+        equation,
+        references,
+        root,
+    )
+
+
+@pytest.mark.parametrize(
+    "value",
+    [None, [], {}, "", True, 100],
+)
+def test_missing_verification_evidence(
+    scientific_evidence_context,
+    value,
+):
+    """Reject missing or malformed evidence collections."""
+    equation, references, root = scientific_evidence_context
+
+    equation["verification_evidence"] = value
+
+    with pytest.raises(
+        ValueError,
+        match="Missing verification evidence",
+    ):
+        validator.validate_verification_evidence(
+            equation,
+            references,
+            root,
+        )
+
+
+@pytest.mark.parametrize(
+    "value",
+    [None, True, 100, "", []],
+)
+def test_invalid_verification_evidence_record(
+    scientific_evidence_context,
+    value,
+):
+    """Reject evidence records that are not mappings."""
+    equation, references, root = scientific_evidence_context
+
+    equation["verification_evidence"] = [value]
+
+    with pytest.raises(
+        ValueError,
+        match="Invalid evidence record",
+    ):
+        validator.validate_verification_evidence(
+            equation,
+            references,
+            root,
+        )
+
+
+@pytest.mark.parametrize(
+    "field",
+    sorted(validator.VERIFICATION_EVIDENCE_FIELDS),
+)
+def test_missing_verification_evidence_field(
+    scientific_evidence_context,
+    field,
+):
+    """Require every mandatory evidence field."""
+    equation, references, root = scientific_evidence_context
+
+    del equation["verification_evidence"][0][field]
+
+    with pytest.raises(
+        ValueError,
+        match="Missing evidence fields",
+    ):
+        validator.validate_verification_evidence(
+            equation,
+            references,
+            root,
+        )
+
+
+@pytest.mark.parametrize(
+    "field",
+    sorted(validator.VERIFICATION_EVIDENCE_FIELDS),
+)
+@pytest.mark.parametrize(
+    "value",
+    [None, True, 100, "", " ", [], {}],
+)
+def test_invalid_verification_evidence_field(
+    scientific_evidence_context,
+    field,
+    value,
+):
+    """Reject malformed mandatory evidence fields."""
+    equation, references, root = scientific_evidence_context
+
+    equation["verification_evidence"][0][field] = value
+
+    with pytest.raises(
+        ValueError,
+        match="Invalid evidence field",
+    ):
+        validator.validate_verification_evidence(
+            equation,
+            references,
+            root,
+        )
+
+
+# ============================================================
+# Advanced scientific verification evidence validation
+# ============================================================
+
+
+@pytest.mark.parametrize(
+    "field, value, error",
+    [
+        (
+            "review_id",
+            "INVALID-0001",
+            "Invalid review identifier",
+        ),
+        (
+            "review_id",
+            "SV-D19-0001",
+            "Review domain mismatch",
+        ),
+        (
+            "reference_id",
+            "REF-9999",
+            "Unknown evidence reference",
+        ),
+        (
+            "review_date",
+            "2026-02-30",
+            "Invalid review date",
+        ),
+        (
+            "review_date",
+            "not-a-date",
+            "Invalid review date",
+        ),
+        (
+            "review_date",
+            "20261204",
+            "Noncanonical review date",
+        ),
+        (
+            "review_date",
+            "2026-W49-5",
+            "Noncanonical review date",
+        ),
+        (
+            "evidence_type",
+            "unsupported_method",
+            "Invalid evidence type",
+        ),
+    ],
+)
+def test_invalid_evidence_metadata(
+    scientific_evidence_context,
+    field,
+    value,
+    error,
+):
+    """Reject invalid scientific evidence metadata."""
+    equation, references, root = scientific_evidence_context
+
+    equation["verification_evidence"][0][field] = value
+
+    with pytest.raises(ValueError, match=error):
+        validator.validate_verification_evidence(
+            equation,
+            references,
+            root,
+        )
+
+
+def test_unassociated_evidence_reference(
+    scientific_evidence_context,
+):
+    """Reject references not associated with the equation."""
+    equation, references, root = scientific_evidence_context
+
+    references["REF-0002"] = {
+        "id": "REF-0002",
+        "verification_status": "reviewed",
+    }
+
+    equation["verification_evidence"][0]["reference_id"] = "REF-0002"
+
+    with pytest.raises(
+        ValueError,
+        match="Unassociated evidence reference",
+    ):
+        validator.validate_verification_evidence(
+            equation,
+            references,
+            root,
+        )
+
+
+@pytest.mark.parametrize(
+    "status",
+    [
+        "pending_review",
+        "under_review",
+        "revision_required",
+    ],
+)
+def test_evidence_reference_not_reviewed(
+    scientific_evidence_context,
+    status,
+):
+    """Reject references without sufficient review status."""
+    equation, references, root = scientific_evidence_context
+
+    references["REF-0001"]["verification_status"] = status
+
+    with pytest.raises(
+        ValueError,
+        match="Evidence reference has not been reviewed",
+    ):
+        validator.validate_verification_evidence(
+            equation,
+            references,
+            root,
+        )
+
+
+@pytest.mark.parametrize(
+    "status",
+    ["partially_reviewed", "reviewed"],
+)
+@pytest.mark.parametrize(
+    "evidence_type",
+    ["direct_equation", "mathematical_derivation"],
+)
+def test_accepted_evidence_classifications(
+    scientific_evidence_context,
+    status,
+    evidence_type,
+):
+    """Accept supported review and evidence classifications."""
+    equation, references, root = scientific_evidence_context
+
+    references["REF-0001"]["verification_status"] = status
+
+    equation["verification_evidence"][0]["evidence_type"] = evidence_type
+
+    validator.validate_verification_evidence(
+        equation,
+        references,
+        root,
+    )
+
+
+def test_absent_verification_evidence_key(
+    scientific_evidence_context,
+):
+    """Reject verified equations without an evidence key."""
+    equation, references, root = scientific_evidence_context
+
+    del equation["verification_evidence"]
+
+    with pytest.raises(
+        ValueError,
+        match="Missing verification evidence",
+    ):
+        validator.validate_verification_evidence(
+            equation,
+            references,
+            root,
+        )
+
+
+# ============================================================
+# Scientific review document integrity
+# ============================================================
+
+
+def test_absolute_review_document_path(
+    scientific_evidence_context,
+):
+    """Reject absolute scientific review document paths."""
+    equation, references, root = scientific_evidence_context
+
+    evidence = equation["verification_evidence"][0]
+
+    evidence["review_document"] = str((root / evidence["review_document"]).resolve())
+
+    with pytest.raises(
+        ValueError,
+        match="Absolute review document path",
+    ):
+        validator.validate_verification_evidence(
+            equation,
+            references,
+            root,
+        )
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "outside_review.md",
+        "research/private/restricted_review.md",
+        "research/validation/equation_reviews/../../../outside.md",
+    ],
+)
+def test_invalid_review_document_location(
+    scientific_evidence_context,
+    path,
+):
+    """Reject review documents outside the approved directory."""
+    equation, references, root = scientific_evidence_context
+
+    equation["verification_evidence"][0]["review_document"] = path
+
+    with pytest.raises(
+        ValueError,
+        match="Invalid review document location",
+    ):
+        validator.validate_verification_evidence(
+            equation,
+            references,
+            root,
+        )
+
+
+@pytest.mark.parametrize(
+    "suffix",
+    [".txt", ".pdf", ".yaml"],
+)
+def test_invalid_review_document_format(
+    scientific_evidence_context,
+    suffix,
+):
+    """Require Markdown scientific review documents."""
+    equation, references, root = scientific_evidence_context
+
+    evidence = equation["verification_evidence"][0]
+
+    document = (root / evidence["review_document"]).with_suffix(suffix)
+
+    document.write_text(
+        "Scientific evidence",
+        encoding="utf-8",
+    )
+
+    evidence["review_document"] = document.relative_to(root).as_posix()
+
+    with pytest.raises(
+        ValueError,
+        match="Invalid review document format",
+    ):
+        validator.validate_verification_evidence(
+            equation,
+            references,
+            root,
+        )
+
+
+def test_missing_review_document(
+    scientific_evidence_context,
+):
+    """Reject evidence pointing to a missing document."""
+    equation, references, root = scientific_evidence_context
+
+    evidence = equation["verification_evidence"][0]
+
+    document = root / evidence["review_document"]
+
+    document.unlink()
+
+    with pytest.raises(
+        ValueError,
+        match="Missing review document",
+    ):
+        validator.validate_verification_evidence(
+            equation,
+            references,
+            root,
+        )
+
+
+@pytest.mark.parametrize(
+    "identifier",
+    [
+        "EQ-D20-0001",
+        "REF-0001",
+        "SV-D20-0001",
+    ],
+)
+def test_review_document_missing_identifier(
+    scientific_evidence_context,
+    identifier,
+):
+    """Require scientific identifiers in review documents."""
+    equation, references, root = scientific_evidence_context
+
+    evidence = equation["verification_evidence"][0]
+
+    document = root / evidence["review_document"]
+
+    content = document.read_text(encoding="utf-8")
+
+    document.write_text(
+        content.replace(identifier, ""),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(
+        ValueError,
+        match=f"Review document missing {identifier}",
+    ):
+        validator.validate_verification_evidence(
+            equation,
+            references,
+            root,
+        )
+
+
+def test_duplicate_verification_evidence(
+    scientific_evidence_context,
+):
+    """Reject duplicate scientific evidence records."""
+    equation, references, root = scientific_evidence_context
+
+    evidence = equation["verification_evidence"][0]
+
+    equation["verification_evidence"].append(evidence.copy())
+
+    with pytest.raises(
+        ValueError,
+        match="Duplicate verification evidence",
+    ):
+        validator.validate_verification_evidence(
+            equation,
+            references,
+            root,
+        )
+
+
+def test_multiple_distinct_verification_evidence(
+    scientific_evidence_context,
+):
+    """Accept multiple distinct supporting evidence records."""
+    equation, references, root = scientific_evidence_context
+
+    evidence = equation["verification_evidence"][0].copy()
+
+    evidence["source_locator"] = "Printed page 85"
+
+    equation["verification_evidence"].append(evidence)
+
+    validator.validate_verification_evidence(
+        equation,
+        references,
+        root,
+    )
+
+
+# ============================================================
+# Registry-wide scientific verification evidence enforcement
+# ============================================================
+
+
+@pytest.fixture
+def verified_equation_registry(isolated_registry):
+    """Create a synthetic source-verified equation registry."""
+    project_root = isolated_registry.parent
+
+    review_directory = project_root / "research" / "validation" / "equation_reviews"
+
+    review_directory.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    document = review_directory / "synthetic_review.md"
+
+    document.write_text(
+        "# Synthetic scientific review\n\nSV-D20-9999\nREF-0001\nEQ-D20-0001\n",
+        encoding="utf-8",
+    )
+
+    evidence = {
+        "review_id": "SV-D20-9999",
+        "reference_id": "REF-0001",
+        "review_date": "2026-12-04",
+        "evidence_type": "mathematical_derivation",
+        "source_locator": "Synthetic test locator",
+        "review_document": (document.relative_to(project_root).as_posix()),
+    }
+
+    update_record(
+        isolated_registry,
+        "references.yaml",
+        "references",
+        "REF-0001",
+        "verification_status",
+        "partially_reviewed",
+    )
+
+    update_record(
+        isolated_registry,
+        "equations.yaml",
+        "equations",
+        "EQ-D20-0001",
+        "scientific_status",
+        "source_verified",
+    )
+
+    update_record(
+        isolated_registry,
+        "equations.yaml",
+        "equations",
+        "EQ-D20-0001",
+        "verification_evidence",
+        [evidence],
+    )
+
+    return isolated_registry, document
+
+
+def test_registry_accepts_valid_verification_evidence(
+    verified_equation_registry,
+):
+    """Accept a verified equation with traceable evidence."""
+    validator.validate_scientific_records()
+
+
+@pytest.mark.parametrize(
+    "value",
+    [None, [], {}, "", True, 100],
+)
+def test_registry_rejects_missing_verification_evidence(
+    verified_equation_registry,
+    value,
+):
+    """Reject verified equations without valid evidence."""
+    registry_path, _ = verified_equation_registry
+
+    update_record(
+        registry_path,
+        "equations.yaml",
+        "equations",
+        "EQ-D20-0001",
+        "verification_evidence",
+        value,
+    )
+
+    with pytest.raises(
+        ValueError,
+        match="Missing verification evidence",
+    ):
+        validator.validate_scientific_records()
+
+
+def test_registry_rejects_unreviewed_evidence_reference(
+    verified_equation_registry,
+):
+    """Reject verification based on an unreviewed source."""
+    registry_path, _ = verified_equation_registry
+
+    update_record(
+        registry_path,
+        "references.yaml",
+        "references",
+        "REF-0001",
+        "verification_status",
+        "pending_review",
+    )
+
+    with pytest.raises(
+        ValueError,
+        match="Evidence reference has not been reviewed",
+    ):
+        validator.validate_scientific_records()
+
+
+def test_registry_rejects_missing_review_document(
+    verified_equation_registry,
+):
+    """Reject verified equations with missing review documents."""
+    _, document = verified_equation_registry
+
+    document.unlink()
+
+    with pytest.raises(
+        ValueError,
+        match="Missing review document",
+    ):
+        validator.validate_scientific_records()
+
+
+@pytest.mark.parametrize(
+    "identifier",
+    [
+        "SV-D20-9999",
+        "REF-0001",
+        "EQ-D20-0001",
+    ],
+)
+def test_registry_rejects_incomplete_review_document(
+    verified_equation_registry,
+    identifier,
+):
+    """Reject review documents missing required identifiers."""
+    _, document = verified_equation_registry
+
+    content = document.read_text(encoding="utf-8")
+
+    document.write_text(
+        content.replace(identifier, ""),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(
+        ValueError,
+        match=f"Review document missing {identifier}",
+    ):
+        validator.validate_scientific_records()
+
+
+def test_registry_accepts_equation_returned_to_pending_review(
+    verified_equation_registry,
+):
+    """Permit withdrawal of a scientific verification claim."""
+    registry_path, document = verified_equation_registry
+
+    update_record(
+        registry_path,
+        "equations.yaml",
+        "equations",
+        "EQ-D20-0001",
+        "scientific_status",
+        "pending_review",
+    )
+
+    document.unlink()
+
+    validator.validate_scientific_records()
+
+
+# ============================================================
+# Scientific registry fixture isolation
+# ============================================================
+
+
+def test_isolated_reference_statuses_are_normalised(
+    isolated_registry,
+):
+    """Keep synthetic reference tests independent of real reviews."""
+    data = yaml.safe_load(
+        (isolated_registry / "references.yaml").read_text(encoding="utf-8")
+    )
+
+    for reference in data["references"]:
+        assert reference["verification_status"] == "pending_review"
+        assert "verified_sections" not in reference
+
+
+def test_isolated_equation_statuses_are_normalised(
+    isolated_registry,
+):
+    """Keep synthetic equation tests independent of real evidence."""
+    data = yaml.safe_load(
+        (isolated_registry / "equations.yaml").read_text(encoding="utf-8")
+    )
+
+    for equation in data["equations"]:
+        assert equation["scientific_status"] == "pending_review"
+        assert "verification_evidence" not in equation
+
+
+def test_isolated_review_directory_exists(
+    isolated_registry,
+):
+    """Provide a separate directory for synthetic evidence."""
+    directory = (
+        isolated_registry.parent / "research" / "validation" / "equation_reviews"
+    )
+
+    assert directory.is_dir()
+    assert not list(directory.iterdir())
+
+
+def test_actual_scientific_registry_remains_valid():
+    """Validate actual scientific records and their evidence."""
+    validator.validate_scientific_records()
+
+
+def test_actual_registry_is_not_modified(
+    isolated_registry,
+):
+    """Ensure synthetic registry changes do not affect source files."""
+    for filename in ("references.yaml", "equations.yaml"):
+        source = ROOT / "registry" / filename
+        original_content = source.read_bytes()
+
+        temporary = isolated_registry / filename
+
+        assert source.resolve() != temporary.resolve()
+
+        temporary.write_text(
+            "synthetic_test: true\n",
+            encoding="utf-8",
+        )
+
+        assert source.read_bytes() == original_content

@@ -21,7 +21,7 @@ Registration of a publication does not establish that its original content has b
 
 | Reference ID | Publication | Acquisition | Source review | Redistribution |
 |---|---|---|---|---|
-| REF-0001 | FAO Feed Analysis Laboratories | Pending | Pending | Not assessed |
+| REF-0001 | FAO Feed Analysis Laboratories | Acquired | Partially reviewed | Permission required |
 | REF-0002 | FAO Nutrition of Fish and Crustaceans | Pending | Pending | Not assessed |
 | REF-0003 | A Guide to the Principles of Animal Nutrition | Pending | Pending | Not assessed |
 | REF-0004 | How's Your Forage Quality This Year? | Pending | Pending | Not assessed |
@@ -94,6 +94,70 @@ Publicly distributable research summaries must be independently written and appr
 | Date | Reference ID | Activity | Outcome |
 |---|---|---|---|
 | 2026-12-04 | REF-0001 to REF-0009 | Established acquisition register | Acquisition and source reviews pending |
+| 2026-12-04 | REF-0001 | Original publication acquired and checksum verified | Acquisition completed |
+| 2026-12-04 | REF-0001 | Dry matter and moisture methodology examined | Partial source review completed |
+
+### 8.1 REF-0001 Acquisition Details
+
+| Attribute | Value |
+|---|---|
+| Reference identifier | REF-0001 |
+| Acquisition date | 2026-12-04 |
+| Publisher | FAO |
+| Publication year | 2011 |
+| Manual number | 14 |
+| ISBN | 978-92-5-107050-5 |
+| ISSN | 1810-1119 |
+| PDF pages | 193 |
+| File size | 1089900 bytes |
+| Acquisition status | Acquired |
+| Publication identity | Confirmed |
+| Local file integrity | Confirmed |
+| Source review | Partially reviewed |
+| Redistribution permission | Not obtained |
+
+**Original source URL:**
+
+https://www.fao.org/4/i2441e/i2441e00.pdf
+
+**Local storage:**
+
+`references/private/REF-0001_FAO_2011_Feed_Analysis_Laboratories.pdf`
+
+**SHA-256 checksum:**
+
+`686c9cbbd357915043d2866f8620665b2086ff8f921383e6bac18d9ba0f67946`
+
+**Scientific evidence examined:**
+
+- Printed pages 83-85.
+- PDF pages 95-97.
+- Gravimetric dry matter determination.
+- Apparent moisture calculation.
+- Laboratory dish measurements.
+- Method applicability and limitations.
+
+**Associated equation review:**
+
+`research/validation/equation_reviews/REF-0001_dry_matter_and_moisture.md`
+
+**Equations examined:**
+
+- EQ-D20-0001
+- EQ-D20-0002
+- EQ-D20-0003
+
+**Redistribution assessment:**
+
+The publication is copyrighted by FAO.
+Redistribution permission has not been obtained.
+The original PDF must remain outside Git tracking
+and publicly distributed software packages.
+
+**Outstanding work:**
+
+The remaining analytical methods associated with
+REF-0001 require original-source examination.
 
 ## 9. Scientific Integrity
 

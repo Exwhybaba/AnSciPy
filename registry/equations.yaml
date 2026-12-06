@@ -52,7 +52,14 @@ equations:
       - Drying may remove volatile compounds other than water.
       - The calculation does not verify laboratory methodology.
 
-    scientific_status: pending_review
+    scientific_status: source_verified
+    verification_evidence:
+      - review_id: SV-D20-0001
+        reference_id: REF-0001
+        review_date: "2026-12-04"
+        evidence_type: mathematical_derivation
+        source_locator: "Printed page 84, Section 7; PDF page 96"
+        review_document: research/validation/equation_reviews/REF-0001_dry_matter_and_moisture.md
 
   - id: EQ-D20-0002
     name: Apparent Moisture Percentage
@@ -88,7 +95,14 @@ equations:
     limitations:
       - Loss on drying may include non-water volatile compounds.
 
-    scientific_status: pending_review
+    scientific_status: source_verified
+    verification_evidence:
+      - review_id: SV-D20-0001
+        reference_id: REF-0001
+        review_date: "2026-12-04"
+        evidence_type: direct_equation
+        source_locator: "Printed page 85, Section 7; PDF page 97"
+        review_document: research/validation/equation_reviews/REF-0001_dry_matter_and_moisture.md
 
   - id: EQ-D20-0003
     name: Dry Matter from Laboratory Dish Measurements
@@ -141,7 +155,14 @@ equations:
       - Measurement uncertainty is not modelled.
       - Laboratory method suitability must be established.
 
-    scientific_status: pending_review
+    scientific_status: source_verified
+    verification_evidence:
+      - review_id: SV-D20-0001
+        reference_id: REF-0001
+        review_date: "2026-12-04"
+        evidence_type: direct_equation
+        source_locator: "Printed page 84, Section 7; PDF page 96"
+        review_document: research/validation/equation_reviews/REF-0001_dry_matter_and_moisture.md
 
 
 

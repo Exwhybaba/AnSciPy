@@ -26,6 +26,8 @@ recursive-include tests *.py
 
 # Scientific registry validation
 include scripts/validate_registry.py
+include scripts/sync_scientific_workbook.py
+recursive-include research/validation/equation_reviews *.md
 
 # Exclude generated and private resources
 prune datasets/raw

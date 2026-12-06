@@ -35,13 +35,16 @@ def dry_matter(
     """Calculate the dry matter percentage of a sample.
 
     Scientific equation: EQ-D20-0001.
+    Scientific reference: REF-0001.
+    Scientific review: SV-D20-0001.
 
     Parameters
     ----------
     original_mass : Real
         Net sample mass before drying. Must be positive.
     dry_mass : Real
-        Net sample mass after drying. Must be non-negative.
+        Net sample mass after drying. Must be non-negative
+        and must not exceed the original sample mass.
 
     Returns
     -------
@@ -57,10 +60,42 @@ def dry_matter(
 
     Notes
     -----
-    Both masses must use the same measurement unit.
+    Dry matter is calculated as the ratio of the dried
+    sample mass to the original sample mass, multiplied
+    by 100.
 
-    The calculation assumes an appropriate drying method
-    has been applied to the sample.
+    Both masses must use the same measurement unit and
+    represent the same sample.
+
+    The equation is mathematically derived from the
+    gravimetric laboratory dish calculation described
+    in FAO (2011), printed page 84, Section 7.
+
+    The calculation assumes that an appropriate drying
+    procedure has been applied to the sample. Different
+    feed materials may require different drying conditions.
+
+    Volatile substances lost during drying may influence
+    the measured dry matter content.
+
+    The function returns a floating-point result without
+    imposing laboratory reporting precision. The referenced
+    analytical procedure reports results to one decimal place.
+
+    Sample preparation, drying completeness, measurement
+    uncertainty and laboratory quality control are not
+    evaluated by this function.
+
+    Original-source mathematical agreement has been
+    documented. Independent experimental validation
+    remains outstanding.
+
+    References
+    ----------
+    .. [1] FAO. 2011. Quality assurance for animal feed
+       analysis laboratories. FAO Animal Production and
+       Health Manual No. 14. Rome. Printed pages 83-85.
+       https://www.fao.org/4/i2441e/i2441e00.pdf
 
     Examples
     --------
@@ -89,21 +124,61 @@ def moisture_content(
     """Calculate apparent moisture from dry matter percentage.
 
     Scientific equation: EQ-D20-0002.
+    Scientific reference: REF-0001.
+    Scientific review: SV-D20-0001.
 
     Parameters
     ----------
     dry_matter_percent : Real
-        Dry matter percentage between zero and 100.
+        Dry matter percentage between zero and 100,
+        expressed on the original sample basis.
 
     Returns
     -------
     float
         Apparent moisture percentage on the original basis.
 
+    Raises
+    ------
+    ValidationError
+        If the input is not a finite real number.
+    ScientificDomainError
+        If the dry matter percentage is outside the
+        permitted range.
+
     Notes
     -----
+    Apparent moisture is calculated by subtracting the
+    dry matter percentage from 100.
+
+    The equation corresponds directly to the calculation
+    described in FAO (2011), printed page 85, Section 7.
+
     Loss during drying may include volatile substances
-    other than water.
+    other than water. Consequently, apparent moisture
+    determined by loss on drying does not necessarily
+    represent the true water content of the sample.
+
+    The scientific interpretation depends on the drying
+    procedure used to obtain the dry matter percentage.
+
+    The function returns a floating-point result without
+    imposing laboratory reporting precision. The referenced
+    analytical procedure reports results to one decimal place.
+
+    Measurement uncertainty and analytical method suitability
+    are not evaluated by this function.
+
+    Original-source mathematical agreement has been
+    documented. Independent experimental validation
+    remains outstanding.
+
+    References
+    ----------
+    .. [1] FAO. 2011. Quality assurance for animal feed
+       analysis laboratories. FAO Animal Production and
+       Health Manual No. 14. Rome. Printed pages 83-85.
+       https://www.fao.org/4/i2441e/i2441e00.pdf
 
     Examples
     --------
@@ -126,25 +201,84 @@ def dry_matter_from_dish(
     """Calculate dry matter from laboratory dish measurements.
 
     Scientific equation: EQ-D20-0003.
+    Scientific reference: REF-0001.
+    Scientific review: SV-D20-0001.
 
     Parameters
     ----------
     dish_mass : Real
-        Mass of the empty laboratory dish.
+        Mass of the empty laboratory dish. Must be positive.
     dish_original_mass : Real
         Combined mass of the dish and original sample.
+        Must exceed the empty dish mass.
     dish_dry_mass : Real
         Combined mass of the dish and dried sample.
+        Must not be less than the empty dish mass or
+        exceed the combined original mass.
 
     Returns
     -------
     float
         Dry matter percentage on the original sample basis.
 
+    Raises
+    ------
+    ValidationError
+        If an input is not a finite real number.
+    ScientificDomainError
+        If the laboratory dish measurements are
+        scientifically invalid.
+
     Notes
     -----
+    The empty dish mass is subtracted from the combined
+    original and dried sample masses to obtain the
+    corresponding net sample masses.
+
+    The equation corresponds directly to the gravimetric
+    calculation described in FAO (2011), printed page 84,
+    Section 7.
+
+    The published measurement symbols correspond to:
+
+    W1: dish_mass.
+    W2: dish_original_mass.
+    W3: dish_dry_mass.
+
     All measurements must use the same mass unit and
     the same laboratory dish assembly.
+
+    The calculation assumes that the dish mass remains
+    unchanged and that an appropriate drying procedure
+    has been applied to the sample.
+
+    The referenced general procedure uses oven drying
+    at 103 degrees Celsius, with a tolerance of 2 degrees
+    Celsius. Alternative drying procedures are required
+    for certain feed materials.
+
+    The function does not verify drying temperature,
+    drying duration, constant mass, sample preparation
+    or laboratory quality control.
+
+    Subtracting nearly equal dish measurements may
+    amplify the effects of measurement uncertainty
+    and floating-point rounding.
+
+    The function returns a floating-point result without
+    imposing laboratory reporting precision. The referenced
+    analytical procedure reports results to one decimal place.
+
+    Original-source mathematical agreement has been
+    documented. Independent experimental validation
+    remains outstanding.
+
+    References
+    ----------
+    .. [1] FAO. 2011. Quality assurance for animal feed
+       analysis laboratories. FAO Animal Production and
+       Health Manual No. 14. Rome. Printed pages 83-85.
+       https://www.fao.org/4/i2441e/i2441e00.pdf
 
     Examples
     --------
