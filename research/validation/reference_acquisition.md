@@ -22,9 +22,9 @@ Registration of a publication does not establish that its original content has b
 | Reference ID | Publication | Acquisition | Source review | Redistribution |
 |---|---|---|---|---|
 | REF-0001 | FAO Feed Analysis Laboratories | Acquired | Partially reviewed | Permission required |
-| REF-0002 | FAO Nutrition of Fish and Crustaceans | Pending | Pending | Not assessed |
-| REF-0003 | A Guide to the Principles of Animal Nutrition | Pending | Pending | Not assessed |
-| REF-0004 | How's Your Forage Quality This Year? | Pending | Pending | Not assessed |
+| REF-0002 | FAO Nutrition of Fish and Crustaceans | Publicly accessible source examined | Partially reviewed | Not assessed |
+| REF-0003 | A Guide to the Principles of Animal Nutrition | Publicly accessible source examined | Partially reviewed | Not assessed |
+| REF-0004 | How's Your Forage Quality This Year? | Publicly accessible source examined | Partially reviewed | Not assessed |
 | REF-0005 | Determining Forage Dry Matter | Pending | Pending | Not assessed |
 | REF-0006 | Van Soest et al. (1991) | Pending | Pending | Not assessed |
 | REF-0007 | Nutritional Ecology of the Ruminant | Pending | Pending | Not assessed |
@@ -96,7 +96,10 @@ Publicly distributable research summaries must be independently written and appr
 | 2026-12-04 | REF-0001 to REF-0009 | Established acquisition register | Acquisition and source reviews pending |
 | 2026-12-04 | REF-0001 | Original publication acquired and checksum verified | Acquisition completed |
 | 2026-12-04 | REF-0001 | Dry matter and moisture methodology examined | Partial source review completed |
-| 2026-12-06 | REF-0001	| Original-source examination of Kjeldahl and combustion crude protein calculations |	EQ-D20-0004 source verified under SV-D20-0002 |
+| 2026-12-06 | REF-0001 | Original-source examination of Kjeldahl and combustion crude protein calculations | EQ-D20-0004 source verified under SV-D20-0002 |
+| 2026-12-17 | REF-0001 | Original-source examination of ash, organic matter, ether extract and crude fibre calculations | EQ-D20-0005–EQ-D20-0011 source verified under SV-D20-0003 |
+| 2026-12-17 | REF-0002 to REF-0004 | Original-source examination of NFE, proximate carbohydrate and nutrient dry matter basis relationships | EQ-D20-0012–EQ-D20-0018 source verified under SV-D20-0004 |
+| 2026-12-17 | REF-0001 | Original-source examination of NDF, ADF, ADL and detergent fibre difference relationships | EQ-D20-0019–EQ-D20-0023 source verified under SV-D20-0005; EQ-D20-0024 remains pending source confirmation |
 
 ### 8.1 REF-0001 Acquisition Details
 

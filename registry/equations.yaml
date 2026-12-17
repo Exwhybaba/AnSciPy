@@ -286,7 +286,14 @@ equations:
       - The referenced method excludes mineral mixtures.
       - Measurement uncertainty is not modelled.
 
-    scientific_status: pending_review
+    scientific_status: source_verified
+    verification_evidence:
+      - review_id: SV-D20-0003
+        reference_id: REF-0001
+        review_date: "2026-12-17"
+        evidence_type: direct_equation
+        source_locator: "Crude Ash, printed page 86, Section 7; PDF page 98"
+        review_document: research/validation/equation_reviews/REF-0001_ash_organic_matter_ether_extract_crude_fibre.md
 
   - id: EQ-D20-0006
     name: Crude Ash from Crucible Measurements
@@ -341,7 +348,14 @@ equations:
       - The referenced method excludes mineral mixtures.
       - Laboratory method suitability is not verified.
 
-    scientific_status: pending_review
+    scientific_status: source_verified
+    verification_evidence:
+      - review_id: SV-D20-0003
+        reference_id: REF-0001
+        review_date: "2026-12-17"
+        evidence_type: mathematical_derivation
+        source_locator: "Crude Ash, printed page 86, Section 7; PDF page 98; dish net-mass substitution"
+        review_document: research/validation/equation_reviews/REF-0001_ash_organic_matter_ether_extract_crude_fibre.md
 
   - id: EQ-D20-0007
     name: Organic Matter Percentage
@@ -393,7 +407,14 @@ equations:
       - Errors in dry matter and ash affect the result.
       - Measurement basis cannot be inferred from numbers.
 
-    scientific_status: pending_review
+    scientific_status: source_verified
+    verification_evidence:
+      - review_id: SV-D20-0003
+        reference_id: REF-0001
+        review_date: "2026-12-17"
+        evidence_type: mathematical_derivation
+        source_locator: "Introduction, printed page 81, PDF page 93; dry matter and ash relationship"
+        review_document: research/validation/equation_reviews/REF-0001_ash_organic_matter_ether_extract_crude_fibre.md
 
 
   - id: EQ-D20-0008
@@ -447,7 +468,14 @@ equations:
       - High-fat samples require method-specific consideration.
       - Measurement uncertainty is not modelled.
 
-    scientific_status: pending_review
+    scientific_status: source_verified
+    verification_evidence:
+      - review_id: SV-D20-0003
+        reference_id: REF-0001
+        review_date: "2026-12-17"
+        evidence_type: direct_equation
+        source_locator: "Crude Fat - Ether Extract, printed page 97, Section 7; PDF page 109"
+        review_document: research/validation/equation_reviews/REF-0001_ash_organic_matter_ether_extract_crude_fibre.md
 
   - id: EQ-D20-0009
     name: Ether Extract from Flask Measurements
@@ -502,7 +530,14 @@ equations:
       - Blank correction is not implemented.
       - Measurement uncertainty is not modelled.
 
-    scientific_status: pending_review
+    scientific_status: source_verified
+    verification_evidence:
+      - review_id: SV-D20-0003
+        reference_id: REF-0001
+        review_date: "2026-12-17"
+        evidence_type: direct_equation
+        source_locator: "Crude Fat - Ether Extract, printed page 97, Section 7; PDF page 109"
+        review_document: research/validation/equation_reviews/REF-0001_ash_organic_matter_ether_extract_crude_fibre.md
 
   - id: EQ-D20-0010
     name: Crude Fibre Percentage
@@ -563,7 +598,14 @@ equations:
       - The referenced method has a restricted analytical scope.
       - Measurement uncertainty is not modelled.
 
-    scientific_status: pending_review
+    scientific_status: source_verified
+    verification_evidence:
+      - review_id: SV-D20-0003
+        reference_id: REF-0001
+        review_date: "2026-12-17"
+        evidence_type: direct_equation
+        source_locator: "Crude Fibre - Filtration Method, printed page 100, Section 7; PDF page 112"
+        review_document: research/validation/equation_reviews/REF-0001_ash_organic_matter_ether_extract_crude_fibre.md
 
   - id: EQ-D20-0011
     name: Crude Fibre from Crucible Measurements
@@ -620,7 +662,14 @@ equations:
       - Blank correction is not implemented.
       - Measurement uncertainty is not modelled.
 
-    scientific_status: pending_review
+    scientific_status: source_verified
+    verification_evidence:
+      - review_id: SV-D20-0003
+        reference_id: REF-0001
+        review_date: "2026-12-17"
+        evidence_type: mathematical_derivation
+        source_locator: "Crude Fibre - Filtration Method, printed page 100, Section 7; crucible tare cancellation"
+        review_document: research/validation/equation_reviews/REF-0001_ash_organic_matter_ether_extract_crude_fibre.md
 
 
   - id: EQ-D20-0012
@@ -707,7 +756,20 @@ equations:
       - Inconsistent compositions are rejected.
       - Measurement uncertainty is not modelled.
 
-    scientific_status: pending_review
+    scientific_status: source_verified
+    verification_evidence:
+      - review_id: SV-D20-0004
+        reference_id: REF-0002
+        review_date: "2026-12-17"
+        evidence_type: mathematical_derivation
+        source_locator: "Section 3.6, Nitrogen-free extract; 100 minus moisture, crude protein, crude lipid, crude fibre and ash"
+        review_document: research/validation/equation_reviews/REF-0002_REF-0003_carbohydrate_and_basis_conversions.md
+      - review_id: SV-D20-0004
+        reference_id: REF-0003
+        review_date: "2026-12-17"
+        evidence_type: direct_equation
+        source_locator: "Introduction to Nutrition, section Nitrogen-Free Extract; equation %NFE = %DM minus ether extract, crude protein, ash and crude fibre"
+        review_document: research/validation/equation_reviews/REF-0002_REF-0003_carbohydrate_and_basis_conversions.md
 
   - id: EQ-D20-0013
     name: Total Carbohydrate by Difference
@@ -785,7 +847,20 @@ equations:
       - Non-protein nitrogen may distort the calculation.
       - Measurement uncertainty is not modelled.
 
-    scientific_status: pending_review
+    scientific_status: source_verified
+    verification_evidence:
+      - review_id: SV-D20-0004
+        reference_id: REF-0002
+        review_date: "2026-12-17"
+        evidence_type: mathematical_derivation
+        source_locator: "Section 3.6, nitrogen-free extract, together with proximate-analysis components in section 3"
+        review_document: research/validation/equation_reviews/REF-0002_REF-0003_carbohydrate_and_basis_conversions.md
+      - review_id: SV-D20-0004
+        reference_id: REF-0003
+        review_date: "2026-12-17"
+        evidence_type: mathematical_derivation
+        source_locator: "Introduction to Nutrition, sections Proximate Analysis and Nitrogen-Free Extract; crude fibre plus NFE residual"
+        review_document: research/validation/equation_reviews/REF-0002_REF-0003_carbohydrate_and_basis_conversions.md
 
 
 
@@ -831,7 +906,14 @@ equations:
       - Does not verify constituent-specific physical limits.
       - Measurement uncertainty is not modelled.
 
-    scientific_status: pending_review
+    scientific_status: source_verified
+    verification_evidence:
+      - review_id: SV-D20-0004
+        reference_id: REF-0004
+        review_date: "2026-12-17"
+        evidence_type: mathematical_derivation
+        source_locator: "Table 1, nutrient concentration comparison on as-fed and dry matter bases"
+        review_document: research/validation/equation_reviews/REF-0002_REF-0003_carbohydrate_and_basis_conversions.md
 
   - id: EQ-D20-0015
     name: Dry Matter to As-Fed Concentration
@@ -871,7 +953,14 @@ equations:
       - Zero target dry matter is a mathematical boundary.
       - Processing losses are not modelled.
 
-    scientific_status: pending_review
+    scientific_status: source_verified
+    verification_evidence:
+      - review_id: SV-D20-0004
+        reference_id: REF-0004
+        review_date: "2026-12-17"
+        evidence_type: mathematical_derivation
+        source_locator: "Table 1, dry matter-basis and as-fed nutrient concentrations; constituent mass conservation"
+        review_document: research/validation/equation_reviews/REF-0002_REF-0003_carbohydrate_and_basis_conversions.md
 
   - id: EQ-D20-0016
     name: General Nutrient Basis Conversion
@@ -925,13 +1014,20 @@ equations:
       - Does not model processing losses.
       - Not applicable to moisture concentration itself.
 
-    scientific_status: pending_review
+    scientific_status: source_verified
+    verification_evidence:
+      - review_id: SV-D20-0004
+        reference_id: REF-0004
+        review_date: "2026-12-17"
+        evidence_type: mathematical_derivation
+        source_locator: "Table 1, nutrient concentrations at different dry matter percentages; ratio of target to source dry matter fractions"
+        review_document: research/validation/equation_reviews/REF-0002_REF-0003_carbohydrate_and_basis_conversions.md
 
   - id: EQ-D20-0017
     name: Dry Matter Mass
     domain_id: D20
-    reference_ids: [REF-0005]
-    reference_locator: Video transcript
+    reference_ids: [REF-0003, REF-0005]
+    reference_locator: "Cherian, Introduction to Nutrition, section Dry Matter"
 
     expression: "feed_mass * dry_matter_percent / 100"
 
@@ -962,13 +1058,20 @@ equations:
     limitations:
       - Measurement uncertainty is not modelled.
 
-    scientific_status: pending_review
+    scientific_status: source_verified
+    verification_evidence:
+      - review_id: SV-D20-0004
+        reference_id: REF-0003
+        review_date: "2026-12-17"
+        evidence_type: direct_equation
+        source_locator: "Introduction to Nutrition, section Dry Matter; %DM = dry weight / fresh (as-fed) weight × 100"
+        review_document: research/validation/equation_reviews/REF-0002_REF-0003_carbohydrate_and_basis_conversions.md
 
   - id: EQ-D20-0018
     name: As-Fed Mass
     domain_id: D20
-    reference_ids: [REF-0005]
-    reference_locator: Video transcript
+    reference_ids: [REF-0003, REF-0005]
+    reference_locator: "Cherian, Introduction to Nutrition, section Dry Matter; algebraic inversion"
 
     expression: "dry_mass * 100 / dry_matter_percent"
 
@@ -1003,7 +1106,14 @@ equations:
       - Undefined at zero dry matter percentage.
       - Measurement uncertainty is not modelled.
 
-    scientific_status: pending_review
+    scientific_status: source_verified
+    verification_evidence:
+      - review_id: SV-D20-0004
+        reference_id: REF-0003
+        review_date: "2026-12-17"
+        evidence_type: mathematical_derivation
+        source_locator: "Introduction to Nutrition, section Dry Matter; inversion of %DM = dry weight / fresh (as-fed) weight × 100"
+        review_document: research/validation/equation_reviews/REF-0002_REF-0003_carbohydrate_and_basis_conversions.md
 
 
   - id: EQ-D20-0019
@@ -1049,7 +1159,14 @@ equations:
       - NDF variants are not automatically interchangeable.
       - Measurement uncertainty is not modelled.
 
-    scientific_status: pending_review
+    scientific_status: source_verified
+    verification_evidence:
+      - review_id: SV-D20-0005
+        reference_id: REF-0001
+        review_date: "2026-12-17"
+        evidence_type: direct_equation
+        source_locator: "Neutral Detergent Fibre (NDF) - Filtration Method, printed page 102, Section 7; PDF page 114"
+        review_document: research/validation/equation_reviews/REF-0001_detergent_fibre_relationships.md
 
   - id: EQ-D20-0020
     name: Acid Detergent Fibre Percentage
@@ -1093,7 +1210,14 @@ equations:
       - Does not verify analytical method suitability.
       - Measurement uncertainty is not modelled.
 
-    scientific_status: pending_review
+    scientific_status: source_verified
+    verification_evidence:
+      - review_id: SV-D20-0005
+        reference_id: REF-0001
+        review_date: "2026-12-17"
+        evidence_type: direct_equation
+        source_locator: "Acid Detergent Fibre (ADF) and Lignin (ADL) - Filtration Method, printed page 105, Section 7; PDF page 117"
+        review_document: research/validation/equation_reviews/REF-0001_detergent_fibre_relationships.md
 
   - id: EQ-D20-0021
     name: Acid Detergent Lignin Percentage
@@ -1145,12 +1269,19 @@ equations:
       - Does not necessarily recover total chemical lignin.
       - Measurement uncertainty is not modelled.
 
-    scientific_status: pending_review
+    scientific_status: source_verified
+    verification_evidence:
+      - review_id: SV-D20-0005
+        reference_id: REF-0001
+        review_date: "2026-12-17"
+        evidence_type: direct_equation
+        source_locator: "Acid Detergent Fibre (ADF) and Lignin (ADL) - Filtration Method, printed page 105, Section 7; PDF page 117"
+        review_document: research/validation/equation_reviews/REF-0001_detergent_fibre_relationships.md
 
   - id: EQ-D20-0022
     name: Hemicellulose Estimation
     domain_id: D20
-    reference_ids: [REF-0006, REF-0007]
+    reference_ids: [REF-0001, REF-0006, REF-0007]
     reference_locator: "Detergent fibre fraction relationships"
 
     expression: "ndf_percent - adf_percent"
@@ -1191,12 +1322,19 @@ equations:
       - Does not directly measure hemicellulose polymers.
       - Analytical errors may affect the result.
 
-    scientific_status: pending_review
+    scientific_status: source_verified
+    verification_evidence:
+      - review_id: SV-D20-0005
+        reference_id: REF-0001
+        review_date: "2026-12-17"
+        evidence_type: direct_equation
+        source_locator: "Introduction, printed page 82, PDF page 94; NDF minus ADF is a measure of hemicellulose"
+        review_document: research/validation/equation_reviews/REF-0001_detergent_fibre_relationships.md
 
   - id: EQ-D20-0023
     name: Cellulose Estimation
     domain_id: D20
-    reference_ids: [REF-0006, REF-0007]
+    reference_ids: [REF-0001, REF-0006, REF-0007]
     reference_locator: "Detergent fibre fraction relationships"
 
     expression: "adf_percent - adl_percent"
@@ -1237,7 +1375,14 @@ equations:
       - Does not directly measure pure cellulose.
       - Residual ash and protein may affect the result.
 
-    scientific_status: pending_review
+    scientific_status: source_verified
+    verification_evidence:
+      - review_id: SV-D20-0005
+        reference_id: REF-0001
+        review_date: "2026-12-17"
+        evidence_type: direct_equation
+        source_locator: "Introduction, printed page 82, PDF page 94; ADF minus lignin is a measure of cellulose"
+        review_document: research/validation/equation_reviews/REF-0001_detergent_fibre_relationships.md
 
   - id: EQ-D20-0024
     name: Non-Fibre Carbohydrate Estimation
@@ -1245,9 +1390,9 @@ equations:
     reference_ids: [REF-0009]
 
     reference_locator: >
-      Chapter 2, page 14, Equation 2-4a,
-      composition component generalised to
-      the selected reporting basis.
+      Candidate NRC 2001 Chapter 2, page 14,
+      Equation 2-4a is for truly digestible NFC;
+      it does not directly verify this composition estimate.
 
     expression: >
       dry_matter_percent - (

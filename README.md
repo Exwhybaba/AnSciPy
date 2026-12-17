@@ -70,11 +70,11 @@ and preparation for the first public release.
 | Registered animal taxa | 25 |
 | Registered scientific references | 9 |
 | Registered scientific equations | 24 |
-| Source-verified scientific equations | 4 |
-| Equations pending source verification | 20 |
-| Original-source verification progress | 16.67% |
-| Partially reviewed scientific references | 1 |
-| Scientific references pending review | 8 |
+| Source-verified scientific equations | 23 |
+| Equations pending source verification | 1 |
+| Original-source verification progress | 95.83% |
+| Partially reviewed scientific references | 4 |
+| Scientific references pending review | 5 |
 | Fully reviewed scientific references | 0 |
 | Implemented feed science functions | 25 |
 | Registered validation records | 25 |
@@ -109,12 +109,21 @@ the crude protein documentation-focused milestone.
 
 Original-source scientific verification is underway.
 
-Four of the 24 registered scientific equations have
+Twenty-three of the 24 registered scientific equations have
 undergone documented original-source examination,
-representing 16.67% of the current equation registry.
+representing 95.83% of the current equation registry.
 
-One scientific reference has been partially reviewed,
-while eight references remain pending review.
+Four scientific references have been partially reviewed,
+while five references remain pending review.
+
+Carbohydrate estimates and nutrient basis conversions
+were examined under SV-D20-0004 on 17 December 2026.
+The NFE calculation, total carbohydrate estimate and
+dry matter basis conversions are documented in the
+scientific review. Detergent fibre calculations and
+difference relationships were examined under SV-D20-0005.
+EQ-D20-0024 remains pending because its registered NRC
+locator needs confirmation against the original text.
 
 ### Implemented Scientific Capabilities
 
@@ -167,9 +176,11 @@ examined under scientific review SV-D20-0001.
 The crude protein conversion equation was examined
 under scientific review SV-D20-0002 and verified
 against both the Kjeldahl and combustion calculation
-sections of the original publication.
+sections of the original publication. Ash, organic
+matter, ether extract and crude fibre calculations
+were examined under SV-D20-0003.
 
-The remaining 20 equations require original-source
+The remaining equation requires original-source
 verification.
 
 Source verification represents documented mathematical
@@ -590,16 +601,18 @@ replacement. Other registry collections require separate reconciliation.
 
 Preservation of every Excel formatting property has not been established.
 
-The latest workbook reconciliation on 6 December 2026
-confirmed:
+The 6 December 2026 workbook reconciliation confirmed:
 
 - 21 worksheets retained.
 - Two scientific registry worksheets updated.
 - One project overview worksheet updated.
 - Cell values in 18 unmanaged worksheets preserved.
-- Four source-verified scientific equations.
-- Twenty equations pending original-source verification.
-- Scientific verification progress of 16.67%.
+- Four source-verified scientific equations at that reconciliation.
+
+The registry now records twenty-three source-verified equations and one
+pending equation (95.83%). A workbook reconciliation on 17 December 2026
+updated the two scientific registry sheets and project overview, preserved
+the other 18 worksheets, and recorded the current 23/1 verification status.
 
 ## License
 

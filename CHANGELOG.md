@@ -171,3 +171,42 @@ All notable changes to AnSciPy will be documented in this file.
   24 registered equations (16.67%).
 - Independent experimental validation and expert review
   remain outstanding.
+
+### Feed Ash, Organic Matter, Ether Extract and Crude Fibre Verification - 2026-12-17
+
+- Examined the acquired FAO manual at the original ash, organic matter,
+  ether extract and crude fibre source locations.
+- Registered EQ-D20-0005 through EQ-D20-0011 as source verified under
+  SV-D20-0003, distinguishing direct equations from algebraic derivations.
+- Added a consolidated source review and updated the reference index
+  and acquisition history.
+- Confirmed the existing calculations match the examined equations;
+  no computational changes were needed.
+- Increased source verification progress to 11 of 24 equations (45.83%).
+- Independent numerical, experimental and expert validation remain outstanding.
+
+### Carbohydrate and Nutrient Basis Verification - 2026-12-17
+
+- Examined the FAO NFE equation, the conventional proximate carbohydrate
+  estimate, and published nutrient values reported on as-fed and dry matter bases.
+- Registered EQ-D20-0012 through EQ-D20-0018 as source verified under
+  SV-D20-0004, with algebraic derivations identified separately from direct equations.
+- Added a review covering residual error, consistent reporting basis,
+  constituent conservation and processing-loss limitations.
+- Updated the reference review statuses, README and acquisition history.
+- Increased source verification progress to 18 of 24 equations (75.00%).
+- Workbook reconciliation and independent numerical, experimental and expert
+  validation remain outstanding.
+
+### Detergent Fibre Source Review - 2026-12-17
+
+- Examined the acquired FAO filtration-method equations for NDF, ADF and ADL,
+  plus its stated hemicellulose and cellulose difference relationships.
+- Registered EQ-D20-0019 through EQ-D20-0023 as source verified under
+  SV-D20-0005; no implementation changes were needed.
+- Kept EQ-D20-0024 pending: its candidate NRC locator has not been confirmed
+  against the original equation text.
+- Increased source verification progress to 23 of 24 equations (95.83%).
+- Reconciled the master workbook: two registry sheets and the overview were
+  updated, and the other 18 worksheets were preserved.
+- Independent numerical, experimental and expert validation remain outstanding.

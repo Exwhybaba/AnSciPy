@@ -48,29 +48,73 @@ references:
         equation_ids:
           - EQ-D20-0004
 
-    candidate_sections:
       - title: Crude Ash
-        pages: "86"
+        pages: "86-87"
         calculation_pages: "86"
+        pdf_pages: "98-99"
+        review_id: SV-D20-0003
+        review_document: research/validation/equation_reviews/REF-0001_ash_organic_matter_ether_extract_crude_fibre.md
+        equation_ids:
+          - EQ-D20-0005
+          - EQ-D20-0006
 
       - title: Introduction - Organic Matter
-        pages: "81"
+        pages: "81-83"
+        calculation_pages: "81, 83"
+        pdf_pages: "93-95"
+        review_id: SV-D20-0003
+        review_document: research/validation/equation_reviews/REF-0001_ash_organic_matter_ether_extract_crude_fibre.md
+        equation_ids:
+          - EQ-D20-0007
 
       - title: Crude Fat - Ether Extract
         pages: "96-98"
         calculation_pages: "97"
+        pdf_pages: "108-110"
+        review_id: SV-D20-0003
+        review_document: research/validation/equation_reviews/REF-0001_ash_organic_matter_ether_extract_crude_fibre.md
+        equation_ids:
+          - EQ-D20-0008
+          - EQ-D20-0009
 
       - title: Crude Fibre - Filtration Method
         pages: "98-100"
         calculation_pages: "100"
+        pdf_pages: "110-112"
+        review_id: SV-D20-0003
+        review_document: research/validation/equation_reviews/REF-0001_ash_organic_matter_ether_extract_crude_fibre.md
+        equation_ids:
+          - EQ-D20-0010
+          - EQ-D20-0011
 
-      - title: Neutral Detergent Fibre - Filtration Method
-        pages: "101-102"
-        notes: Candidate section location; original source verification pending.
+      - title: Neutral Detergent Fibre (NDF) - Filtration Method
+        pages: "101-103"
+        calculation_pages: "102"
+        pdf_pages: "113-115"
+        review_id: SV-D20-0005
+        review_document: research/validation/equation_reviews/REF-0001_detergent_fibre_relationships.md
+        equation_ids:
+          - EQ-D20-0019
 
-      - title: Acid Detergent Fibre and Lignin - Filtration Method
+      - title: Acid Detergent Fibre (ADF) and Lignin (ADL) - Filtration Method
         pages: "103-105"
-        notes: Candidate section location; original source verification pending.
+        calculation_pages: "105"
+        pdf_pages: "115-117"
+        review_id: SV-D20-0005
+        review_document: research/validation/equation_reviews/REF-0001_detergent_fibre_relationships.md
+        equation_ids:
+          - EQ-D20-0020
+          - EQ-D20-0021
+
+      - title: Introduction - Detergent Fibre Fraction Relationships
+        pages: "81-83"
+        calculation_pages: "82"
+        pdf_pages: "93-95"
+        review_id: SV-D20-0005
+        review_document: research/validation/equation_reviews/REF-0001_detergent_fibre_relationships.md
+        equation_ids:
+          - EQ-D20-0022
+          - EQ-D20-0023
 
     verification_status: partially_reviewed
     access_status: publicly_accessible
@@ -96,11 +140,16 @@ references:
       - D19
       - D20
 
-    candidate_sections:
-      - title: Nitrogen-free extract
+    verified_sections:
+      - title: Nitrogen-free extract (NFE)
         section: "3.6"
+        review_id: SV-D20-0004
+        review_document: research/validation/equation_reviews/REF-0002_REF-0003_carbohydrate_and_basis_conversions.md
+        equation_ids:
+          - EQ-D20-0012
+          - EQ-D20-0013
 
-    verification_status: pending_review
+    verification_status: partially_reviewed
     access_status: publicly_accessible
     redistribution_status: not_assessed
 
@@ -121,11 +170,18 @@ references:
       - D19
       - D20
 
-    candidate_sections:
-      - title: Introduction to Nutrition
-        subsection: Nitrogen-Free Extract
+    verified_sections:
+      - title: Introduction to Nutrition - Dry Matter and Proximate Analysis
+        locator: Sections "Dry Matter", "Proximate Analysis" and "Nitrogen-Free Extract"
+        review_id: SV-D20-0004
+        review_document: research/validation/equation_reviews/REF-0002_REF-0003_carbohydrate_and_basis_conversions.md
+        equation_ids:
+          - EQ-D20-0012
+          - EQ-D20-0013
+          - EQ-D20-0017
+          - EQ-D20-0018
 
-    verification_status: pending_review
+    verification_status: partially_reviewed
     access_status: publicly_accessible
     redistribution_status: not_assessed
 
@@ -145,11 +201,17 @@ references:
       - D20
       - D22
 
-    candidate_sections:
-      - title: Comparison of nutrient content for generic grass pasture and hay
-        locator: Table 1
+    verified_sections:
+      - title: How's Your Forage Quality This Year?
+        locator: Table 1 and accompanying as-fed/dry matter comparison
+        review_id: SV-D20-0004
+        review_document: research/validation/equation_reviews/REF-0002_REF-0003_carbohydrate_and_basis_conversions.md
+        equation_ids:
+          - EQ-D20-0014
+          - EQ-D20-0015
+          - EQ-D20-0016
 
-    verification_status: pending_review
+    verification_status: partially_reviewed
     access_status: publicly_accessible
     redistribution_status: not_assessed
 
