@@ -70,11 +70,11 @@ and preparation for the first public release.
 | Registered animal taxa | 25 |
 | Registered scientific references | 9 |
 | Registered scientific equations | 24 |
-| Source-verified scientific equations | 23 |
-| Equations pending source verification | 1 |
-| Original-source verification progress | 95.83% |
-| Partially reviewed scientific references | 4 |
-| Scientific references pending review | 5 |
+| Source-verified scientific equations | 24 |
+| Equations pending source verification | 0 |
+| Original-source verification progress | 100% |
+| Partially reviewed scientific references | 5 |
+| Scientific references pending review | 4 |
 | Fully reviewed scientific references | 0 |
 | Implemented feed science functions | 25 |
 | Registered validation records | 25 |
@@ -107,14 +107,15 @@ Subsequent crude protein scientific verification on
 The complete regression suite was not rerun during
 the crude protein documentation-focused milestone.
 
-Original-source scientific verification is underway.
+Original-source examination of all registered equations is
+complete. Independent numerical, laboratory, experimental
+and expert validation remain outstanding.
 
-Twenty-three of the 24 registered scientific equations have
-undergone documented original-source examination,
-representing 95.83% of the current equation registry.
+All 24 registered scientific equations have undergone
+documented original-source examination.
 
-Four scientific references have been partially reviewed,
-while five references remain pending review.
+Five scientific references have been partially reviewed,
+while four references remain pending review.
 
 Carbohydrate estimates and nutrient basis conversions
 were examined under SV-D20-0004 on 17 December 2026.
@@ -122,8 +123,10 @@ The NFE calculation, total carbohydrate estimate and
 dry matter basis conversions are documented in the
 scientific review. Detergent fibre calculations and
 difference relationships were examined under SV-D20-0005.
-EQ-D20-0024 remains pending because its registered NRC
-locator needs confirmation against the original text.
+The composition residual in NRC Equation 2-4a was examined
+under SV-D20-0006. It is distinct from NRC's truly digestible
+NFC estimate, which additionally applies a digestibility factor
+and processing adjustment factor.
 
 ### Implemented Scientific Capabilities
 
@@ -609,10 +612,10 @@ The 6 December 2026 workbook reconciliation confirmed:
 - Cell values in 18 unmanaged worksheets preserved.
 - Four source-verified scientific equations at that reconciliation.
 
-The registry now records twenty-three source-verified equations and one
-pending equation (95.83%). A workbook reconciliation on 17 December 2026
-updated the two scientific registry sheets and project overview, preserved
-the other 18 worksheets, and recorded the current 23/1 verification status.
+The registry now records twenty-four source-verified equations. A workbook
+reconciliation on 17 December 2026 updated the two scientific registry sheets
+and project overview, preserved the other 18 worksheets, and recorded the
+current 24/0 verification status.
 
 ## License
 

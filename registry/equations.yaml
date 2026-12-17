@@ -1390,9 +1390,9 @@ equations:
     reference_ids: [REF-0009]
 
     reference_locator: >
-      Candidate NRC 2001 Chapter 2, page 14,
-      Equation 2-4a is for truly digestible NFC;
-      it does not directly verify this composition estimate.
+      NRC 2001 Chapter 2, printed page 14,
+      Equation 2-4a; the unscaled composition residual
+      inside the truly digestible NFC equation.
 
     expression: >
       dry_matter_percent - (
@@ -1474,4 +1474,11 @@ equations:
       - Specialised urea corrections are not implemented.
       - Measurement uncertainty is not modelled.
 
-    scientific_status: pending_review
+    scientific_status: source_verified
+    verification_evidence:
+      - review_id: SV-D20-0006
+        reference_id: REF-0009
+        review_date: "2026-12-17"
+        evidence_type: mathematical_derivation
+        source_locator: "Chapter 2, printed page 14, Equation 2-4a; the bracketed residual before the 0.98 digestibility factor and processing adjustment factor"
+        review_document: research/validation/equation_reviews/REF-0009_non_fibre_carbohydrate.md

@@ -29,7 +29,7 @@ Registration of a publication does not establish that its original content has b
 | REF-0006 | Van Soest et al. (1991) | Pending | Pending | Not assessed |
 | REF-0007 | Nutritional Ecology of the Ruminant | Pending | Pending | Not assessed |
 | REF-0008 | Mertens (2002) | Pending | Pending | Not assessed |
-| REF-0009 | Nutrient Requirements of Dairy Cattle | Pending | Pending | Not assessed |
+| REF-0009 | Nutrient Requirements of Dairy Cattle | Publicly accessible source examined | Partially reviewed | Not assessed |
 
 ## 4. Acquisition Priorities
 
@@ -99,7 +99,8 @@ Publicly distributable research summaries must be independently written and appr
 | 2026-12-06 | REF-0001 | Original-source examination of Kjeldahl and combustion crude protein calculations | EQ-D20-0004 source verified under SV-D20-0002 |
 | 2026-12-17 | REF-0001 | Original-source examination of ash, organic matter, ether extract and crude fibre calculations | EQ-D20-0005–EQ-D20-0011 source verified under SV-D20-0003 |
 | 2026-12-17 | REF-0002 to REF-0004 | Original-source examination of NFE, proximate carbohydrate and nutrient dry matter basis relationships | EQ-D20-0012–EQ-D20-0018 source verified under SV-D20-0004 |
-| 2026-12-17 | REF-0001 | Original-source examination of NDF, ADF, ADL and detergent fibre difference relationships | EQ-D20-0019–EQ-D20-0023 source verified under SV-D20-0005; EQ-D20-0024 remains pending source confirmation |
+| 2026-12-17 | REF-0001 | Original-source examination of NDF, ADF, ADL and detergent fibre difference relationships | EQ-D20-0019–EQ-D20-0023 source verified under SV-D20-0005 |
+| 2026-12-17 | REF-0009 | Examined Chapter 2, printed page 14, Equation 2-4a in the official online reader | EQ-D20-0024 composition residual source verified by mathematical derivation under SV-D20-0006; digestibility and processing adjustments are outside the function |
 
 ### 8.1 REF-0001 Acquisition Details
 

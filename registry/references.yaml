@@ -343,17 +343,15 @@ references:
         pages: "14"
         locator: Equation 2-4a
 
-    verification_status: pending_review
+    verification_status: partially_reviewed
     access_status: publicly_accessible
     redistribution_status: not_assessed
 
     notes: >
-      Candidate reference for protein-corrected non-fibre
-      carbohydrate estimation.
-
-      The proposed equation locator and methodological
-      assumptions require confirmation against the original
-      publication.
-
-      AnSciPy estimates carbohydrate composition rather
-      than truly digestible non-fibre carbohydrate.
+      Chapter 2, printed page 14, Equation 2-4a was examined
+      for the composition residual underlying truly digestible
+      non-fibre carbohydrate. AnSciPy estimates that composition
+      residual; it does not apply the true digestibility factor
+      or processing adjustment factor and does not calculate
+      truly digestible non-fibre carbohydrate. Only this section
+      has been reviewed.

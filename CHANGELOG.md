@@ -210,3 +210,14 @@ All notable changes to AnSciPy will be documented in this file.
 - Reconciled the master workbook: two registry sheets and the overview were
   updated, and the other 18 worksheets were preserved.
 - Independent numerical, experimental and expert validation remain outstanding.
+
+### Non-Fibre Carbohydrate Source Review - 2026-12-17
+
+- Examined NRC 2001 Chapter 2, printed page 14, Equation 2-4a in the official
+  National Academies reader, using the source screenshots supplied by the maintainer.
+- Verified the composition residual underlying EQ-D20-0024 by mathematical
+  derivation, while documenting that NRC's truly digestible NFC equation also
+  applies a 0.98 digestibility factor and a processing adjustment factor.
+- Registered REF-0009 as partially reviewed for this section and updated the
+  equation registry to 24 of 24 source-verified equations; no code change was needed.
+- Independent numerical, laboratory, experimental and expert validation remain outstanding.
