@@ -55,6 +55,40 @@ VERIFICATION_EVIDENCE_FIELDS = frozenset(
     }
 )
 
+MATRIX_SCHEMA_VERSION = "1.0.0"
+MATRIX_EVIDENCE_STATUSES = {
+    "source_verification": frozenset({"pending", "verified"}),
+    "independent_numerical_validation": frozenset({"pending", "validated"}),
+    "laboratory_validation": frozenset({"pending", "validated"}),
+    "experimental_validation": frozenset({"pending", "validated"}),
+    "expert_review": frozenset({"pending", "reviewed"}),
+}
+MATRIX_CLASSIFICATIONS = frozenset(
+    {
+        "shared_analytical_arithmetic",
+        "species_specific_nutritional_calculation",
+        "model_specific",
+        "method_restricted",
+    }
+)
+MATRIX_FIELDS = frozenset(
+    {
+        "equation_version",
+        "classification",
+        "applicable_species_ids",
+        "production_scope",
+        "material_scope",
+        "analytical_method",
+        "nutritional_basis",
+        "units",
+        "evidence_status",
+        "evidence_support",
+        "limitations",
+        "last_reviewed",
+        "change_history",
+    }
+)
+
 
 def load_registry(filename):
     """Load a YAML registry file."""
@@ -148,10 +182,7 @@ def validate_verification_evidence(
         review_date = evidence["review_date"]
         evidence_type = evidence["evidence_type"]
 
-        if not re.fullmatch(
-            r"SV-D\d{2}-\d{4}",
-            review_id,
-        ):
+        if not re.fullmatch(r"SV-D\d{2}-\d{4}", review_id):
             raise ValueError(f"Invalid review identifier for {equation_id}.")
 
         expected_prefix = f"SV-{equation['domain_id']}-"
@@ -214,15 +245,205 @@ def validate_verification_evidence(
 
         content = document.read_text(encoding="utf-8")
 
-        for identifier in (
-            equation_id,
-            reference_id,
-            review_id,
-        ):
+        for identifier in (equation_id, reference_id, review_id):
             if identifier not in content:
                 raise ValueError(
                     f"Review document missing {identifier} for {equation_id}."
                 )
+
+
+def validate_applicability_matrix(equation, species_ids, matrix_version):
+    """Validate versioned applicability and evidence metadata."""
+    equation_id = equation["id"]
+    metadata = equation.get("applicability_evidence")
+
+    if not isinstance(metadata, dict):
+        raise ValueError(
+            f"Missing applicability/evidence matrix record for {equation_id}."
+        )
+
+    missing = MATRIX_FIELDS - metadata.keys()
+
+    if missing:
+        raise ValueError(
+            "Missing applicability/evidence fields for "
+            f"{equation_id}: {sorted(missing)}"
+        )
+
+    if matrix_version != MATRIX_SCHEMA_VERSION:
+        raise ValueError(f"Unsupported applicability matrix schema: {matrix_version!r}")
+
+    version = metadata["equation_version"]
+
+    if not isinstance(version, str) or not re.fullmatch(r"\d+\.\d+\.\d+", version):
+        raise ValueError(f"Invalid equation version for {equation_id}.")
+
+    if (
+        not isinstance(metadata["classification"], str)
+        or metadata["classification"] not in MATRIX_CLASSIFICATIONS
+    ):
+        raise ValueError(f"Invalid applicability classification for {equation_id}.")
+
+    taxa = metadata["applicable_species_ids"]
+
+    if (
+        not isinstance(taxa, list)
+        or not all(isinstance(item, str) for item in taxa)
+        or len(taxa) != len(set(taxa))
+    ):
+        raise ValueError(f"Invalid applicable species list for {equation_id}.")
+
+    if not set(taxa) <= species_ids:
+        raise ValueError(f"Unknown applicable species for {equation_id}.")
+
+    for field in (
+        "production_scope",
+        "material_scope",
+        "analytical_method",
+        "nutritional_basis",
+    ):
+        if not isinstance(metadata[field], str) or not metadata[field].strip():
+            raise ValueError(f"Invalid {field} for {equation_id}.")
+
+    units = metadata["units"]
+
+    if not isinstance(units, dict) or set(units) != {"inputs", "output"}:
+        raise ValueError(f"Invalid units mapping for {equation_id}.")
+
+    expected_units = {
+        "inputs": {item["name"]: item["unit"] for item in equation["inputs"]},
+        "output": equation["output"]["unit"],
+    }
+
+    if units != expected_units:
+        raise ValueError(
+            f"Matrix units disagree with equation definitions for {equation_id}."
+        )
+
+    statuses = metadata["evidence_status"]
+
+    if not isinstance(statuses, dict) or set(statuses) != set(MATRIX_EVIDENCE_STATUSES):
+        raise ValueError(f"Invalid evidence categories for {equation_id}.")
+
+    for category, allowed in MATRIX_EVIDENCE_STATUSES.items():
+        status = statuses[category]
+
+        if not isinstance(status, str) or status not in allowed:
+            raise ValueError(f"Invalid {category} status for {equation_id}: {status!r}")
+
+    support = metadata["evidence_support"]
+    support_categories = set(MATRIX_EVIDENCE_STATUSES) - {"source_verification"}
+
+    if not isinstance(support, dict) or set(support) != support_categories:
+        raise ValueError(f"Invalid evidence support mapping for {equation_id}.")
+
+    for category in support_categories:
+        records = support[category]
+
+        if not isinstance(records, list):
+            raise ValueError(f"Invalid evidence records for {equation_id}: {category}.")
+
+        if statuses[category] != "pending" and not records:
+            raise ValueError(
+                f"{category} cannot be promoted without supporting evidence "
+                f"for {equation_id}."
+            )
+
+        for record in records:
+            required = {"evidence_id", "date", "description", "document"}
+
+            if not isinstance(record, dict) or not required <= record.keys():
+                raise ValueError(f"Incomplete {category} evidence for {equation_id}.")
+
+            if any(
+                not isinstance(record[field], str) or not record[field].strip()
+                for field in required
+            ):
+                raise ValueError(
+                    f"Invalid {category} evidence fields for {equation_id}."
+                )
+
+            try:
+                evidence_date = date.fromisoformat(record["date"])
+            except ValueError as exc:
+                raise ValueError(
+                    f"Invalid {category} evidence date for {equation_id}."
+                ) from exc
+
+            if evidence_date.isoformat() != record["date"]:
+                raise ValueError(
+                    f"Noncanonical {category} evidence date for {equation_id}."
+                )
+
+            document = Path(record["document"])
+
+            if (
+                document.is_absolute()
+                or ".." in document.parts
+                or document.suffix.lower() != ".md"
+                or not document.as_posix().startswith("research/validation/")
+            ):
+                raise ValueError(
+                    f"Invalid {category} evidence document for {equation_id}."
+                )
+
+            if not (REGISTRY.parent / document).is_file():
+                raise ValueError(
+                    f"Missing {category} evidence document for {equation_id}."
+                )
+
+    limitations = metadata["limitations"]
+
+    if not isinstance(limitations, list) or not all(
+        isinstance(item, str) and item.strip() for item in limitations
+    ):
+        raise ValueError(f"Invalid matrix limitations for {equation_id}.")
+
+    expected_source_status = (
+        "verified" if equation["scientific_status"] == "source_verified" else "pending"
+    )
+
+    if statuses["source_verification"] != expected_source_status:
+        raise ValueError(f"Source evidence status mismatch for {equation_id}.")
+
+    history = metadata["change_history"]
+
+    if not isinstance(history, list) or not history:
+        raise ValueError(f"Missing applicability change history for {equation_id}.")
+
+    for entry in history:
+        if (
+            not isinstance(entry, dict)
+            or not {"version", "date", "reason"} <= entry.keys()
+        ):
+            raise ValueError(f"Invalid change history entry for {equation_id}.")
+
+        if not isinstance(entry["reason"], str) or not entry["reason"].strip():
+            raise ValueError(f"Invalid change history reason for {equation_id}.")
+
+        if not re.fullmatch(r"\d+\.\d+\.\d+", str(entry["version"])):
+            raise ValueError(f"Invalid history version for {equation_id}.")
+
+        try:
+            parsed = date.fromisoformat(entry["date"])
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"Invalid history date for {equation_id}.") from exc
+
+        if parsed.isoformat() != entry["date"]:
+            raise ValueError(f"Noncanonical history date for {equation_id}.")
+
+    if history[-1]["version"] != version:
+        raise ValueError(f"Latest history version mismatch for {equation_id}.")
+
+    reviewed = metadata["last_reviewed"]
+
+    try:
+        parsed_reviewed = date.fromisoformat(reviewed)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"Invalid last reviewed date for {equation_id}.") from exc
+
+    if parsed_reviewed.isoformat() != reviewed or reviewed != history[-1]["date"]:
+        raise ValueError(f"Last reviewed date mismatch for {equation_id}.")
 
 
 def validate_domains():
@@ -319,6 +540,37 @@ def validate_scientific_records():
     equations = load_registry("equations.yaml")["equations"]
     functions = load_registry("functions.yaml")["functions"]
     validations = load_registry("validation.yaml")["validations"]
+    equation_registry = load_registry("equations.yaml")
+    matrix_header = equation_registry.get("applicability_evidence_matrix")
+    if not isinstance(matrix_header, dict):
+        raise ValueError("Missing applicability/evidence matrix schema declaration.")
+
+    matrix_version = matrix_header.get("schema_version")
+    last_updated = matrix_header.get("last_updated")
+    try:
+        matrix_date = date.fromisoformat(last_updated)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("Invalid applicability/evidence matrix update date.") from exc
+
+    if matrix_date.isoformat() != last_updated:
+        raise ValueError("Noncanonical applicability/evidence matrix update date.")
+
+    for field in ("description", "promotion_rule"):
+        if (
+            not isinstance(matrix_header.get(field), str)
+            or not matrix_header[field].strip()
+        ):
+            raise ValueError(f"Invalid applicability/evidence matrix {field}.")
+
+    declared_statuses = matrix_header.get("evidence_status_definitions")
+    expected_declared_statuses = {
+        category: sorted(statuses)
+        for category, statuses in MATRIX_EVIDENCE_STATUSES.items()
+    }
+    if declared_statuses != expected_declared_statuses:
+        raise ValueError("Matrix evidence status definitions disagree with validator.")
+    species = load_registry("species.yaml")["species"]
+    species_ids = {record["id"] for record in species}
 
     domain_ids = {record["id"] for record in domains}
 
@@ -377,6 +629,8 @@ def validate_scientific_records():
 
         if not equation["expression"].strip():
             raise ValueError("Equation expression is empty.")
+
+        validate_applicability_matrix(equation, species_ids, matrix_version)
 
         validate_verification_evidence(
             equation,

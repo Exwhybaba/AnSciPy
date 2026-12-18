@@ -6,6 +6,19 @@ All notable changes to AnSciPy will be documented in this file.
 
 ### Added
 
+- Versioned applicability and evidence metadata for all 24 registered equations,
+  with source verification kept separate from independent numerical, laboratory,
+  experimental and expert-review evidence.
+- A registry-generated Markdown applicability matrix, a formal JSON Schema,
+  documentation, and validator checks for evidence classification and schema version.
+- Species and production scope qualifiers that preserve analytical calculations
+  without implying universal nutritional applicability.
+- Continuous integration for Python 3.11 and 3.13 on Windows and Ubuntu,
+  including registry, generated-document, test, and package checks.
+- Added tests for applicability metadata validation and matrix generator commands.
+- Corrected README validation statements and recorded current source-distribution
+  regression results.
+
 - Initial project architecture.
 - Scientific knowledge framework covering 30 domains.
 - Preliminary international curriculum comparison.
@@ -152,7 +165,7 @@ All notable changes to AnSciPy will be documented in this file.
 - Verified the distribution build, Twine checks, 19 required source resources, extracted registry validation and 60 extracted workbook tests, and isolated wheel installation and smoke tests.
 - Independent experimental validation and independent expert review remain outstanding.
 
-### Crude Protein Scientific Verification — 2026-12-06
+### Crude Protein Scientific Verification - 2026-12-06
 
 - Completed original-source examination of the Kjeldahl
   and combustion crude protein conversion equations.
@@ -221,3 +234,20 @@ All notable changes to AnSciPy will be documented in this file.
 - Registered REF-0009 as partially reviewed for this section and updated the
   equation registry to 24 of 24 source-verified equations; no code change was needed.
 - Independent numerical, laboratory, experimental and expert validation remain outstanding.
+
+### Release Preparation - 2026-12-18
+
+- Passed 1,778 regression tests and 29 documentation tests from a freshly
+  extracted source distribution using Python 3.11.9 on Windows.
+- Measured 100% statement coverage (995/995 statements) and 99% branch coverage
+  across the package and scientific maintenance scripts.
+- Passed Ruff lint and formatting checks, scientific registry validation and
+  generated applicability matrix checks.
+- After normalising generated Markdown whitespace, passed all 56 focused matrix
+  tests and a clean Git whitespace check.
+- Built source and wheel distributions, passed Twine metadata checks, confirmed
+  inclusion of the matrix schema and generator, and excluded private PDFs and
+  raw datasets from the source archive.
+- Installed the wheel into an isolated target, passed API smoke checks and
+  `pip check`.
+- GitHub and PyPI publication remain unconfigured and have not been performed.

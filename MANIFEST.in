@@ -9,7 +9,7 @@ include pyproject.toml
 
 # Scientific knowledge registries
 include registry/README.md
-recursive-include registry *.yaml
+recursive-include registry *.yaml *.json
 
 # Scientific literature reviews
 recursive-include research/literature_reviews *.md
@@ -27,6 +27,7 @@ recursive-include tests *.py
 # Scientific registry validation
 include scripts/validate_registry.py
 include scripts/sync_scientific_workbook.py
+include scripts/generate_equation_applicability_matrix.py
 recursive-include research/validation/equation_reviews *.md
 
 # Exclude generated and private resources

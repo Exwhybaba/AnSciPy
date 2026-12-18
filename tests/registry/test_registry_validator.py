@@ -57,6 +57,9 @@ def isolated_registry(tmp_path, monkeypatch):
     for equation in equation_data["equations"]:
         equation["scientific_status"] = "pending_review"
         equation.pop("verification_evidence", None)
+        equation["applicability_evidence"]["evidence_status"]["source_verification"] = (
+            "pending"
+        )
 
     equations_path.write_text(
         yaml.safe_dump(
@@ -2372,6 +2375,29 @@ def verified_equation_registry(isolated_registry):
         "equations.yaml",
         "equations",
         "EQ-D20-0001",
+        "applicability_evidence",
+        {
+            **get_record(
+                read_registry(isolated_registry, "equations.yaml"),
+                "equations",
+                "EQ-D20-0001",
+            )["applicability_evidence"],
+            "evidence_status": {
+                **get_record(
+                    read_registry(isolated_registry, "equations.yaml"),
+                    "equations",
+                    "EQ-D20-0001",
+                )["applicability_evidence"]["evidence_status"],
+                "source_verification": "verified",
+            },
+        },
+    )
+
+    update_record(
+        isolated_registry,
+        "equations.yaml",
+        "equations",
+        "EQ-D20-0001",
         "verification_evidence",
         [evidence],
     )
@@ -2494,6 +2520,13 @@ def test_registry_accepts_equation_returned_to_pending_review(
         "pending_review",
     )
 
+    equation_data = read_registry(registry_path, "equations.yaml")
+    equation = get_record(equation_data, "equations", "EQ-D20-0001")
+    equation["applicability_evidence"]["evidence_status"]["source_verification"] = (
+        "pending"
+    )
+    write_registry(registry_path, "equations.yaml", equation_data)
+
     document.unlink()
 
     validator.validate_scientific_records()
@@ -2565,3 +2598,45 @@ def test_actual_registry_is_not_modified(
         )
 
         assert source.read_bytes() == original_content
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        ("remove_matrix", "Missing applicability/evidence matrix schema declaration"),
+        ("invalid_date", "Invalid applicability/evidence matrix update date"),
+        ("noncanonical_date", "Noncanonical applicability/evidence matrix update date"),
+        ("empty_description", "Invalid applicability/evidence matrix description"),
+        (
+            "empty_promotion_rule",
+            "Invalid applicability/evidence matrix promotion_rule",
+        ),
+        ("status_definitions", "Matrix evidence status definitions disagree"),
+    ],
+)
+def test_registry_validator_rejects_invalid_matrix_header(
+    isolated_registry,
+    change,
+    message,
+):
+    """The matrix-level declaration must remain complete and canonical."""
+    data = read_registry(isolated_registry, "equations.yaml")
+    header = data.get("applicability_evidence_matrix")
+
+    if change == "remove_matrix":
+        data.pop("applicability_evidence_matrix")
+    elif change == "invalid_date":
+        header["last_updated"] = None
+    elif change == "noncanonical_date":
+        header["last_updated"] = "20261217"
+    elif change == "empty_description":
+        header["description"] = " "
+    elif change == "empty_promotion_rule":
+        header["promotion_rule"] = ""
+    else:
+        header["evidence_status_definitions"] = {}
+
+    write_registry(isolated_registry, "equations.yaml", data)
+
+    with pytest.raises(ValueError, match=message):
+        validator.validate_scientific_records()

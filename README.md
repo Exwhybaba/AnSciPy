@@ -17,7 +17,7 @@ To become a comprehensive, reliable and accessible scientific computing ecosyste
 
 ## Mission
 
-To empower animal scientists, researchers, students, educators and industry professionals with transparent, reproducible and scientifically validated computational tools.
+To develop transparent, reproducible and scientifically traceable computational tools for animal scientists, researchers, students, educators and industry professionals.
 
 ## Scientific Scope
 
@@ -58,9 +58,9 @@ The scientific knowledge framework, foundational computing
 infrastructure and initial feed chemistry modules have
 been established and remain under active development.
 
-Current development focuses on original-source scientific
-verification, expansion of computational capabilities
-and preparation for the first public release.
+Current development focuses on equation applicability and evidence
+documentation, expansion of computational capabilities and preparation
+for the first public release.
 
 ### Current Development Milestones
 
@@ -79,18 +79,19 @@ and preparation for the first public release.
 | Implemented feed science functions | 25 |
 | Registered validation records | 25 |
 | Synthetic analytical benchmarks | 114 |
-| Passing regression tests (last full run) | 1,716 |
+| Passing regression tests (latest full sdist run) | 1,778 |
 | Passing documentation tests | 29 |
-| Statement coverage (last full run) | 100% |
-| Branch coverage (last full run) | 100% |
-| Executable statements covered | 820 / 820 |
-| Branches covered | 334 / 334 |
+| Statement coverage (latest full sdist run) | 100% |
+| Branch coverage (latest full sdist run) | 99% |
+| Executable statements covered | 995 / 995 |
 
-The latest full regression and coverage results were
-recorded on 6 December 2026 using Python 3.11.9 on Windows.
+The latest full regression and coverage run was recorded on
+18 December 2026 using Python 3.11.9 on Windows. It ran from
+the freshly extracted source distribution.
 
 Coverage includes the AnSciPy package, scientific registry
-validator and workbook synchronisation script.
+validator, applicability matrix generator and workbook
+synchronisation script.
 
 Subsequent crude protein scientific verification on
 6 December 2026 confirmed:
@@ -152,60 +153,24 @@ and processing adjustment factor.
 
 ### Scientific Readiness
 
-The implemented functions have undergone computational
-verification using automated tests and synthetic
-analytical benchmarks.
+Documented original-source reviews cover all 24 registered equations.
+The review records and per-equation evidence are linked from the
+[applicability and evidence matrix](docs/scientific/equation_applicability_matrix.md).
+The current reviews cover FAO feed-analysis methods, nutrient basis
+conversions and the NRC dairy-cattle energy chapter. Each equation's
+method, scope and limitations remain visible in the registry and review
+documents.
 
-Four registered scientific equations have undergone
-documented original-source verification:
+Source verification records agreement between the implementation and a
+cited source under stated assumptions. It is separate from independent
+numerical validation, laboratory or experimental validation, and expert
+review. The registered benchmark cases are synthetic; they do not establish
+biological validity or performance on independent measurements. Those
+additional evidence categories remain pending.
 
-| Equation ID | Scientific equation | Scientific review |
-|---|---|---|
-| EQ-D20-0001 | Dry matter percentage | SV-D20-0001 |
-| EQ-D20-0002 | Apparent moisture percentage | SV-D20-0001 |
-| EQ-D20-0003 | Dry matter from laboratory dish measurements | SV-D20-0001 |
-| EQ-D20-0004 | Crude protein percentage | SV-D20-0002 |
-
-These equations are supported by scientific reviews
-based on the original FAO 2011 publication:
-
-*Quality Assurance for Animal Feed Analysis Laboratories.*
-
-FAO Animal Production and Health Manual No. 14, Rome.
-
-The dry matter and apparent moisture calculations were
-examined under scientific review SV-D20-0001.
-
-The crude protein conversion equation was examined
-under scientific review SV-D20-0002 and verified
-against both the Kjeldahl and combustion calculation
-sections of the original publication. Ash, organic
-matter, ether extract and crude fibre calculations
-were examined under SV-D20-0003.
-
-The remaining equation requires original-source
-verification.
-
-Source verification represents documented mathematical
-agreement with the examined scientific equations and
-their applicable methodological assumptions.
-
-It does not constitute independent experimental
-validation, laboratory accreditation or expert approval.
-
-Passing synthetic analytical benchmarks establishes
-agreement with specified mathematical expectations.
-
-It does not establish independent experimental accuracy,
-laboratory method suitability or biological validity.
-
-Independent numerical validation, laboratory validation
-and scientific expert review remain pending.
-
-AnSciPy is currently a pre-alpha research and
-development project and is not yet intended for
-production use or professional scientific
-decision-making.
+AnSciPy remains pre-alpha. The current evidence does not establish
+production readiness, laboratory method suitability, or fitness for
+professional scientific decision-making.
 
 ## Founder
 
@@ -557,13 +522,28 @@ The validator checks evidence structure, reference associations
 and supporting document paths; it does not independently
 establish scientific truth.
 
+The equation registry also carries a versioned applicability and evidence
+matrix for every registered equation. It separates source verification from
+independent numerical, laboratory, experimental and expert evidence, and
+distinguishes shared feed-analysis arithmetic from method-restricted and
+model-specific calculations. The matrix keeps the existing equation registry
+schema version `1.0` and adds its own versioned metadata block for compatibility.
+See the [matrix](docs/scientific/equation_applicability_matrix.md) and
+[interpretation guide](docs/scientific/applicability_and_evidence.md). Generate
+or check the Markdown with `python scripts/generate_equation_applicability_matrix.py --write`
+and `--check`.
+
 Completed original-source scientific reviews:
 
 | Review | Scientific scope | Equations verified |
 |---|---|---:|
 | [SV-D20-0001](research/validation/equation_reviews/REF-0001_dry_matter_and_moisture.md) | Dry matter and apparent moisture | 3 |
 | [SV-D20-0002](research/validation/equation_reviews/REF-0001_crude_protein.md) | Crude protein conversion | 1 |
-| **Total** | | **4** |
+| [SV-D20-0003](research/validation/equation_reviews/REF-0001_ash_organic_matter_ether_extract_crude_fibre.md) | Ash, organic matter, ether extract and crude fibre | 7 |
+| [SV-D20-0004](research/validation/equation_reviews/REF-0002_REF-0003_carbohydrate_and_basis_conversions.md) | Carbohydrate estimates and basis conversions | 7 |
+| [SV-D20-0005](research/validation/equation_reviews/REF-0001_detergent_fibre_relationships.md) | Detergent fibre and derived fractions | 5 |
+| [SV-D20-0006](research/validation/equation_reviews/REF-0009_non_fibre_carbohydrate.md) | NFC composition residual and NRC relationship | 1 |
+| **Total** | | **24** |
 
 The completed reviews document scientific equation
 provenance, source locations, mathematical agreement,
@@ -581,10 +561,13 @@ for scientific reference acquisition and review history.
 
 ```powershell
 python scripts/validate_registry.py
+python scripts/generate_equation_applicability_matrix.py --check
 python -m ruff check .
 python -m ruff format --check .
 python -m pytest --cov=anscipy --cov=scripts --cov-branch --cov-report=term-missing -q
 python -m pytest --doctest-modules src/anscipy -q
+python -m build
+python -m twine check dist/*
 ```
 
 ### Scientific Workbook

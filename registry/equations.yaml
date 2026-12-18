@@ -3,6 +3,30 @@ schema_version: "1.0"
 
 project: AnSciPy
 
+applicability_evidence_matrix:
+  schema_version: "1.0.0"
+  last_updated: '2026-12-17'
+  description: Additive, versioned applicability and evidence metadata. Existing equation definitions
+    and source verification records remain authoritative.
+  evidence_status_definitions:
+    source_verification:
+      - pending
+      - verified
+    independent_numerical_validation:
+      - pending
+      - validated
+    laboratory_validation:
+      - pending
+      - validated
+    experimental_validation:
+      - pending
+      - validated
+    expert_review:
+      - pending
+      - reviewed
+  promotion_rule: Evidence categories are independent. A non-pending status requires category-specific
+    documented supporting evidence; synthetic benchmarks do not qualify as independent numerical validation.
+
 equations:
   - id: EQ-D20-0001
     name: Dry Matter Percentage
@@ -61,6 +85,45 @@ equations:
         source_locator: "Printed page 84, Section 7; PDF page 96"
         review_document: research/validation/equation_reviews/REF-0001_dry_matter_and_moisture.md
 
+    applicability_evidence:
+      equation_version: 1.0.0
+      classification: shared_analytical_arithmetic
+      applicable_species_ids: []
+      production_scope: No species or production-stage claim; mass conversion for a feed material.
+      material_scope: feed_sample; no ingredient-specific nutritional claim
+      analytical_method: The function performs arithmetic only; the dry matter result depends on an appropriate
+        drying and weighing procedure. Species-specific nutritional applicability has not been established
+        by this analytical calculation.
+      nutritional_basis: Masses must describe the same sample and use a common mass unit; output is percentage
+        of original sample mass.
+      units:
+        inputs:
+          original_mass: any_consistent_mass_unit
+          dry_mass: any_consistent_mass_unit
+        output: percent
+      evidence_status:
+        source_verification: verified
+        independent_numerical_validation: pending
+        laboratory_validation: pending
+        experimental_validation: pending
+        expert_review: pending
+      evidence_support:
+        independent_numerical_validation: []
+        laboratory_validation: []
+        experimental_validation: []
+        expert_review: []
+      limitations:
+        - Drying may remove volatile compounds other than water.
+        - The calculation does not verify laboratory methodology.
+      last_reviewed: '2026-12-17'
+      change_history:
+        - version: "1.0.0"
+          date: "2026-12-17"
+          reason: >
+            Initial applicability and evidence metadata baseline; existing equation expressions
+            and source verification records were preserved; species and production claims are
+            limited to documented scope.
+
   - id: EQ-D20-0002
     name: Apparent Moisture Percentage
     domain_id: D20
@@ -103,6 +166,43 @@ equations:
         evidence_type: direct_equation
         source_locator: "Printed page 85, Section 7; PDF page 97"
         review_document: research/validation/equation_reviews/REF-0001_dry_matter_and_moisture.md
+
+    applicability_evidence:
+      equation_version: 1.0.0
+      classification: shared_analytical_arithmetic
+      applicable_species_ids: []
+      production_scope: No species or production-stage claim; mass conversion for a feed material.
+      material_scope: feed_sample; no ingredient-specific nutritional claim
+      analytical_method: The function performs arithmetic only; the dry matter result depends on an appropriate
+        drying and weighing procedure. Species-specific nutritional applicability has not been established
+        by this analytical calculation.
+      nutritional_basis: Masses must describe the same sample and use a common mass unit; output is percentage
+        of original sample mass.
+      units:
+        inputs:
+          dry_matter: percent
+        output: percent
+      evidence_status:
+        source_verification: verified
+        independent_numerical_validation: pending
+        laboratory_validation: pending
+        experimental_validation: pending
+        expert_review: pending
+      evidence_support:
+        independent_numerical_validation: []
+        laboratory_validation: []
+        experimental_validation: []
+        expert_review: []
+      limitations:
+        - Loss on drying may include non-water volatile compounds.
+      last_reviewed: '2026-12-17'
+      change_history:
+        - version: "1.0.0"
+          date: "2026-12-17"
+          reason: >
+            Initial applicability and evidence metadata baseline; existing equation expressions
+            and source verification records were preserved; species and production claims are
+            limited to documented scope.
 
   - id: EQ-D20-0003
     name: Dry Matter from Laboratory Dish Measurements
@@ -163,6 +263,46 @@ equations:
         evidence_type: direct_equation
         source_locator: "Printed page 84, Section 7; PDF page 96"
         review_document: research/validation/equation_reviews/REF-0001_dry_matter_and_moisture.md
+
+    applicability_evidence:
+      equation_version: 1.0.0
+      classification: shared_analytical_arithmetic
+      applicable_species_ids: []
+      production_scope: No species or production-stage claim; mass conversion for a feed material.
+      material_scope: feed_sample; no ingredient-specific nutritional claim
+      analytical_method: The function performs arithmetic only; the dry matter result depends on an appropriate
+        drying and weighing procedure. Species-specific nutritional applicability has not been established
+        by this analytical calculation.
+      nutritional_basis: Masses must describe the same sample and use a common mass unit; output is percentage
+        of original sample mass.
+      units:
+        inputs:
+          dish_mass: any_consistent_mass_unit
+          dish_original_mass: any_consistent_mass_unit
+          dish_dry_mass: any_consistent_mass_unit
+        output: percent
+      evidence_status:
+        source_verification: verified
+        independent_numerical_validation: pending
+        laboratory_validation: pending
+        experimental_validation: pending
+        expert_review: pending
+      evidence_support:
+        independent_numerical_validation: []
+        laboratory_validation: []
+        experimental_validation: []
+        expert_review: []
+      limitations:
+        - Measurement uncertainty is not modelled.
+        - Laboratory method suitability must be established.
+      last_reviewed: '2026-12-17'
+      change_history:
+        - version: "1.0.0"
+          date: "2026-12-17"
+          reason: >
+            Initial applicability and evidence metadata baseline; existing equation expressions
+            and source verification records were preserved; species and production claims are
+            limited to documented scope.
 
   - id: EQ-D20-0004
     name: Crude Protein Percentage
@@ -234,6 +374,51 @@ equations:
         source_locator: "Combustion: printed page 94, Section 7; PDF page 106"
         review_document: research/validation/equation_reviews/REF-0001_crude_protein.md
 
+    applicability_evidence:
+      equation_version: 1.0.0
+      classification: method_restricted
+      applicable_species_ids: []
+      production_scope: No species or production-stage claim; nitrogen-to-crude-protein conversion depends
+        on the selected sample-specific factor and analytical context.
+      material_scope: nitrogen_containing_sample; no ingredient-specific nutritional claim
+      analytical_method: Requires nitrogen percentage determined by a suitable nitrogen method and a scientifically
+        appropriate conversion factor; factor selection is not automatic. Species-specific nutritional applicability
+        has not been established by this analytical calculation.
+      nutritional_basis: Same sample basis for nitrogen percentage and resulting crude protein percentage.
+      units:
+        inputs:
+          nitrogen_percent: percent
+          conversion_factor: dimensionless
+        output: percent
+      evidence_status:
+        source_verification: verified
+        independent_numerical_validation: pending
+        laboratory_validation: pending
+        experimental_validation: pending
+        expert_review: pending
+      evidence_support:
+        independent_numerical_validation: []
+        laboratory_validation: []
+        experimental_validation: []
+        expert_review: []
+      limitations:
+        - Non-protein nitrogen contributes to crude protein.
+        - Conversion factors vary between materials.
+        - Crude protein does not measure protein quality.
+        - Crude protein equivalent may exceed 100 percent.
+        - Laboratory measurement uncertainty is not modelled.
+        - Nitrogen measurements may differ between analytical methods.
+        - The equation does not perform laboratory nitrogen determination.
+        - The equation does not automatically select a conversion factor.
+        - Computational precision does not establish laboratory accuracy.
+      last_reviewed: '2026-12-17'
+      change_history:
+        - version: "1.0.0"
+          date: "2026-12-17"
+          reason: >
+            Initial applicability and evidence metadata baseline; existing equation expressions
+            and source verification records were preserved; species and production claims are
+            limited to documented scope.
 
   - id: EQ-D20-0005
     name: Crude Ash Percentage
@@ -294,6 +479,48 @@ equations:
         evidence_type: direct_equation
         source_locator: "Crude Ash, printed page 86, Section 7; PDF page 98"
         review_document: research/validation/equation_reviews/REF-0001_ash_organic_matter_ether_extract_crude_fibre.md
+
+    applicability_evidence:
+      equation_version: 1.0.0
+      classification: method_restricted
+      applicable_species_ids: []
+      production_scope: No species or production-stage claim; arithmetic summarizes a feed laboratory measurement.
+      material_scope: feed_sample; no ingredient-specific nutritional claim
+      analytical_method: Method-restricted to the residue, extraction, incineration, or crucible procedure
+        represented by the inputs; no laboratory procedure is performed by the function. Species-specific
+        nutritional applicability has not been established by this analytical calculation.
+      nutritional_basis: Output is percentage on the sample basis represented by the measured sample mass;
+        compatible sample and residue measurements are required.
+      units:
+        inputs:
+          sample_mass: any_consistent_mass_unit
+          ash_mass: any_consistent_mass_unit
+        output: percent
+      evidence_status:
+        source_verification: verified
+        independent_numerical_validation: pending
+        laboratory_validation: pending
+        experimental_validation: pending
+        expert_review: pending
+      evidence_support:
+        independent_numerical_validation: []
+        laboratory_validation: []
+        experimental_validation: []
+        expert_review: []
+      limitations:
+        - Ash does not identify individual minerals.
+        - Mineral volatilisation may affect recovery.
+        - Incomplete combustion may affect the result.
+        - The referenced method excludes mineral mixtures.
+        - Measurement uncertainty is not modelled.
+      last_reviewed: '2026-12-17'
+      change_history:
+        - version: "1.0.0"
+          date: "2026-12-17"
+          reason: >
+            Initial applicability and evidence metadata baseline; existing equation expressions
+            and source verification records were preserved; species and production claims are
+            limited to documented scope.
 
   - id: EQ-D20-0006
     name: Crude Ash from Crucible Measurements
@@ -357,6 +584,47 @@ equations:
         source_locator: "Crude Ash, printed page 86, Section 7; PDF page 98; dish net-mass substitution"
         review_document: research/validation/equation_reviews/REF-0001_ash_organic_matter_ether_extract_crude_fibre.md
 
+    applicability_evidence:
+      equation_version: 1.0.0
+      classification: method_restricted
+      applicable_species_ids: []
+      production_scope: No species or production-stage claim; arithmetic summarizes a feed laboratory measurement.
+      material_scope: feed_sample; no ingredient-specific nutritional claim
+      analytical_method: Method-restricted to the residue, extraction, incineration, or crucible procedure
+        represented by the inputs; no laboratory procedure is performed by the function. Species-specific
+        nutritional applicability has not been established by this analytical calculation.
+      nutritional_basis: Output is percentage on the sample basis represented by the measured sample mass;
+        compatible sample and residue measurements are required.
+      units:
+        inputs:
+          crucible_mass: any_consistent_mass_unit
+          crucible_sample_mass: any_consistent_mass_unit
+          crucible_ash_mass: any_consistent_mass_unit
+        output: percent
+      evidence_status:
+        source_verification: verified
+        independent_numerical_validation: pending
+        laboratory_validation: pending
+        experimental_validation: pending
+        expert_review: pending
+      evidence_support:
+        independent_numerical_validation: []
+        laboratory_validation: []
+        experimental_validation: []
+        expert_review: []
+      limitations:
+        - Measurement uncertainty is not modelled.
+        - The referenced method excludes mineral mixtures.
+        - Laboratory method suitability is not verified.
+      last_reviewed: '2026-12-17'
+      change_history:
+        - version: "1.0.0"
+          date: "2026-12-17"
+          reason: >
+            Initial applicability and evidence metadata baseline; existing equation expressions
+            and source verification records were preserved; species and production claims are
+            limited to documented scope.
+
   - id: EQ-D20-0007
     name: Organic Matter Percentage
     domain_id: D20
@@ -416,6 +684,45 @@ equations:
         source_locator: "Introduction, printed page 81, PDF page 93; dry matter and ash relationship"
         review_document: research/validation/equation_reviews/REF-0001_ash_organic_matter_ether_extract_crude_fibre.md
 
+    applicability_evidence:
+      equation_version: 1.0.0
+      classification: method_restricted
+      applicable_species_ids: []
+      production_scope: No species or production-stage claim; arithmetic summarizes a feed laboratory measurement.
+      material_scope: feed_sample; no ingredient-specific nutritional claim
+      analytical_method: Method-restricted to the residue, extraction, incineration, or crucible procedure
+        represented by the inputs; no laboratory procedure is performed by the function. Species-specific
+        nutritional applicability has not been established by this analytical calculation.
+      nutritional_basis: Output is percentage on the sample basis represented by the measured sample mass;
+        compatible sample and residue measurements are required.
+      units:
+        inputs:
+          dry_matter_percent: percent
+          ash_percent: percent
+        output: percent
+      evidence_status:
+        source_verification: verified
+        independent_numerical_validation: pending
+        laboratory_validation: pending
+        experimental_validation: pending
+        expert_review: pending
+      evidence_support:
+        independent_numerical_validation: []
+        laboratory_validation: []
+        experimental_validation: []
+        expert_review: []
+      limitations:
+        - Organic matter does not measure digestibility.
+        - Errors in dry matter and ash affect the result.
+        - Measurement basis cannot be inferred from numbers.
+      last_reviewed: '2026-12-17'
+      change_history:
+        - version: "1.0.0"
+          date: "2026-12-17"
+          reason: >
+            Initial applicability and evidence metadata baseline; existing equation expressions
+            and source verification records were preserved; species and production claims are
+            limited to documented scope.
 
   - id: EQ-D20-0008
     name: Ether Extract Percentage
@@ -476,6 +783,48 @@ equations:
         evidence_type: direct_equation
         source_locator: "Crude Fat - Ether Extract, printed page 97, Section 7; PDF page 109"
         review_document: research/validation/equation_reviews/REF-0001_ash_organic_matter_ether_extract_crude_fibre.md
+
+    applicability_evidence:
+      equation_version: 1.0.0
+      classification: method_restricted
+      applicable_species_ids: []
+      production_scope: No species or production-stage claim; arithmetic summarizes a feed laboratory measurement.
+      material_scope: feed_sample; no ingredient-specific nutritional claim
+      analytical_method: Method-restricted to the residue, extraction, incineration, or crucible procedure
+        represented by the inputs; no laboratory procedure is performed by the function. Species-specific
+        nutritional applicability has not been established by this analytical calculation.
+      nutritional_basis: Output is percentage on the sample basis represented by the measured sample mass;
+        compatible sample and residue measurements are required.
+      units:
+        inputs:
+          sample_mass: any_consistent_mass_unit
+          extract_mass: any_consistent_mass_unit
+        output: percent
+      evidence_status:
+        source_verification: verified
+        independent_numerical_validation: pending
+        laboratory_validation: pending
+        experimental_validation: pending
+        expert_review: pending
+      evidence_support:
+        independent_numerical_validation: []
+        laboratory_validation: []
+        experimental_validation: []
+        expert_review: []
+      limitations:
+        - Ether extract is not necessarily total lipid content.
+        - Non-lipid solvent-soluble compounds may contribute.
+        - Hydrolysis may influence extraction results.
+        - High-fat samples require method-specific consideration.
+        - Measurement uncertainty is not modelled.
+      last_reviewed: '2026-12-17'
+      change_history:
+        - version: "1.0.0"
+          date: "2026-12-17"
+          reason: >
+            Initial applicability and evidence metadata baseline; existing equation expressions
+            and source verification records were preserved; species and production claims are
+            limited to documented scope.
 
   - id: EQ-D20-0009
     name: Ether Extract from Flask Measurements
@@ -538,6 +887,47 @@ equations:
         evidence_type: direct_equation
         source_locator: "Crude Fat - Ether Extract, printed page 97, Section 7; PDF page 109"
         review_document: research/validation/equation_reviews/REF-0001_ash_organic_matter_ether_extract_crude_fibre.md
+
+    applicability_evidence:
+      equation_version: 1.0.0
+      classification: method_restricted
+      applicable_species_ids: []
+      production_scope: No species or production-stage claim; arithmetic summarizes a feed laboratory measurement.
+      material_scope: feed_sample; no ingredient-specific nutritional claim
+      analytical_method: Method-restricted to the residue, extraction, incineration, or crucible procedure
+        represented by the inputs; no laboratory procedure is performed by the function. Species-specific
+        nutritional applicability has not been established by this analytical calculation.
+      nutritional_basis: Output is percentage on the sample basis represented by the measured sample mass;
+        compatible sample and residue measurements are required.
+      units:
+        inputs:
+          sample_mass: any_consistent_mass_unit
+          flask_mass: any_consistent_mass_unit
+          flask_extract_mass: any_consistent_mass_unit
+        output: percent
+      evidence_status:
+        source_verification: verified
+        independent_numerical_validation: pending
+        laboratory_validation: pending
+        experimental_validation: pending
+        expert_review: pending
+      evidence_support:
+        independent_numerical_validation: []
+        laboratory_validation: []
+        experimental_validation: []
+        expert_review: []
+      limitations:
+        - Laboratory method suitability is not verified.
+        - Blank correction is not implemented.
+        - Measurement uncertainty is not modelled.
+      last_reviewed: '2026-12-17'
+      change_history:
+        - version: "1.0.0"
+          date: "2026-12-17"
+          reason: >
+            Initial applicability and evidence metadata baseline; existing equation expressions
+            and source verification records were preserved; species and production claims are
+            limited to documented scope.
 
   - id: EQ-D20-0010
     name: Crude Fibre Percentage
@@ -607,6 +997,48 @@ equations:
         source_locator: "Crude Fibre - Filtration Method, printed page 100, Section 7; PDF page 112"
         review_document: research/validation/equation_reviews/REF-0001_ash_organic_matter_ether_extract_crude_fibre.md
 
+    applicability_evidence:
+      equation_version: 1.0.0
+      classification: method_restricted
+      applicable_species_ids: []
+      production_scope: No species or production-stage claim; arithmetic summarizes a feed laboratory measurement.
+      material_scope: feed_sample; no ingredient-specific nutritional claim
+      analytical_method: Method-restricted to the residue, extraction, incineration, or crucible procedure
+        represented by the inputs; no laboratory procedure is performed by the function. Species-specific
+        nutritional applicability has not been established by this analytical calculation.
+      nutritional_basis: Output is percentage on the sample basis represented by the measured sample mass;
+        compatible sample and residue measurements are required.
+      units:
+        inputs:
+          sample_mass: any_consistent_mass_unit
+          dry_residue_mass: any_consistent_mass_unit
+          ash_mass: any_consistent_mass_unit
+        output: percent
+      evidence_status:
+        source_verification: verified
+        independent_numerical_validation: pending
+        laboratory_validation: pending
+        experimental_validation: pending
+        expert_review: pending
+      evidence_support:
+        independent_numerical_validation: []
+        laboratory_validation: []
+        experimental_validation: []
+        expert_review: []
+      limitations:
+        - Crude fibre does not represent total dietary fibre.
+        - Crude fibre is not equivalent to NDF or ADF.
+        - The referenced method has a restricted analytical scope.
+        - Measurement uncertainty is not modelled.
+      last_reviewed: '2026-12-17'
+      change_history:
+        - version: "1.0.0"
+          date: "2026-12-17"
+          reason: >
+            Initial applicability and evidence metadata baseline; existing equation expressions
+            and source verification records were preserved; species and production claims are
+            limited to documented scope.
+
   - id: EQ-D20-0011
     name: Crude Fibre from Crucible Measurements
     domain_id: D20
@@ -671,6 +1103,47 @@ equations:
         source_locator: "Crude Fibre - Filtration Method, printed page 100, Section 7; crucible tare cancellation"
         review_document: research/validation/equation_reviews/REF-0001_ash_organic_matter_ether_extract_crude_fibre.md
 
+    applicability_evidence:
+      equation_version: 1.0.0
+      classification: method_restricted
+      applicable_species_ids: []
+      production_scope: No species or production-stage claim; arithmetic summarizes a feed laboratory measurement.
+      material_scope: feed_sample; no ingredient-specific nutritional claim
+      analytical_method: Method-restricted to the residue, extraction, incineration, or crucible procedure
+        represented by the inputs; no laboratory procedure is performed by the function. Species-specific
+        nutritional applicability has not been established by this analytical calculation.
+      nutritional_basis: Output is percentage on the sample basis represented by the measured sample mass;
+        compatible sample and residue measurements are required.
+      units:
+        inputs:
+          sample_mass: any_consistent_mass_unit
+          crucible_dry_residue_mass: any_consistent_mass_unit
+          crucible_ash_mass: any_consistent_mass_unit
+        output: percent
+      evidence_status:
+        source_verification: verified
+        independent_numerical_validation: pending
+        laboratory_validation: pending
+        experimental_validation: pending
+        expert_review: pending
+      evidence_support:
+        independent_numerical_validation: []
+        laboratory_validation: []
+        experimental_validation: []
+        expert_review: []
+      limitations:
+        - Individual net residue masses cannot be inferred.
+        - Method suitability is not verified.
+        - Blank correction is not implemented.
+        - Measurement uncertainty is not modelled.
+      last_reviewed: '2026-12-17'
+      change_history:
+        - version: "1.0.0"
+          date: "2026-12-17"
+          reason: >
+            Initial applicability and evidence metadata baseline; existing equation expressions
+            and source verification records were preserved; species and production claims are
+            limited to documented scope.
 
   - id: EQ-D20-0012
     name: Nitrogen-Free Extract Percentage
@@ -771,6 +1244,52 @@ equations:
         source_locator: "Introduction to Nutrition, section Nitrogen-Free Extract; equation %NFE = %DM minus ether extract, crude protein, ash and crude fibre"
         review_document: research/validation/equation_reviews/REF-0002_REF-0003_carbohydrate_and_basis_conversions.md
 
+    applicability_evidence:
+      equation_version: 1.0.0
+      classification: shared_analytical_arithmetic
+      applicable_species_ids: []
+      production_scope: No species or production-stage claim; conventional feed-composition estimate by difference.
+      material_scope: feed_sample; no ingredient-specific nutritional claim
+      analytical_method: Requires compatible proximate-analysis inputs; this is a residual calculation, not
+        a direct carbohydrate assay. Species-specific nutritional applicability has not been established by
+        this analytical calculation.
+      nutritional_basis: All input nutrient concentrations must be reported on the same basis.
+      units:
+        inputs:
+          dry_matter_percent: percent
+          crude_protein_percent: percent
+          ether_extract_percent: percent
+          crude_fibre_percent: percent
+          ash_percent: percent
+        output: percent
+      evidence_status:
+        source_verification: verified
+        independent_numerical_validation: pending
+        laboratory_validation: pending
+        experimental_validation: pending
+        expert_review: pending
+      evidence_support:
+        independent_numerical_validation: []
+        laboratory_validation: []
+        experimental_validation: []
+        expert_review: []
+      limitations:
+        - NFE is calculated rather than directly measured.
+        - Errors in other measurements affect the result.
+        - NFE is not a direct measure of digestible carbohydrate.
+        - NFE is not equivalent to non-fibre carbohydrate.
+        - Non-protein nitrogen may distort the calculation.
+        - Inconsistent compositions are rejected.
+        - Measurement uncertainty is not modelled.
+      last_reviewed: '2026-12-17'
+      change_history:
+        - version: "1.0.0"
+          date: "2026-12-17"
+          reason: >
+            Initial applicability and evidence metadata baseline; existing equation expressions
+            and source verification records were preserved; species and production claims are
+            limited to documented scope.
+
   - id: EQ-D20-0013
     name: Total Carbohydrate by Difference
     domain_id: D20
@@ -862,7 +1381,49 @@ equations:
         source_locator: "Introduction to Nutrition, sections Proximate Analysis and Nitrogen-Free Extract; crude fibre plus NFE residual"
         review_document: research/validation/equation_reviews/REF-0002_REF-0003_carbohydrate_and_basis_conversions.md
 
-
+    applicability_evidence:
+      equation_version: 1.0.0
+      classification: shared_analytical_arithmetic
+      applicable_species_ids: []
+      production_scope: No species or production-stage claim; conventional feed-composition estimate by difference.
+      material_scope: feed_sample; no ingredient-specific nutritional claim
+      analytical_method: Requires compatible proximate-analysis inputs; this is a residual calculation, not
+        a direct carbohydrate assay. Species-specific nutritional applicability has not been established by
+        this analytical calculation.
+      nutritional_basis: All input nutrient concentrations must be reported on the same basis.
+      units:
+        inputs:
+          dry_matter_percent: percent
+          crude_protein_percent: percent
+          ether_extract_percent: percent
+          ash_percent: percent
+        output: percent
+      evidence_status:
+        source_verification: verified
+        independent_numerical_validation: pending
+        laboratory_validation: pending
+        experimental_validation: pending
+        expert_review: pending
+      evidence_support:
+        independent_numerical_validation: []
+        laboratory_validation: []
+        experimental_validation: []
+        expert_review: []
+      limitations:
+        - This is an operational estimate by difference.
+        - Non-carbohydrate organic compounds may contribute.
+        - Individual carbohydrates are not quantified.
+        - Carbohydrate digestibility is not estimated.
+        - Non-protein nitrogen may distort the calculation.
+        - Measurement uncertainty is not modelled.
+      last_reviewed: '2026-12-17'
+      change_history:
+        - version: "1.0.0"
+          date: "2026-12-17"
+          reason: >
+            Initial applicability and evidence metadata baseline; existing equation expressions
+            and source verification records were preserved; species and production claims are
+            limited to documented scope.
 
   - id: EQ-D20-0014
     name: As-Fed to Dry Matter Concentration
@@ -915,6 +1476,47 @@ equations:
         source_locator: "Table 1, nutrient concentration comparison on as-fed and dry matter bases"
         review_document: research/validation/equation_reviews/REF-0002_REF-0003_carbohydrate_and_basis_conversions.md
 
+    applicability_evidence:
+      equation_version: 1.0.0
+      classification: shared_analytical_arithmetic
+      applicable_species_ids: []
+      production_scope: No species or production-stage claim; concentration basis conversion only.
+      material_scope: feed_sample; no ingredient-specific nutritional claim
+      analytical_method: No assay is performed; source and target dry matter percentages must describe the
+        same material. Species-specific nutritional applicability has not been established by this analytical
+        calculation.
+      nutritional_basis: Converts the same nutrient concentration between as-fed and dry matter bases; zero
+        dry matter is invalid where division is required.
+      units:
+        inputs:
+          concentration: any_consistent_mass_based_concentration_unit
+          dry_matter_percent: percent
+        output: same_as_input_concentration
+      evidence_status:
+        source_verification: verified
+        independent_numerical_validation: pending
+        laboratory_validation: pending
+        experimental_validation: pending
+        expert_review: pending
+      evidence_support:
+        independent_numerical_validation: []
+        laboratory_validation: []
+        experimental_validation: []
+        expert_review: []
+      limitations:
+        - Not applicable to moisture concentration itself.
+        - Does not account for processing losses.
+        - Does not verify constituent-specific physical limits.
+        - Measurement uncertainty is not modelled.
+      last_reviewed: '2026-12-17'
+      change_history:
+        - version: "1.0.0"
+          date: "2026-12-17"
+          reason: >
+            Initial applicability and evidence metadata baseline; existing equation expressions
+            and source verification records were preserved; species and production claims are
+            limited to documented scope.
+
   - id: EQ-D20-0015
     name: Dry Matter to As-Fed Concentration
     domain_id: D20
@@ -961,6 +1563,46 @@ equations:
         evidence_type: mathematical_derivation
         source_locator: "Table 1, dry matter-basis and as-fed nutrient concentrations; constituent mass conservation"
         review_document: research/validation/equation_reviews/REF-0002_REF-0003_carbohydrate_and_basis_conversions.md
+
+    applicability_evidence:
+      equation_version: 1.0.0
+      classification: shared_analytical_arithmetic
+      applicable_species_ids: []
+      production_scope: No species or production-stage claim; concentration basis conversion only.
+      material_scope: feed_sample; no ingredient-specific nutritional claim
+      analytical_method: No assay is performed; source and target dry matter percentages must describe the
+        same material. Species-specific nutritional applicability has not been established by this analytical
+        calculation.
+      nutritional_basis: Converts the same nutrient concentration between as-fed and dry matter bases; zero
+        dry matter is invalid where division is required.
+      units:
+        inputs:
+          concentration: any_consistent_mass_based_concentration_unit
+          dry_matter_percent: percent
+        output: same_as_input_concentration
+      evidence_status:
+        source_verification: verified
+        independent_numerical_validation: pending
+        laboratory_validation: pending
+        experimental_validation: pending
+        expert_review: pending
+      evidence_support:
+        independent_numerical_validation: []
+        laboratory_validation: []
+        experimental_validation: []
+        expert_review: []
+      limitations:
+        - Not applicable to moisture concentration itself.
+        - Zero target dry matter is a mathematical boundary.
+        - Processing losses are not modelled.
+      last_reviewed: '2026-12-17'
+      change_history:
+        - version: "1.0.0"
+          date: "2026-12-17"
+          reason: >
+            Initial applicability and evidence metadata baseline; existing equation expressions
+            and source verification records were preserved; species and production claims are
+            limited to documented scope.
 
   - id: EQ-D20-0016
     name: General Nutrient Basis Conversion
@@ -1023,6 +1665,47 @@ equations:
         source_locator: "Table 1, nutrient concentrations at different dry matter percentages; ratio of target to source dry matter fractions"
         review_document: research/validation/equation_reviews/REF-0002_REF-0003_carbohydrate_and_basis_conversions.md
 
+    applicability_evidence:
+      equation_version: 1.0.0
+      classification: shared_analytical_arithmetic
+      applicable_species_ids: []
+      production_scope: No species or production-stage claim; concentration basis conversion only.
+      material_scope: feed_sample; no ingredient-specific nutritional claim
+      analytical_method: No assay is performed; source and target dry matter percentages must describe the
+        same material. Species-specific nutritional applicability has not been established by this analytical
+        calculation.
+      nutritional_basis: Converts the same nutrient concentration between as-fed and dry matter bases; zero
+        dry matter is invalid where division is required.
+      units:
+        inputs:
+          concentration: any_consistent_mass_based_concentration_unit
+          source_dry_matter_percent: percent
+          target_dry_matter_percent: percent
+        output: same_as_input_concentration
+      evidence_status:
+        source_verification: verified
+        independent_numerical_validation: pending
+        laboratory_validation: pending
+        experimental_validation: pending
+        expert_review: pending
+      evidence_support:
+        independent_numerical_validation: []
+        laboratory_validation: []
+        experimental_validation: []
+        expert_review: []
+      limitations:
+        - Does not model nutrient degradation.
+        - Does not model processing losses.
+        - Not applicable to moisture concentration itself.
+      last_reviewed: '2026-12-17'
+      change_history:
+        - version: "1.0.0"
+          date: "2026-12-17"
+          reason: >
+            Initial applicability and evidence metadata baseline; existing equation expressions
+            and source verification records were preserved; species and production claims are
+            limited to documented scope.
+
   - id: EQ-D20-0017
     name: Dry Matter Mass
     domain_id: D20
@@ -1066,6 +1749,43 @@ equations:
         evidence_type: direct_equation
         source_locator: "Introduction to Nutrition, section Dry Matter; %DM = dry weight / fresh (as-fed) weight × 100"
         review_document: research/validation/equation_reviews/REF-0002_REF-0003_carbohydrate_and_basis_conversions.md
+
+    applicability_evidence:
+      equation_version: 1.0.0
+      classification: shared_analytical_arithmetic
+      applicable_species_ids: []
+      production_scope: No species or production-stage claim; mass conversion for a feed material.
+      material_scope: feed_sample; no ingredient-specific nutritional claim
+      analytical_method: No assay is performed; dry matter percentage must describe the same material as the
+        mass. Species-specific nutritional applicability has not been established by this analytical calculation.
+      nutritional_basis: Uses the stated dry matter percentage to convert between as-fed mass and dry matter
+        mass.
+      units:
+        inputs:
+          feed_mass: any_consistent_mass_unit
+          dry_matter_percent: percent
+        output: same_as_input_mass
+      evidence_status:
+        source_verification: verified
+        independent_numerical_validation: pending
+        laboratory_validation: pending
+        experimental_validation: pending
+        expert_review: pending
+      evidence_support:
+        independent_numerical_validation: []
+        laboratory_validation: []
+        experimental_validation: []
+        expert_review: []
+      limitations:
+        - Measurement uncertainty is not modelled.
+      last_reviewed: '2026-12-17'
+      change_history:
+        - version: "1.0.0"
+          date: "2026-12-17"
+          reason: >
+            Initial applicability and evidence metadata baseline; existing equation expressions
+            and source verification records were preserved; species and production claims are
+            limited to documented scope.
 
   - id: EQ-D20-0018
     name: As-Fed Mass
@@ -1115,6 +1835,43 @@ equations:
         source_locator: "Introduction to Nutrition, section Dry Matter; inversion of %DM = dry weight / fresh (as-fed) weight × 100"
         review_document: research/validation/equation_reviews/REF-0002_REF-0003_carbohydrate_and_basis_conversions.md
 
+    applicability_evidence:
+      equation_version: 1.0.0
+      classification: shared_analytical_arithmetic
+      applicable_species_ids: []
+      production_scope: No species or production-stage claim; mass conversion for a feed material.
+      material_scope: feed_sample; no ingredient-specific nutritional claim
+      analytical_method: No assay is performed; dry matter percentage must describe the same material as the
+        mass. Species-specific nutritional applicability has not been established by this analytical calculation.
+      nutritional_basis: Uses the stated dry matter percentage to convert between as-fed mass and dry matter
+        mass.
+      units:
+        inputs:
+          dry_mass: any_consistent_mass_unit
+          dry_matter_percent: percent
+        output: same_as_input_mass
+      evidence_status:
+        source_verification: verified
+        independent_numerical_validation: pending
+        laboratory_validation: pending
+        experimental_validation: pending
+        expert_review: pending
+      evidence_support:
+        independent_numerical_validation: []
+        laboratory_validation: []
+        experimental_validation: []
+        expert_review: []
+      limitations:
+        - Undefined at zero dry matter percentage.
+        - Measurement uncertainty is not modelled.
+      last_reviewed: '2026-12-17'
+      change_history:
+        - version: "1.0.0"
+          date: "2026-12-17"
+          reason: >
+            Initial applicability and evidence metadata baseline; existing equation expressions
+            and source verification records were preserved; species and production claims are
+            limited to documented scope.
 
   - id: EQ-D20-0019
     name: Neutral Detergent Fibre Percentage
@@ -1168,6 +1925,47 @@ equations:
         source_locator: "Neutral Detergent Fibre (NDF) - Filtration Method, printed page 102, Section 7; PDF page 114"
         review_document: research/validation/equation_reviews/REF-0001_detergent_fibre_relationships.md
 
+    applicability_evidence:
+      equation_version: 1.0.0
+      classification: method_restricted
+      applicable_species_ids: []
+      production_scope: No species or production-stage claim; arithmetic summarizes a feed laboratory measurement.
+      material_scope: feed_sample; no ingredient-specific nutritional claim
+      analytical_method: Method-restricted to the residue, extraction, incineration, or crucible procedure
+        represented by the inputs; no laboratory procedure is performed by the function. Species-specific
+        nutritional applicability has not been established by this analytical calculation.
+      nutritional_basis: Output is percentage of the weighed feed sample; method-specific corrections must
+        match the residue inputs.
+      units:
+        inputs:
+          sample_mass: any_consistent_mass_unit
+          corrected_residue_mass: any_consistent_mass_unit
+        output: percent
+      evidence_status:
+        source_verification: verified
+        independent_numerical_validation: pending
+        laboratory_validation: pending
+        experimental_validation: pending
+        expert_review: pending
+      evidence_support:
+        independent_numerical_validation: []
+        laboratory_validation: []
+        experimental_validation: []
+        expert_review: []
+      limitations:
+        - Does not perform laboratory extraction.
+        - Does not independently determine analytical corrections.
+        - NDF variants are not automatically interchangeable.
+        - Measurement uncertainty is not modelled.
+      last_reviewed: '2026-12-17'
+      change_history:
+        - version: "1.0.0"
+          date: "2026-12-17"
+          reason: >
+            Initial applicability and evidence metadata baseline; existing equation expressions
+            and source verification records were preserved; species and production claims are
+            limited to documented scope.
+
   - id: EQ-D20-0020
     name: Acid Detergent Fibre Percentage
     domain_id: D20
@@ -1218,6 +2016,46 @@ equations:
         evidence_type: direct_equation
         source_locator: "Acid Detergent Fibre (ADF) and Lignin (ADL) - Filtration Method, printed page 105, Section 7; PDF page 117"
         review_document: research/validation/equation_reviews/REF-0001_detergent_fibre_relationships.md
+
+    applicability_evidence:
+      equation_version: 1.0.0
+      classification: method_restricted
+      applicable_species_ids: []
+      production_scope: No species or production-stage claim; arithmetic summarizes a feed laboratory measurement.
+      material_scope: feed_sample; no ingredient-specific nutritional claim
+      analytical_method: Method-restricted to the residue, extraction, incineration, or crucible procedure
+        represented by the inputs; no laboratory procedure is performed by the function. Species-specific
+        nutritional applicability has not been established by this analytical calculation.
+      nutritional_basis: Output is percentage of the weighed feed sample; method-specific corrections must
+        match the residue inputs.
+      units:
+        inputs:
+          sample_mass: any_consistent_mass_unit
+          corrected_residue_mass: any_consistent_mass_unit
+        output: percent
+      evidence_status:
+        source_verification: verified
+        independent_numerical_validation: pending
+        laboratory_validation: pending
+        experimental_validation: pending
+        expert_review: pending
+      evidence_support:
+        independent_numerical_validation: []
+        laboratory_validation: []
+        experimental_validation: []
+        expert_review: []
+      limitations:
+        - Does not directly measure digestibility.
+        - Does not verify analytical method suitability.
+        - Measurement uncertainty is not modelled.
+      last_reviewed: '2026-12-17'
+      change_history:
+        - version: "1.0.0"
+          date: "2026-12-17"
+          reason: >
+            Initial applicability and evidence metadata baseline; existing equation expressions
+            and source verification records were preserved; species and production claims are
+            limited to documented scope.
 
   - id: EQ-D20-0021
     name: Acid Detergent Lignin Percentage
@@ -1278,6 +2116,47 @@ equations:
         source_locator: "Acid Detergent Fibre (ADF) and Lignin (ADL) - Filtration Method, printed page 105, Section 7; PDF page 117"
         review_document: research/validation/equation_reviews/REF-0001_detergent_fibre_relationships.md
 
+    applicability_evidence:
+      equation_version: 1.0.0
+      classification: method_restricted
+      applicable_species_ids: []
+      production_scope: No species or production-stage claim; arithmetic summarizes a feed laboratory measurement.
+      material_scope: feed_sample; no ingredient-specific nutritional claim
+      analytical_method: Method-restricted to the residue, extraction, incineration, or crucible procedure
+        represented by the inputs; no laboratory procedure is performed by the function. Species-specific
+        nutritional applicability has not been established by this analytical calculation.
+      nutritional_basis: Output is percentage of the weighed feed sample; method-specific corrections must
+        match the residue inputs.
+      units:
+        inputs:
+          sample_mass: any_consistent_mass_unit
+          dry_residue_mass: any_consistent_mass_unit
+          ash_mass: any_consistent_mass_unit
+        output: percent
+      evidence_status:
+        source_verification: verified
+        independent_numerical_validation: pending
+        laboratory_validation: pending
+        experimental_validation: pending
+        expert_review: pending
+      evidence_support:
+        independent_numerical_validation: []
+        laboratory_validation: []
+        experimental_validation: []
+        expert_review: []
+      limitations:
+        - Represents an operational lignin fraction.
+        - Does not necessarily recover total chemical lignin.
+        - Measurement uncertainty is not modelled.
+      last_reviewed: '2026-12-17'
+      change_history:
+        - version: "1.0.0"
+          date: "2026-12-17"
+          reason: >
+            Initial applicability and evidence metadata baseline; existing equation expressions
+            and source verification records were preserved; species and production claims are
+            limited to documented scope.
+
   - id: EQ-D20-0022
     name: Hemicellulose Estimation
     domain_id: D20
@@ -1331,6 +2210,45 @@ equations:
         source_locator: "Introduction, printed page 82, PDF page 94; NDF minus ADF is a measure of hemicellulose"
         review_document: research/validation/equation_reviews/REF-0001_detergent_fibre_relationships.md
 
+    applicability_evidence:
+      equation_version: 1.0.0
+      classification: method_restricted
+      applicable_species_ids: []
+      production_scope: No species or production-stage claim; derived fibre fractions inherit the methods
+        and basis of their input measurements.
+      material_scope: feed_sample; no ingredient-specific nutritional claim
+      analytical_method: NDF, ADF and ADL values must come from compatible analytical definitions and methods.
+        Species-specific nutritional applicability has not been established by this analytical calculation.
+      nutritional_basis: All fibre concentrations must use the same reporting basis.
+      units:
+        inputs:
+          ndf_percent: percent
+          adf_percent: percent
+        output: percent
+      evidence_status:
+        source_verification: verified
+        independent_numerical_validation: pending
+        laboratory_validation: pending
+        experimental_validation: pending
+        expert_review: pending
+      evidence_support:
+        independent_numerical_validation: []
+        laboratory_validation: []
+        experimental_validation: []
+        expert_review: []
+      limitations:
+        - Indirect estimate by difference.
+        - Does not directly measure hemicellulose polymers.
+        - Analytical errors may affect the result.
+      last_reviewed: '2026-12-17'
+      change_history:
+        - version: "1.0.0"
+          date: "2026-12-17"
+          reason: >
+            Initial applicability and evidence metadata baseline; existing equation expressions
+            and source verification records were preserved; species and production claims are
+            limited to documented scope.
+
   - id: EQ-D20-0023
     name: Cellulose Estimation
     domain_id: D20
@@ -1383,6 +2301,45 @@ equations:
         evidence_type: direct_equation
         source_locator: "Introduction, printed page 82, PDF page 94; ADF minus lignin is a measure of cellulose"
         review_document: research/validation/equation_reviews/REF-0001_detergent_fibre_relationships.md
+
+    applicability_evidence:
+      equation_version: 1.0.0
+      classification: method_restricted
+      applicable_species_ids: []
+      production_scope: No species or production-stage claim; derived fibre fractions inherit the methods
+        and basis of their input measurements.
+      material_scope: feed_sample; no ingredient-specific nutritional claim
+      analytical_method: NDF, ADF and ADL values must come from compatible analytical definitions and methods.
+        Species-specific nutritional applicability has not been established by this analytical calculation.
+      nutritional_basis: All fibre concentrations must use the same reporting basis.
+      units:
+        inputs:
+          adf_percent: percent
+          adl_percent: percent
+        output: percent
+      evidence_status:
+        source_verification: verified
+        independent_numerical_validation: pending
+        laboratory_validation: pending
+        experimental_validation: pending
+        expert_review: pending
+      evidence_support:
+        independent_numerical_validation: []
+        laboratory_validation: []
+        experimental_validation: []
+        expert_review: []
+      limitations:
+        - Indirect estimate by difference.
+        - Does not directly measure pure cellulose.
+        - Residual ash and protein may affect the result.
+      last_reviewed: '2026-12-17'
+      change_history:
+        - version: "1.0.0"
+          date: "2026-12-17"
+          reason: >
+            Initial applicability and evidence metadata baseline; existing equation expressions
+            and source verification records were preserved; species and production claims are
+            limited to documented scope.
 
   - id: EQ-D20-0024
     name: Non-Fibre Carbohydrate Estimation
@@ -1482,3 +2439,51 @@ equations:
         evidence_type: mathematical_derivation
         source_locator: "Chapter 2, printed page 14, Equation 2-4a; the bracketed residual before the 0.98 digestibility factor and processing adjustment factor"
         review_document: research/validation/equation_reviews/REF-0009_non_fibre_carbohydrate.md
+
+    applicability_evidence:
+      equation_version: 1.0.0
+      classification: model_specific
+      applicable_species_ids:
+        - SP-0001
+      production_scope: Dairy cattle feed energy evaluation in the NRC (2001) system; the implemented result
+        is a composition residual, not an energy or digestibility prediction.
+      material_scope: feed_sample; NRC 2001 dairy cattle feed-composition context
+      analytical_method: Nutrient composition inputs must be measured or estimated by suitable methods and
+        reported on a common dry matter basis; this function does not perform the assays.
+      nutritional_basis: Dry matter basis; CP, EE, ash, NDF, NDICP and DM must be consistent with the source
+        convention.
+      units:
+        inputs:
+          dry_matter_percent: percent
+          crude_protein_percent: percent
+          ether_extract_percent: percent
+          ash_percent: percent
+          ndf_percent: percent
+          ndicp_percent: percent
+        output: percent
+      evidence_status:
+        source_verification: verified
+        independent_numerical_validation: pending
+        laboratory_validation: pending
+        experimental_validation: pending
+        expert_review: pending
+      evidence_support:
+        independent_numerical_validation: []
+        laboratory_validation: []
+        experimental_validation: []
+        expert_review: []
+      limitations:
+        - Indirect carbohydrate estimate.
+        - Zero NDICP is appropriate only when additional protein correction is unnecessary or negligible.
+        - Does not directly measure starch or sugars.
+        - Does not estimate digestible NFC.
+        - Specialised urea corrections are not implemented.
+        - Measurement uncertainty is not modelled.
+      last_reviewed: '2026-12-17'
+      change_history:
+        - version: "1.0.0"
+          date: "2026-12-17"
+          reason: >
+            Initial applicability and evidence metadata baseline; existing equation expressions
+            and source verification records were preserved; species and production claims are
+            limited to documented scope.
