@@ -52,7 +52,7 @@ The project is guided by the following principles:
 ## Development Status
 
 AnSciPy is currently in the pre-alpha development stage
-(version `0.1.0.dev0`).
+(version `0.1.0a1`).
 
 The scientific knowledge framework, foundational computing
 infrastructure and initial feed chemistry modules have
