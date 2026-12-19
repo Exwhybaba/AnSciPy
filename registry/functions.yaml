@@ -4,6 +4,87 @@ schema_version: "1.0"
 project: AnSciPy
 
 functions:
+  - id: FN-D02-0003
+    name: total_phosphorus_percent_from_digest
+    module: anscipy.laboratory.phosphorus
+    domain_id: D02
+    equation_ids: [EQ-D02-0003]
+    parameters:
+      - calibrated_concentration_ug_per_ml
+      - sample_mass_g
+      - digest_volume_ml
+      - dilution_factor
+    return_type: float
+    return_unit: percent_elemental_phosphorus
+    implementation_status: experimental
+    validation_status: synthetic_benchmarks_passed
+
+  - id: FN-D02-0002
+    name: carbonate_equivalent_from_calcimeter
+    module: anscipy.laboratory.carbonates
+    domain_id: D02
+    equation_ids: [EQ-D02-0002]
+    parameters:
+      - sample_co2_ml
+      - reference_co2_ml
+      - sample_mass_g
+    return_type: float
+    return_unit: percent_as_calcium_carbonate_equivalent
+    implementation_status: implemented
+    validation_status: synthetic_benchmarks_passed
+
+  - id: FN-D02-0001
+    name: calcium_from_digest
+    module: anscipy.laboratory.calcium
+    domain_id: D02
+    equation_ids: [EQ-D02-0001]
+    parameters:
+      - measured_concentration
+      - concentration_unit
+      - digest_volume
+      - volume_unit
+      - sample_mass
+      - mass_unit
+      - dilution_factor
+      - blank_concentration
+      - reporting_basis
+      - dry_matter_percent
+      - output_unit
+    return_type: float
+    return_unit: caller_selected_mass_fraction
+    implementation_status: experimental
+    validation_status: synthetic_benchmarks_passed
+
+  - id: FN-D02-0004
+    name: trypsin_inhibition_percent
+    module: anscipy.laboratory.trypsin
+    domain_id: D02
+    equation_ids: [EQ-D02-0004]
+    parameters:
+      - standard_absorbance
+      - standard_blank_absorbance
+      - sample_absorbance
+      - sample_blank_absorbance
+    return_type: float
+    return_unit: percent_inhibition
+    implementation_status: experimental
+    validation_status: synthetic_benchmarks_passed
+
+  - id: FN-D02-0005
+    name: trypsin_inhibitor_activity_mg_per_g
+    module: anscipy.laboratory.trypsin
+    domain_id: D02
+    equation_ids: [EQ-D02-0005]
+    parameters:
+      - inhibition_percent
+      - trypsin_mass_mg
+      - sample_extract_volume_ml
+      - sample_mass_g
+    return_type: float
+    return_unit: mg_per_g
+    implementation_status: experimental
+    validation_status: synthetic_benchmarks_passed
+
   - id: FN-D20-0001
     name: dry_matter
     module: anscipy.feeds.proximate

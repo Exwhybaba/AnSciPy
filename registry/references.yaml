@@ -4,6 +4,49 @@ schema_version: "1.0"
 project: AnSciPy
 
 references:
+  - id: REF-0013
+    type: regulation
+    title: "Commission Regulation (EC) No 152/2009 laying down methods of sampling and analysis for the official control of feed, as amended by Commission Implementing Regulation (EU) 2024/771"
+    publisher: European Commission
+    year: 2024
+    standard_number: "EU 2024/771"
+    url: https://eur-lex.europa.eu/eli/reg_impl/2024/771/oj/eng
+    domains: [D02, D20]
+    candidate_sections:
+      - title: Total phosphorus, photometric method
+        locator: Annex III, Part N, sections 1-6 and repeatability
+    verification_status: partially_reviewed
+    access_status: publicly_accessible
+    redistribution_status: not_assessed
+    notes: >
+      Official Journal text reviewed for total-phosphorus measurand, method
+      principle, routine sample-solution volume, calibration range, calculation
+      instruction, and duplicate repeatability. Software mass-balance arithmetic
+      is independently derived; no analytical procedure is implemented.
+
+  - id: REF-0012
+    type: regulation
+    title: "Commission Implementing Regulation (EU) 2025/782 of 23 April 2025 amending Regulation (EC) No 152/2009 as regards the determination of carbonates in feed"
+    publisher: European Commission
+    year: 2025
+    standard_number: "EU 2025/782"
+    url: https://eur-lex.europa.eu/eli/reg_impl/2025/782/oj/eng
+    domains: [D02, D20]
+    candidate_sections:
+      - title: Determination of carbonates
+        locator: Annex Part P, sections 1-7
+      - title: Calculation
+        locator: Annex Part P, section 6
+    verification_status: partially_reviewed
+    access_status: publicly_accessible
+    redistribution_status: not_assessed
+    notes: >
+      Official EUR-Lex text reviewed for Part P scope, calcimeter principle,
+      matched sample/control conditions, and carbonate-equivalent equation.
+      The registered function implements only the calculation; it does not
+      establish laboratory validation or regulatory acceptance outside the
+      applicable jurisdiction.
+
   - id: REF-0001
     type: technical_manual
     title: Quality Assurance for Animal Feed Analysis Laboratories
@@ -355,3 +398,73 @@ references:
       or processing adjustment factor and does not calculate
       truly digestible non-fibre carbohydrate. Only this section
       has been reviewed.
+
+  - id: REF-0010
+    type: international_standard
+    title: "Animal feeding stuffs — Determination of calcium content — Part 1: Titrimetric method"
+    publisher: International Organization for Standardization
+    year: 1985
+    standard_number: ISO 6490-1:1985
+    url: https://committee.iso.org/standard/12861.html?browse=tc
+    domains: [D02, D20]
+    candidate_sections:
+      - title: Scope and principle
+        locator: Clauses 1 and 3
+    verification_status: pending_review
+    access_status: publicly_accessible
+    redistribution_status: permission_required
+    notes: >
+      The ISO catalogue reports this edition current after review. Its public
+      preview identifies a feed calcium method applicable above 1 g/kg and
+      describes calcium oxalate precipitation followed by permanganate
+      titration. The full calculation section was not available for review.
+      This reference supports method context only and does not verify the
+      general digest mass-balance calculation or a laboratory implementation.
+
+  - id: REF-0011
+    type: international_standard
+    title: "Animal feeding stuffs — Determination of calcium, sodium, phosphorus, magnesium, potassium, iron, zinc, copper, manganese, cobalt, molybdenum, arsenic, lead and cadmium by ICP-AES"
+    publisher: International Organization for Standardization
+    year: 2009
+    standard_number: ISO 27085:2009
+    url: https://www.iso.org/standard/51114.html
+    domains: [D02, D20]
+    candidate_sections:
+      - title: Calculation and expression of result
+        locator: Clause 10.4, printed page 11, Equation 10
+    verification_status: partially_reviewed
+    access_status: publicly_accessible
+    redistribution_status: permission_required
+    notes: >
+      Clause 10.4 was cross-checked against a user-provided text extract and
+      local PDF copy. The calculation structure is blank-corrected filtrate
+      concentration multiplied by total extract volume and divided by sample
+      mass, with dilution correction when needed. ISO's equation reports
+      mg/kg and defines the sample mass as corrected for water content; the
+      standard separately requires a fresh-weight correction for pre-dried or
+      freeze-dried samples. The ISO catalogue marks this edition withdrawn.
+      The supplied copy's authenticity was not independently established.
+      Its high-mineral-content note (>5% mass fraction) says other more precise
+      techniques are available. This review cross-checks arithmetic only; it
+      does not establish method suitability, current regulatory acceptance,
+      laboratory validation, or AnSciPy compliance with the standard.
+
+  - id: REF-0014
+    type: international_standard
+    title: "Animal feeding stuffs — Determination of trypsin inhibitor activity of soya products"
+    publisher: International Organization for Standardization
+    year: 2001
+    standard_number: ISO 14902:2001
+    domains: [D02, D20]
+    candidate_sections:
+      - title: Measurement of trypsin activity and inhibitor activity
+        locator: Clauses 9.4, 9.5, 10.1 and 10.2
+    verification_status: partially_reviewed
+    access_status: supplied_by_maintainer
+    redistribution_status: permission_required
+    notes: >
+      The supplied text extraction and PDF support review of the clause 9.4
+      working-solution absorbance check and clauses 10.1-10.2 calculations.
+      The clause 10.2 equation was checked directly in the PDF. The source
+      copy's provenance and authenticity were not independently authenticated.
+      Method scope is soya products.

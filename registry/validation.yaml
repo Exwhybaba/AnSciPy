@@ -4,6 +4,159 @@ schema_version: "1.0"
 project: AnSciPy
 
 validations:
+  - id: VAL-D02-0005
+    function_id: FN-D02-0005
+    equation_id: EQ-D02-0005
+    validation_type: analytical_benchmark
+    status: passed
+    data_origin: synthetic
+    cases:
+      - name: annex_dilution_example_at_half_percent_tia
+        inputs:
+          inhibition_percent: 50
+          trypsin_mass_mg: 27
+          sample_extract_volume_ml: 76
+          sample_mass_g: 1
+        expected: 0.5
+      - name: annex_dilution_example_at_one_percent_tia
+        inputs:
+          inhibition_percent: 50
+          trypsin_mass_mg: 27
+          sample_extract_volume_ml: 38
+          sample_mass_g: 1
+        expected: 1.0
+    absolute_tolerance: 1.0e-12
+
+  - id: VAL-D02-0004
+    function_id: FN-D02-0004
+    equation_id: EQ-D02-0004
+    validation_type: analytical_benchmark
+    status: passed
+    data_origin: synthetic
+    cases:
+      - name: fifty_percent_inhibition_with_blank_correction
+        inputs:
+          standard_absorbance: 0.40
+          standard_blank_absorbance: 0.02
+          sample_absorbance: 0.21
+          sample_blank_absorbance: 0.02
+        expected: 50.0
+      - name: no_inhibition
+        inputs:
+          standard_absorbance: 0.50
+          standard_blank_absorbance: 0.10
+          sample_absorbance: 0.50
+          sample_blank_absorbance: 0.10
+        expected: 0.0
+    absolute_tolerance: 1.0e-12
+
+  - id: VAL-D02-0003
+    function_id: FN-D02-0003
+    equation_id: EQ-D02-0003
+    validation_type: analytical_benchmark
+    status: passed
+    data_origin: synthetic
+    cases:
+      - name: routine_500ml_digest_with_aliquot_dilution
+        inputs:
+          calibrated_concentration_ug_per_ml: 20
+          sample_mass_g: 1
+          digest_volume_ml: 500
+          dilution_factor: 10
+        expected: 10.0
+      - name: low_phosphorus_sample
+        inputs:
+          calibrated_concentration_ug_per_ml: 20
+          sample_mass_g: 5
+          digest_volume_ml: 500
+          dilution_factor: 1
+        expected: 0.2
+      - name: alternative_volume_mass_balance
+        inputs:
+          calibrated_concentration_ug_per_ml: 40
+          sample_mass_g: 2
+          digest_volume_ml: 500
+          dilution_factor: 2
+        expected: 2.0
+      - name: reduced_digest_volume
+        inputs:
+          calibrated_concentration_ug_per_ml: 10
+          sample_mass_g: 1
+          digest_volume_ml: 250
+          dilution_factor: 1
+        expected: 0.25
+    absolute_tolerance: 1.0e-10
+
+  - id: VAL-D02-0002
+    function_id: FN-D02-0002
+    equation_id: EQ-D02-0002
+    validation_type: analytical_benchmark
+    status: passed
+    data_origin: synthetic
+    cases:
+      - name: reference_equivalent_control
+        inputs:
+          sample_co2_ml: 100
+          reference_co2_ml: 100
+          sample_mass_g: 0.5
+        expected: 100.0
+      - name: 40_percent_carbonate_equivalent
+        inputs:
+          sample_co2_ml: 80
+          reference_co2_ml: 100
+          sample_mass_g: 1
+        expected: 40.0
+      - name: 90_percent_carbonate_equivalent
+        inputs:
+          sample_co2_ml: 90
+          reference_co2_ml: 100
+          sample_mass_g: 0.5
+        expected: 90.0
+      - name: no_detected_carbonate_gas
+        inputs:
+          sample_co2_ml: 0
+          reference_co2_ml: 100
+          sample_mass_g: 2
+        expected: 0.0
+    absolute_tolerance: 1.0e-10
+
+  - id: VAL-D02-0001
+    function_id: FN-D02-0001
+    equation_id: EQ-D02-0001
+    validation_type: analytical_benchmark
+    status: passed
+    data_origin: synthetic
+    cases:
+      - name: calcium_digest_mass_balance
+        inputs:
+          measured_concentration: 20
+          concentration_unit: mg/L
+          digest_volume: 250
+          volume_unit: mL
+          sample_mass: 2.5
+          mass_unit: g
+          dilution_factor: 1
+          blank_concentration: 0
+          reporting_basis: as_fed
+          dry_matter_percent: null
+          output_unit: mg/kg
+        expected: 2000.0
+      - name: blank_corrected_diluted_digest
+        inputs:
+          measured_concentration: 22
+          concentration_unit: mg/L
+          blank_concentration: 2
+          digest_volume: 250
+          volume_unit: mL
+          dilution_factor: 2
+          sample_mass: 2.5
+          mass_unit: g
+          reporting_basis: as_fed
+          dry_matter_percent: null
+          output_unit: mg/kg
+        expected: 4000.0
+    absolute_tolerance: 1.0e-10
+
   - id: VAL-D20-0001
     function_id: FN-D20-0001
     equation_id: EQ-D20-0001

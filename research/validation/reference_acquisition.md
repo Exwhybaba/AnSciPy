@@ -204,6 +204,21 @@ and publicly distributed software packages.
 The remaining analytical methods associated with
 REF-0001 require original-source examination.
 
+### 2026-12-19 — Commission Implementing Regulation (EU) 2025/782
+
+EUR-Lex's official text was examined for Annex Part P, sections 1, 2, 5, 6
+and 7. The scope, calcimeter principle, matched sample/control conditions,
+and carbonate-as-CaCO3-equivalent equation were recorded in REF-0012 and
+review SV-D02-0002. The equation supports a software calculation from
+measured gas volumes only; no laboratory or independent analytical validation
+is claimed. See
+`research/validation/equation_reviews/EU-2025-782_carbonate_equivalent.md`.
+
+The public ISO 6490-1:1985 catalogue page was also reviewed for current status,
+scope and principle. Its public abstract did not expose the titration
+calculation, so no elemental-calcium assay was implemented from it. Full
+method access remains necessary before selecting and implementing that route.
+
 ## 9. Scientific Integrity
 
 Publication identity, accessibility, source verification and redistribution permission represent distinct assessments.
@@ -217,3 +232,28 @@ The authoritative scientific reference identifiers remain defined in `registry/r
 This register must be updated following each documented acquisition or source review activity.
 
 Any discrepancies between this register and the machine-readable scientific registry must be investigated and reconciled.
+
+### 2026-12-19 — Maintainer-supplied complete ISO 6490-1:1985 PDF
+
+The maintainer supplied a four-page PDF copy of ISO 6490-1:1985, including
+both technical pages. The file identifies the standard and carries an iTeh
+preview watermark. Its SHA-256 is
+`5086F882D54F5909FF69F8BFA9E19460C17F822BFE802997E90FB9DB098BC5FE`.
+Clauses 1-10 were examined and paraphrased in
+`research/literature_reviews/ISO_6490-1_elemental_calcium_research.md` and
+`research/validation/equation_reviews/ISO-6490-1_calcium_titrimetric_calculation.md`.
+The single-titration equation and duplicate numeric criterion have separate
+calculator functions. Source verification remains pending because the supplied
+copy's provenance and redistribution permission have not been authenticated.
+No laboratory procedure or method validation is claimed.
+
+### 2026-12-19 — Maintainer-supplied ISO 14902:2001 PDF and text extraction
+
+The maintainer supplied a text extraction and PDF copy of ISO 14902:2001
+covering the trypsin inhibitor assay for soya products. The PDF was inspected
+directly for clauses 9.4, 10.1, and 10.2 and the Annex A dilution term. The
+working-solution absorbance check, inhibition calculation, and TIA calculation
+are recorded in `research/validation/equation_reviews/ISO-14902_trypsin.md`.
+The reference is partially reviewed; the supplied copy's provenance and
+redistribution permission are not verified. No assay procedure or laboratory
+validation is claimed.

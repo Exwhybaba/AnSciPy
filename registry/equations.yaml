@@ -5,7 +5,7 @@ project: AnSciPy
 
 applicability_evidence_matrix:
   schema_version: "1.0.0"
-  last_updated: '2026-12-17'
+  last_updated: '2026-12-19'
   description: Additive, versioned applicability and evidence metadata. Existing equation definitions
     and source verification records remain authoritative.
   evidence_status_definitions:
@@ -28,6 +28,400 @@ applicability_evidence_matrix:
     documented supporting evidence; synthetic benchmarks do not qualify as independent numerical validation.
 
 equations:
+  - id: EQ-D02-0003
+    name: Total Elemental Phosphorus from Calibrated Digest Concentration
+    domain_id: D02
+    reference_ids: [REF-0013]
+    reference_locator: "Annex III, Part N, sections 5.1-5.3 and 6; routine 500 mL sample solution"
+    expression: "calibrated_concentration_ug_per_ml * dilution_factor * digest_volume_ml / (10000 * sample_mass_g)"
+    derivation: >
+      Calibration provides phosphorus concentration in the diluted sample
+      solution in micrograms per millilitre. Multiplying by aliquot dilution
+      and the volume representing the complete sample gives total phosphorus
+      in micrograms. Division by sample mass in grams and by 10000 converts
+      micrograms per gram to percent by mass. This is a dimensional derivation
+      of the regulation's instruction to use the calibration curve and express
+      the result as percent; the regulation does not print this algebraic form.
+    inputs:
+      - name: calibrated_concentration_ug_per_ml
+        quantity: phosphorus_mass_concentration
+        unit: ug/mL
+        constraint: non_negative
+      - name: dilution_factor
+        quantity: dimensionless_factor
+        unit: dimensionless
+        constraint: at_least_one
+      - name: digest_volume_ml
+        quantity: volume
+        unit: mL
+        constraint: strictly_positive
+      - name: sample_mass_g
+        quantity: mass
+        unit: g
+        constraint: strictly_positive
+    output:
+      name: total_elemental_phosphorus
+      unit: percent
+      minimum: 0
+      maximum: 100
+    constraints:
+      - Concentration is calibrated elemental P in the diluted sample solution before colour reagent is added.
+      - Dilution factor represents only dilution of an aliquot from the original sample solution.
+      - The result is on the original weighed-sample basis; no moisture or dry-matter conversion is performed.
+    applicability:
+      species_dependent: false
+      material: animal_feed_sample_digest
+    assumptions:
+      - The selected analytical method measures total elemental phosphorus.
+      - Digest volume and aliquot dilution represent all sample preparation and dilution.
+      - Concentration and volume refer to the same solution basis.
+    limitations:
+      - Does not perform mineralisation, color development, spectrophotometry, calibration fitting, or method selection.
+      - Routine 500 mL digest path is represented; special preparation for mucilage-rich feed is not.
+      - EU method is particularly intended for low-phosphorus products; gravimetry may be used for phosphorus-rich products.
+      - No P2O5 conversion, nutritional availability, laboratory validation, or method compliance is established.
+      - Negative calibrated concentrations are rejected for review and are not clamped to zero.
+    scientific_status: source_verified
+    verification_evidence:
+      - review_id: SV-D02-0003
+        reference_id: REF-0013
+        review_date: "2026-12-19"
+        evidence_type: mathematical_derivation
+        source_locator: "Annex III, Part N, sections 5.1-5.3 and 6; Official Journal pages 61-63 of 129"
+        review_document: research/validation/equation_reviews/EU-2024-771_total_phosphorus.md
+    applicability_evidence:
+      equation_version: 1.0.0
+      classification: shared_analytical_arithmetic
+      applicable_species_ids: []
+      production_scope: No species-specific nutritional or production claim; arithmetic for a feed laboratory measurement.
+      material_scope: Animal feed digest under a method appropriate to its matrix; individual ingredient performance is not established.
+      analytical_method: Calibration-derived elemental P concentration from photometric analysis; routine digest mass balance only.
+      nutritional_basis: Result is percent of the original weighed sample; no dry-matter conversion.
+      units:
+        inputs:
+          calibrated_concentration_ug_per_ml: ug/mL
+          dilution_factor: dimensionless
+          digest_volume_ml: mL
+          sample_mass_g: g
+        output: percent
+      evidence_status:
+        source_verification: verified
+        independent_numerical_validation: pending
+        laboratory_validation: pending
+        experimental_validation: pending
+        expert_review: pending
+      evidence_support:
+        independent_numerical_validation: []
+        laboratory_validation: []
+        experimental_validation: []
+        expert_review: []
+      limitations:
+        - Equation is a dimensional derivation from the method's calibration and sample solution; the source does not print this algebraic expression.
+        - Matrix-specific recovery and instrument performance have not been validated.
+        - Special mucilage-rich preparation is not represented.
+      last_reviewed: '2026-12-19'
+      change_history:
+        - version: "1.0.0"
+          date: "2026-12-19"
+          reason: >
+            Added a separate total elemental phosphorus mass-balance equation
+            derived from the official EU photometric method; laboratory and
+            matrix validation remain pending.
+
+  - id: EQ-D02-0001
+    name: Elemental Calcium Concentration from Digest
+    domain_id: D02
+    reference_ids: [REF-0011]
+    reference_locator: "ISO 27085:2009, clause 10.4, printed page 11, Equation 10; arithmetic cross-check only"
+    expression: "((measured_concentration - blank_concentration) * digest_volume * dilution_factor) / sample_mass"
+    derivation: >
+      Calcium mass in the analyzed digest is the blank-corrected calcium
+      concentration multiplied by digest volume and any subsequent dilution
+      factor. Dividing this mass by the original sample mass gives the sample
+      mass fraction. Unit conversion is performed dimensionally. This matches
+      the structure of ISO 27085:2009 Equation 10, which reports mg/kg from
+      blank-corrected filtrate concentration, total extract volume and sample
+      mass, with a dilution correction where needed. The implementation does
+      not apply the standard's method-specific moisture correction; the caller
+      must ensure the sample mass and desired reporting basis are consistent.
+    inputs:
+      - name: measured_concentration
+        quantity: calcium_mass_concentration
+        unit: any_concentration_unit
+        constraint: non_negative
+      - name: blank_concentration
+        quantity: calcium_mass_concentration
+        unit: same_as_measured_concentration
+        constraint: non_negative_and_not_greater_than_measurement
+      - name: digest_volume
+        quantity: volume
+        unit: any_volume_unit
+        constraint: strictly_positive
+      - name: dilution_factor
+        quantity: dimensionless_factor
+        unit: dimensionless
+        constraint: at_least_one
+      - name: sample_mass
+        quantity: mass
+        unit: any_mass_unit
+        constraint: strictly_positive
+    output:
+      name: elemental_calcium_concentration
+      unit: mass_fraction
+      minimum: 0
+    constraints:
+      - measured_concentration and blank_concentration use the same unit
+      - digest volume and sample mass represent the complete sample preparation
+    applicability:
+      species_dependent: false
+      material: feed_sample_or_feed_ingredient_digest
+    assumptions:
+      - The analytical result is elemental calcium concentration in the measured solution.
+      - The stated volume and dilution factor account for the full sample preparation.
+      - The sample mass is the original mass to which the result is reported.
+      - Blank and sample concentrations use the same analytical calibration and unit.
+    limitations:
+      - Does not perform digestion, calibration, interference correction or calcium measurement.
+      - Does not calculate calcium carbonate content or determine chemical form.
+      - This is a calculation utility, not an implementation of ISO 27085's analytical procedure.
+      - ISO 27085:2009 is withdrawn; its calculation is used here only as a historical arithmetic cross-check.
+      - The ISO high-mineral-content note (>5% mass fraction) says other more precise techniques are available.
+      - No independent laboratory validation or expert review has been performed.
+    scientific_status: source_verified
+    verification_evidence:
+      - review_id: SV-D02-0001
+        reference_id: REF-0011
+        review_date: "2026-12-19"
+        evidence_type: direct_equation
+        source_locator: "Clause 10.4, printed page 11, Equation 10; checked against supplied text extract and local PDF copy"
+        review_document: research/validation/equation_reviews/ISO-27085_calcium_mass_balance.md
+    applicability_evidence:
+      equation_version: 1.0.0
+      classification: shared_analytical_arithmetic
+      applicable_species_ids: []
+      production_scope: No species or production-stage claim; arithmetic for elemental concentration in a feed sample digest.
+      material_scope: Feed samples and ingredients only when the selected validated method measures elemental calcium.
+      analytical_method: Post-measurement mass balance only; the laboratory must select and validate a method applicable to the matrix.
+      nutritional_basis: Output is relative to the original weighed sample; dry matter reporting requires a stated sample dry matter percentage.
+      units:
+        inputs:
+          measured_concentration: any_concentration_unit
+          blank_concentration: same_as_measured_concentration
+          digest_volume: any_volume_unit
+          dilution_factor: dimensionless
+          sample_mass: any_mass_unit
+        output: mass_fraction
+      evidence_status:
+        source_verification: verified
+        independent_numerical_validation: pending
+        laboratory_validation: pending
+        experimental_validation: pending
+        expert_review: pending
+      evidence_support:
+        independent_numerical_validation: []
+        laboratory_validation: []
+        experimental_validation: []
+        expert_review: []
+      limitations:
+        - Review verifies only the general arithmetic relation in a withdrawn edition, not analytical method suitability or compliance.
+        - Sample mass moisture correction must be performed consistently by the caller; it is not implemented as a method-specific ISO step.
+        - ISO 27085 notes that other more precise analytical techniques are available for products above 5% mineral content.
+        - No laboratory measurement or matrix suitability is established.
+      last_reviewed: '2026-12-19'
+      change_history:
+        - version: "1.0.0"
+          date: "2026-12-19"
+          reason: >
+            Initial registration of the calcium digest calculation and cross-check of its mass-balance
+            structure against ISO 27085:2009 clause 10.4; method suitability and all other validation
+            categories remain pending.
+
+  - id: EQ-D02-0004
+    name: Trypsin Inhibition Percentage from Corrected Absorbances
+    domain_id: D02
+    reference_ids: [REF-0014]
+    reference_locator: "ISO 14902:2001, clause 10.1, printed page 6"
+    expression: "((Ar - Abr) - (As - Abs)) / (Ar - Abr) * 100"
+    derivation: >
+      Subtract the respective blank absorbances from the standard and sample
+      readings. The reduction in sample trypsin response relative to the
+      blank-corrected standard response, multiplied by 100, is the inhibition
+      percentage.
+    inputs:
+      - name: standard_absorbance
+        quantity: absorbance
+        unit: absorbance_unit
+        constraint: non_negative
+      - name: standard_blank_absorbance
+        quantity: absorbance
+        unit: absorbance_unit
+        constraint: non_negative
+      - name: sample_absorbance
+        quantity: absorbance
+        unit: absorbance_unit
+        constraint: non_negative
+      - name: sample_blank_absorbance
+        quantity: absorbance
+        unit: absorbance_unit
+        constraint: non_negative
+    output:
+      name: trypsin_inhibition
+      unit: percent
+    constraints:
+      - The blank-corrected standard absorbance must be strictly positive.
+      - Absorbances are measured at 410 nm using the source method procedure.
+      - The calculated percentage is not clipped to the interval 0 to 100.
+    applicability:
+      species_dependent: false
+      material: soya_product_extract
+    assumptions:
+      - Absorbances correspond to the paired standard, standard blank, sample, and sample blank procedure.
+      - Sample and standard signals are measured with the same instrument settings.
+    limitations:
+      - Calculates inhibition percentage only; it does not calculate TIA in mg/g.
+      - Does not carry out sample extraction, enzyme reaction, centrifugation, or spectrometry.
+      - Applicability outside soya products is not established.
+      - The source copy's authenticity was not independently authenticated.
+    scientific_status: source_verified
+    verification_evidence:
+      - review_id: SV-D02-0004
+        reference_id: REF-0014
+        review_date: "2026-12-19"
+        evidence_type: direct_equation
+        source_locator: "Clause 10.1, printed page 6; inhibition percentage equation"
+        review_document: research/validation/equation_reviews/ISO-14902_trypsin.md
+    applicability_evidence:
+      equation_version: 1.0.0
+      classification: method_restricted
+      applicable_species_ids: []
+      production_scope: No species or production-stage claim; intermediate laboratory calculation for soya products.
+      material_scope: Soya-product extracts analyzed with the ISO 14902 procedure; other feed matrices are not established.
+      analytical_method: Blank-corrected absorbance calculation for residual trypsin activity using L-BAPA at 410 nm.
+      nutritional_basis: Not a nutrient composition result; dimensionless inhibition expressed as percent.
+      units:
+        inputs:
+          standard_absorbance: absorbance_unit
+          standard_blank_absorbance: absorbance_unit
+          sample_absorbance: absorbance_unit
+          sample_blank_absorbance: absorbance_unit
+        output: percent
+      evidence_status:
+        source_verification: verified
+        independent_numerical_validation: pending
+        laboratory_validation: pending
+        experimental_validation: pending
+        expert_review: pending
+      evidence_support:
+        independent_numerical_validation: []
+        laboratory_validation: []
+        experimental_validation: []
+        expert_review: []
+      limitations:
+        - Covers only the clause 10.1 intermediate percentage, not the method result in mg/g.
+        - Supplied source copy authenticity has not been independently authenticated.
+        - Software synthetic benchmarks are not assay or laboratory validation.
+      last_reviewed: '2026-12-19'
+      change_history:
+        - version: "1.0.0"
+          date: "2026-12-19"
+          reason: >
+            Added the source-supported absorbance inhibition calculation;
+            final TIA conversion and laboratory validation remain pending.
+
+  - id: EQ-D02-0005
+    name: Trypsin Inhibitor Activity in Soya Products
+    domain_id: D02
+    reference_ids: [REF-0014]
+    reference_locator: "ISO 14902:2001, clause 10.2, printed page 7 and Annex A"
+    expression: "i * m1 * (10000 / V) * 2.8e-4 / (100 * m0)"
+    derivation: >
+      The method equation calculates inhibited trypsin mass relative to sample
+      mass. Its extract dilution term is 10000/V, where V is the Annex A volume
+      in millilitres, and the method specifies a 2.8e-4 conversion factor.
+      The reported result is rounded to 0.1 mg/g.
+    inputs:
+      - name: inhibition_percent
+        quantity: inhibition_percentage
+        unit: percent
+        constraint: between_zero_and_100
+      - name: trypsin_mass_mg
+        quantity: trypsin_mass
+        unit: mg
+        constraint: strictly_positive
+      - name: sample_extract_volume_ml
+        quantity: volume
+        unit: mL
+        constraint: strictly_positive_and_selected_from_annex_A
+      - name: sample_mass_g
+        quantity: sample_mass
+        unit: g
+        constraint: strictly_positive
+    output:
+      name: trypsin_inhibitor_activity
+      unit: mg/g
+      minimum: 0
+    constraints:
+      - The inhibition input is calculated from the paired blank-corrected absorbances in clause 10.1.
+      - The extract volume is the selected V from Annex A, in millilitres.
+      - The result is rounded to the nearest 0.1 mg/g.
+    applicability:
+      species_dependent: false
+      material: soya_product
+    assumptions:
+      - The trypsin mass, dilution term, conversion factor, and sample mass follow ISO 14902:2001.
+      - The assay result and selected extract dilution are suitable for calculation under the method.
+    limitations:
+      - Calculator only; does not perform the assay or select V from expected TIA.
+      - Does not apply or interpret the stated 0.5 mg/g detection limit.
+      - Does not implement the interlaboratory repeatability or reproducibility limits.
+      - Applicability beyond soya products is not established.
+      - The supplied source copy's provenance and authenticity were not independently authenticated.
+    scientific_status: source_verified
+    verification_evidence:
+      - review_id: SV-D02-0004
+        reference_id: REF-0014
+        review_date: "2026-12-19"
+        evidence_type: direct_equation
+        source_locator: "Clause 10.2, printed page 7; dilution factor cross-checked against Annex A"
+        review_document: research/validation/equation_reviews/ISO-14902_trypsin.md
+    applicability_evidence:
+      equation_version: 1.0.0
+      classification: method_restricted
+      applicable_species_ids: []
+      production_scope: No species or production-stage claim; laboratory calculation for soya-product assay results.
+      material_scope: Soya products analyzed using ISO 14902; performance for other matrices is not established.
+      analytical_method: Post-measurement calculation for the L-BAPA trypsin inhibition assay.
+      nutritional_basis: Not a nutrient composition result; trypsin inhibitor activity expressed as mg/g sample.
+      units:
+        inputs:
+          inhibition_percent: percent
+          trypsin_mass_mg: mg
+          sample_extract_volume_ml: mL
+          sample_mass_g: g
+        output: mg/g
+      evidence_status:
+        source_verification: verified
+        independent_numerical_validation: pending
+        laboratory_validation: pending
+        experimental_validation: pending
+        expert_review: pending
+      evidence_support:
+        independent_numerical_validation: []
+        laboratory_validation: []
+        experimental_validation: []
+        expert_review: []
+      limitations:
+        - Source-derived calculator only; no assay procedure or method-compliance claim.
+        - The method detection limit and interlaboratory precision rules are not applied.
+        - Provenance and redistribution permission of the supplied copy are not confirmed.
+      last_reviewed: '2026-12-19'
+      change_history:
+        - version: "1.0.0"
+          date: "2026-12-19"
+          reason: >
+            Added the clause 10.2 TIA arithmetic after direct PDF inspection;
+            assay and matrix validation remain pending.
+
   - id: EQ-D20-0001
     name: Dry Matter Percentage
     domain_id: D20
@@ -123,6 +517,94 @@ equations:
             Initial applicability and evidence metadata baseline; existing equation expressions
             and source verification records were preserved; species and production claims are
             limited to documented scope.
+
+  - id: EQ-D02-0002
+    name: Feed Carbonate Content as Calcium Carbonate Equivalent
+    domain_id: D02
+    reference_ids: [REF-0012]
+    reference_locator: "Commission Implementing Regulation (EU) 2025/782, Annex Part P, section 6"
+    expression: "sample_co2_ml * 100 / (reference_co2_ml * 2 * sample_mass_g)"
+    derivation: >
+      The prescribed calcimeter equation compares the CO2 volume released by a
+      sample portion with the CO2 volume released by 0.5 g pure CaCO3 under the
+      same conditions. The factor 2 accounts for the 0.5 g reference portion;
+      multiplication by 100 expresses the result as percent by mass.
+    inputs:
+      - name: sample_co2_ml
+        quantity: carbon_dioxide_volume
+        unit: mL
+        constraint: non_negative
+      - name: reference_co2_ml
+        quantity: carbon_dioxide_volume
+        unit: mL
+        constraint: strictly_positive
+      - name: sample_mass_g
+        quantity: mass
+        unit: g
+        constraint: strictly_positive
+    output:
+      name: carbonate_equivalent
+      unit: percent
+      minimum: 0
+    constraints:
+      - Reference CO2 volume must be measured from 0.5 g pure CaCO3 under the same conditions as the sample.
+      - The sample and reference gas volumes must use the same volume units.
+    applicability:
+      species_dependent: false
+      material: feed_carbonate_sample
+    assumptions:
+      - Inputs are measured using the calcimeter procedure in Commission Implementing Regulation (EU) 2025/782 Part P.
+      - Sample and control measurements are made under the same conditions.
+      - Sample mass is reported in grams and gas volumes in millilitres.
+    limitations:
+      - Reports total carbonate content conventionally expressed as CaCO3 equivalent, not elemental calcium.
+      - Does not establish CaCO3 purity when other carbonates are present.
+      - Part P excludes feed where iron carbonate is present.
+      - Does not perform the assay, instrument correction, sample preparation, or matrix validation.
+      - Regulatory acceptance depends on jurisdiction; laboratory validation remains necessary.
+    scientific_status: source_verified
+    verification_evidence:
+      - review_id: SV-D02-0002
+        reference_id: REF-0012
+        review_date: "2026-12-19"
+        evidence_type: direct_equation
+        source_locator: "Annex Part P, sections 1, 2, 5, 6 and 7; section 6 calculation"
+        review_document: research/validation/equation_reviews/EU-2025-782_carbonate_equivalent.md
+    applicability_evidence:
+      equation_version: 1.0.0
+      classification: shared_analytical_arithmetic
+      applicable_species_ids: []
+      production_scope: Feed analysis; no species-specific production claim.
+      material_scope: Feed samples and ingredients for carbonate determination as CaCO3 equivalent, subject to Part P scope.
+      analytical_method: Calcimeter gas-volume comparison against 0.5 g pure CaCO3 under matched conditions; this function only calculates the result.
+      nutritional_basis: As-weighed sample portion, percent by mass.
+      units:
+        inputs:
+          sample_co2_ml: mL
+          reference_co2_ml: mL
+          sample_mass_g: g
+        output: percent
+      evidence_status:
+        source_verification: verified
+        independent_numerical_validation: pending
+        laboratory_validation: pending
+        experimental_validation: pending
+        expert_review: pending
+      evidence_support:
+        independent_numerical_validation: []
+        laboratory_validation: []
+        experimental_validation: []
+        expert_review: []
+      limitations:
+        - Reports carbonate equivalent, not elemental calcium or certified CaCO3 purity.
+        - Excludes samples containing iron carbonate under Part P.
+        - Synthetic software checks are not analytical validation.
+      last_reviewed: '2026-12-19'
+      change_history:
+        - version: "1.0.0"
+          date: "2026-12-19"
+          reason: >
+            Added direct-source equation and narrowly scoped applicability/evidence metadata for the EU Part P calcimeter calculation.
 
   - id: EQ-D20-0002
     name: Apparent Moisture Percentage

@@ -68,26 +68,27 @@ for the first public release.
 |---|---:|
 | Registered scientific domains | 30 |
 | Registered animal taxa | 25 |
-| Registered scientific references | 9 |
-| Registered scientific equations | 24 |
-| Source-verified scientific equations | 24 |
+| Registered scientific references | 12 |
+| Registered scientific equations | 26 |
+| Source-verified scientific equations | 26 |
 | Equations pending source verification | 0 |
 | Original-source verification progress | 100% |
-| Partially reviewed scientific references | 5 |
-| Scientific references pending review | 4 |
+| Partially reviewed scientific references | 7 |
+| Scientific references pending review | 5 |
 | Fully reviewed scientific references | 0 |
 | Implemented feed science functions | 25 |
-| Registered validation records | 25 |
-| Synthetic analytical benchmarks | 114 |
-| Passing regression tests (latest full sdist run) | 1,778 |
-| Passing documentation tests | 29 |
-| Statement coverage (latest full sdist run) | 100% |
-| Branch coverage (latest full sdist run) | 99% |
-| Executable statements covered | 995 / 995 |
+| Registered validation records | 27 |
+| Synthetic analytical benchmarks | 120 |
+| Passing regression tests (latest full local run) | 1,810 |
+| Passing documentation tests (latest full local run) | 31 |
+| Statement coverage (latest full local run) | 99% |
+| Branch coverage (latest full local run) | 99% |
 
 The latest full regression and coverage run was recorded on
-18 December 2026 using Python 3.11.9 on Windows. It ran from
-the freshly extracted source distribution.
+19 December 2026 using Python 3.11.9 on Windows. It ran from
+the working tree and included the calcimeter carbonate calculation and
+registry benchmark integration. It completed with 1,810 passing tests and
+99% statement and branch coverage.
 
 Coverage includes the AnSciPy package, scientific registry
 validator, applicability matrix generator and workbook
@@ -108,15 +109,20 @@ Subsequent crude protein scientific verification on
 The complete regression suite was not rerun during
 the crude protein documentation-focused milestone.
 
-Original-source examination of all registered equations is
-complete. Independent numerical, laboratory, experimental
-and expert validation remain outstanding.
+Original-source examination of the 24 feed equations is complete. The
+calcium digest mass-balance relationship was cross-checked against ISO
+27085:2009, and the calcimeter carbonate-equivalent equation was checked
+against EU Regulation 2025/782 Part P on 19 December 2026. The former ISO
+edition is withdrawn and supports arithmetic only. Independent numerical,
+laboratory, experimental and expert validation remain outstanding.
 
-All 24 registered scientific equations have undergone
-documented original-source examination.
+The 24 source-verified equations have undergone documented
+original-source examination.
 
-Five scientific references have been partially reviewed,
-while four references remain pending review.
+Six scientific references have been partially reviewed,
+while five references remain pending review. REF-0011 records the limited
+ISO 27085:2009 clause 10.4 cross-check; REF-0010 records ISO 6490-1 as method
+context, with its full calculation section still pending review.
 
 Carbohydrate estimates and nutrient basis conversions
 were examined under SV-D20-0004 on 17 December 2026.
@@ -150,10 +156,18 @@ and processing adjustment factor.
 - Integrated as-fed and dry matter basis conversions.
 - Scientific registry integrity validation.
 - Structured analytical benchmark verification.
+- Experimental post-measurement calcium digest calculation and QC specification
+  assessment pilot; not a laboratory method or routine QC reporting system.
 
 ### Scientific Readiness
 
-Documented original-source reviews cover all 24 registered equations.
+Documented original-source reviews cover the 24 feed equations currently
+marked `source_verified`. The calcium digest mass-balance relationship has
+also been cross-checked against ISO 27085:2009 clause 10.4. ISO lists this
+edition as withdrawn; its high-mineral-content scope note cautions that more
+precise methods are available above 5% mineral content. This verifies only
+the arithmetic relationship, not method suitability for limestone or
+compliance with the standard.
 The review records and per-equation evidence are linked from the
 [applicability and evidence matrix](docs/scientific/equation_applicability_matrix.md).
 The current reviews cover FAO feed-analysis methods, nutrient basis
@@ -171,6 +185,40 @@ additional evidence categories remain pending.
 AnSciPy remains pre-alpha. The current evidence does not establish
 production readiness, laboratory method suitability, or fitness for
 professional scientific decision-making.
+
+### Laboratory Calculation and QC Pilot
+
+AnSciPy includes an experimental calculation for converting an already
+measured elemental calcium digest concentration into a sample mass fraction,
+plus a basic assessment against limits supplied by the user. See the
+[laboratory/QC roadmap and worked example](docs/laboratory_qc_roadmap.md).
+The calculation does not perform sample digestion, instrument calibration or
+the calcium assay. It does not infer calcium carbonate content, prescribe
+limits, or establish that a method is suitable for a particular limestone or
+feed matrix. ISO 27085:2009 is a historical arithmetic cross-check only: ISO
+lists it as withdrawn, and the standard itself notes that more precise
+techniques are available for products above 5% mineral content. Laboratories
+must use a current controlled analytical method, validated preparation and
+reporting basis. The package also provides
+`carbonate_equivalent_from_calcimeter(sample_co2_ml, reference_co2_ml,
+sample_mass_g)` for the calculation in EU Regulation 2025/782 Part P. It
+reports feed carbonates as CaCO3 equivalent, not elemental calcium. Part P
+excludes samples containing iron carbonate, and its regulatory applicability
+depends on jurisdiction. The function does not perform the calcimeter assay.
+
+The specification assessment only applies the explicit comparison rule
+selected by its caller. The example limits in the roadmap are illustrative.
+This pilot has software tests but no independent laboratory validation or
+expert review, and is not intended as standalone authorization for routine
+quality-control decisions. ISO 6490-1:1985 is listed by ISO as current after
+review; the separate ISO 6490-2:1983 AAS standard is withdrawn. These method
+references do not validate AnSciPy's implementation.
+
+An additive total-phosphorus calculation utility is documented in
+[`docs/laboratory_phosphorus.md`](docs/laboratory_phosphorus.md). It calculates
+elemental P from a calibration-derived digest concentration using the routine
+EU photometric method's solution-volume basis. It does not perform the assay
+or infer available phosphorus.
 
 ## Founder
 
@@ -543,7 +591,9 @@ Completed original-source scientific reviews:
 | [SV-D20-0004](research/validation/equation_reviews/REF-0002_REF-0003_carbohydrate_and_basis_conversions.md) | Carbohydrate estimates and basis conversions | 7 |
 | [SV-D20-0005](research/validation/equation_reviews/REF-0001_detergent_fibre_relationships.md) | Detergent fibre and derived fractions | 5 |
 | [SV-D20-0006](research/validation/equation_reviews/REF-0009_non_fibre_carbohydrate.md) | NFC composition residual and NRC relationship | 1 |
-| **Total** | | **24** |
+| [SV-D02-0001](research/validation/equation_reviews/ISO-27085_calcium_mass_balance.md) | Calcium digest mass-balance arithmetic cross-check | 1 |
+| [SV-D02-0002](research/validation/equation_reviews/EU-2025-782_carbonate_equivalent.md) | Feed carbonate content as CaCO3 equivalent | 1 |
+| **Total** | | **26** |
 
 The completed reviews document scientific equation
 provenance, source locations, mathematical agreement,
@@ -595,10 +645,10 @@ The 6 December 2026 workbook reconciliation confirmed:
 - Cell values in 18 unmanaged worksheets preserved.
 - Four source-verified scientific equations at that reconciliation.
 
-The registry now records twenty-four source-verified equations. A workbook
-reconciliation on 17 December 2026 updated the two scientific registry sheets
-and project overview, preserved the other 18 worksheets, and recorded the
-current 24/0 verification status.
+At the 17 December 2026 workbook reconciliation, the registry recorded 24
+source-verified feed equations. A later calcium calculation record cross-check
+does not retroactively change that workbook audit. Regenerate and reconcile the
+workbook before claiming it reflects the current 26-equation registry.
 
 ## License
 

@@ -1,4 +1,4 @@
-"""Execute registered feed science analytical benchmarks."""
+"""Execute registered analytical benchmarks."""
 
 from math import isfinite
 from numbers import Real
@@ -35,11 +35,23 @@ from anscipy.feeds import (
     proximate_analysis,
     total_carbohydrate,
 )
+from anscipy.laboratory import (
+    calcium_from_digest,
+    carbonate_equivalent_from_calcimeter,
+    total_phosphorus_percent_from_digest,
+    trypsin_inhibition_percent,
+    trypsin_inhibitor_activity_mg_per_g,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 REGISTRY = ROOT / "registry"
 
 FUNCTIONS = {
+    "FN-D02-0001": calcium_from_digest,
+    "FN-D02-0002": carbonate_equivalent_from_calcimeter,
+    "FN-D02-0003": total_phosphorus_percent_from_digest,
+    "FN-D02-0004": trypsin_inhibition_percent,
+    "FN-D02-0005": trypsin_inhibitor_activity_mg_per_g,
     "FN-D20-0001": dry_matter,
     "FN-D20-0002": moisture_content,
     "FN-D20-0003": dry_matter_from_dish,

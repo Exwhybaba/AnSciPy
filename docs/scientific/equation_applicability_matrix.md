@@ -2,7 +2,7 @@
 # Equation Applicability and Evidence Matrix
 
 Matrix schema version: `1.0.0`
-Last metadata update: `2026-12-17`
+Last metadata update: `2026-12-19`
 
 Additive, versioned applicability and evidence metadata. Existing equation definitions and source verification records remain authoritative.
 
@@ -11,6 +11,90 @@ This matrix distinguishes feed-analysis arithmetic from species-specific nutriti
 **Evidence promotion rule:** Evidence categories are independent. A non-pending status requires category-specific documented supporting evidence; synthetic benchmarks do not qualify as independent numerical validation.
 
 Synthetic benchmarks establish computational behavior only. They are not independent numerical, laboratory, experimental, or expert evidence.
+
+## EQ-D02-0003 — Total Elemental Phosphorus from Calibrated Digest Concentration
+
+- **Version / domain:** `1.0.0` / `D02`
+- **Classification:** `shared_analytical_arithmetic`
+- **Expression:** `calibrated_concentration_ug_per_ml * dilution_factor * digest_volume_ml / (10000 * sample_mass_g)`
+- **Inputs:** `calibrated_concentration_ug_per_ml`: phosphorus_mass_concentration [ug/mL] (non_negative); `dilution_factor`: dimensionless_factor [dimensionless] (at_least_one); `digest_volume_ml`: volume [mL] (strictly_positive); `sample_mass_g`: mass [g] (strictly_positive)
+- **Output:** `total_elemental_phosphorus` [percent] (minimum=0, maximum=100)
+- **Species / production scope:** No species-specific nutritional applicability asserted. No species-specific nutritional or production claim; arithmetic for a feed laboratory measurement.
+- **Material scope:** Animal feed digest under a method appropriate to its matrix; individual ingredient performance is not established.
+- **Analytical method:** Calibration-derived elemental P concentration from photometric analysis; routine digest mass balance only.
+- **Nutritional basis:** Result is percent of the original weighed sample; no dry-matter conversion.
+- **Authoritative source:** REF-0013: Commission Regulation (EC) No 152/2009 laying down methods of sampling and analysis for the official control of feed, as amended by Commission Implementing Regulation (EU) 2024/771 (Annex III, Part N, sections 5.1-5.3 and 6; routine 500 mL sample solution)
+- **Source verification record:** SV-D02-0003 (mathematical_derivation): Annex III, Part N, sections 5.1-5.3 and 6; Official Journal pages 61-63 of 129; review research/validation/equation_reviews/EU-2024-771_total_phosphorus.md
+- **Evidence:** source_verification: **verified**; independent_numerical_validation: **pending**; laboratory_validation: **pending**; experimental_validation: **pending**; expert_review: **pending**
+- **Assumptions:** The selected analytical method measures total elemental phosphorus.; Digest volume and aliquot dilution represent all sample preparation and dilution.; Concentration and volume refer to the same solution basis.
+- **Equation constraints:** Concentration is calibrated elemental P in the diluted sample solution before colour reagent is added.; Dilution factor represents only dilution of an aliquot from the original sample solution.; The result is on the original weighed-sample basis; no moisture or dry-matter conversion is performed.
+- **Limitations:** Equation is a dimensional derivation from the method's calibration and sample solution; the source does not print this algebraic expression.; Matrix-specific recovery and instrument performance have not been validated.; Special mucilage-rich preparation is not represented.
+- **Last reviewed:** `2026-12-19`
+- **Change history:** 1.0.0 (2026-12-19): Added a separate total elemental phosphorus mass-balance equation derived from the official EU photometric method; laboratory and matrix validation remain pending.
+
+
+## EQ-D02-0001 — Elemental Calcium Concentration from Digest
+
+- **Version / domain:** `1.0.0` / `D02`
+- **Classification:** `shared_analytical_arithmetic`
+- **Expression:** `((measured_concentration - blank_concentration) * digest_volume * dilution_factor) / sample_mass`
+- **Inputs:** `measured_concentration`: calcium_mass_concentration [any_concentration_unit] (non_negative); `blank_concentration`: calcium_mass_concentration [same_as_measured_concentration] (non_negative_and_not_greater_than_measurement); `digest_volume`: volume [any_volume_unit] (strictly_positive); `dilution_factor`: dimensionless_factor [dimensionless] (at_least_one); `sample_mass`: mass [any_mass_unit] (strictly_positive)
+- **Output:** `elemental_calcium_concentration` [mass_fraction] (minimum=0)
+- **Species / production scope:** No species-specific nutritional applicability asserted. No species or production-stage claim; arithmetic for elemental concentration in a feed sample digest.
+- **Material scope:** Feed samples and ingredients only when the selected validated method measures elemental calcium.
+- **Analytical method:** Post-measurement mass balance only; the laboratory must select and validate a method applicable to the matrix.
+- **Nutritional basis:** Output is relative to the original weighed sample; dry matter reporting requires a stated sample dry matter percentage.
+- **Authoritative source:** REF-0011: Animal feeding stuffs — Determination of calcium, sodium, phosphorus, magnesium, potassium, iron, zinc, copper, manganese, cobalt, molybdenum, arsenic, lead and cadmium by ICP-AES (ISO 27085:2009, clause 10.4, printed page 11, Equation 10; arithmetic cross-check only)
+- **Source verification record:** SV-D02-0001 (direct_equation): Clause 10.4, printed page 11, Equation 10; checked against supplied text extract and local PDF copy; review research/validation/equation_reviews/ISO-27085_calcium_mass_balance.md
+- **Evidence:** source_verification: **verified**; independent_numerical_validation: **pending**; laboratory_validation: **pending**; experimental_validation: **pending**; expert_review: **pending**
+- **Assumptions:** The analytical result is elemental calcium concentration in the measured solution.; The stated volume and dilution factor account for the full sample preparation.; The sample mass is the original mass to which the result is reported.; Blank and sample concentrations use the same analytical calibration and unit.
+- **Equation constraints:** measured_concentration and blank_concentration use the same unit; digest volume and sample mass represent the complete sample preparation
+- **Limitations:** Review verifies only the general arithmetic relation in a withdrawn edition, not analytical method suitability or compliance.; Sample mass moisture correction must be performed consistently by the caller; it is not implemented as a method-specific ISO step.; ISO 27085 notes that other more precise analytical techniques are available for products above 5% mineral content.; No laboratory measurement or matrix suitability is established.
+- **Last reviewed:** `2026-12-19`
+- **Change history:** 1.0.0 (2026-12-19): Initial registration of the calcium digest calculation and cross-check of its mass-balance structure against ISO 27085:2009 clause 10.4; method suitability and all other validation categories remain pending.
+
+
+## EQ-D02-0004 — Trypsin Inhibition Percentage from Corrected Absorbances
+
+- **Version / domain:** `1.0.0` / `D02`
+- **Classification:** `method_restricted`
+- **Expression:** `((Ar - Abr) - (As - Abs)) / (Ar - Abr) * 100`
+- **Inputs:** `standard_absorbance`: absorbance [absorbance_unit] (non_negative); `standard_blank_absorbance`: absorbance [absorbance_unit] (non_negative); `sample_absorbance`: absorbance [absorbance_unit] (non_negative); `sample_blank_absorbance`: absorbance [absorbance_unit] (non_negative)
+- **Output:** `trypsin_inhibition` [percent] (no additional constraint specified)
+- **Species / production scope:** No species-specific nutritional applicability asserted. No species or production-stage claim; intermediate laboratory calculation for soya products.
+- **Material scope:** Soya-product extracts analyzed with the ISO 14902 procedure; other feed matrices are not established.
+- **Analytical method:** Blank-corrected absorbance calculation for residual trypsin activity using L-BAPA at 410 nm.
+- **Nutritional basis:** Not a nutrient composition result; dimensionless inhibition expressed as percent.
+- **Authoritative source:** REF-0014: Animal feeding stuffs — Determination of trypsin inhibitor activity of soya products (ISO 14902:2001, clause 10.1, printed page 6)
+- **Source verification record:** SV-D02-0004 (direct_equation): Clause 10.1, printed page 6; inhibition percentage equation; review research/validation/equation_reviews/ISO-14902_trypsin.md
+- **Evidence:** source_verification: **verified**; independent_numerical_validation: **pending**; laboratory_validation: **pending**; experimental_validation: **pending**; expert_review: **pending**
+- **Assumptions:** Absorbances correspond to the paired standard, standard blank, sample, and sample blank procedure.; Sample and standard signals are measured with the same instrument settings.
+- **Equation constraints:** The blank-corrected standard absorbance must be strictly positive.; Absorbances are measured at 410 nm using the source method procedure.; The calculated percentage is not clipped to the interval 0 to 100.
+- **Limitations:** Covers only the clause 10.1 intermediate percentage, not the method result in mg/g.; Supplied source copy authenticity has not been independently authenticated.; Software synthetic benchmarks are not assay or laboratory validation.
+- **Last reviewed:** `2026-12-19`
+- **Change history:** 1.0.0 (2026-12-19): Added the source-supported absorbance inhibition calculation; final TIA conversion and laboratory validation remain pending.
+
+
+## EQ-D02-0005 — Trypsin Inhibitor Activity in Soya Products
+
+- **Version / domain:** `1.0.0` / `D02`
+- **Classification:** `method_restricted`
+- **Expression:** `i * m1 * (10000 / V) * 2.8e-4 / (100 * m0)`
+- **Inputs:** `inhibition_percent`: inhibition_percentage [percent] (between_zero_and_100); `trypsin_mass_mg`: trypsin_mass [mg] (strictly_positive); `sample_extract_volume_ml`: volume [mL] (strictly_positive_and_selected_from_annex_A); `sample_mass_g`: sample_mass [g] (strictly_positive)
+- **Output:** `trypsin_inhibitor_activity` [mg/g] (minimum=0)
+- **Species / production scope:** No species-specific nutritional applicability asserted. No species or production-stage claim; laboratory calculation for soya-product assay results.
+- **Material scope:** Soya products analyzed using ISO 14902; performance for other matrices is not established.
+- **Analytical method:** Post-measurement calculation for the L-BAPA trypsin inhibition assay.
+- **Nutritional basis:** Not a nutrient composition result; trypsin inhibitor activity expressed as mg/g sample.
+- **Authoritative source:** REF-0014: Animal feeding stuffs — Determination of trypsin inhibitor activity of soya products (ISO 14902:2001, clause 10.2, printed page 7 and Annex A)
+- **Source verification record:** SV-D02-0004 (direct_equation): Clause 10.2, printed page 7; dilution factor cross-checked against Annex A; review research/validation/equation_reviews/ISO-14902_trypsin.md
+- **Evidence:** source_verification: **verified**; independent_numerical_validation: **pending**; laboratory_validation: **pending**; experimental_validation: **pending**; expert_review: **pending**
+- **Assumptions:** The trypsin mass, dilution term, conversion factor, and sample mass follow ISO 14902:2001.; The assay result and selected extract dilution are suitable for calculation under the method.
+- **Equation constraints:** The inhibition input is calculated from the paired blank-corrected absorbances in clause 10.1.; The extract volume is the selected V from Annex A, in millilitres.; The result is rounded to the nearest 0.1 mg/g.
+- **Limitations:** Source-derived calculator only; no assay procedure or method-compliance claim.; The method detection limit and interlaboratory precision rules are not applied.; Provenance and redistribution permission of the supplied copy are not confirmed.
+- **Last reviewed:** `2026-12-19`
+- **Change history:** 1.0.0 (2026-12-19): Added the clause 10.2 TIA arithmetic after direct PDF inspection; assay and matrix validation remain pending.
+
 
 ## EQ-D20-0001 — Dry Matter Percentage
 
@@ -31,6 +115,27 @@ Synthetic benchmarks establish computational behavior only. They are not indepen
 - **Limitations:** Drying may remove volatile compounds other than water.; The calculation does not verify laboratory methodology.
 - **Last reviewed:** `2026-12-17`
 - **Change history:** 1.0.0 (2026-12-17): Initial applicability and evidence metadata baseline; existing equation expressions and source verification records were preserved; species and production claims are limited to documented scope.
+
+
+## EQ-D02-0002 — Feed Carbonate Content as Calcium Carbonate Equivalent
+
+- **Version / domain:** `1.0.0` / `D02`
+- **Classification:** `shared_analytical_arithmetic`
+- **Expression:** `sample_co2_ml * 100 / (reference_co2_ml * 2 * sample_mass_g)`
+- **Inputs:** `sample_co2_ml`: carbon_dioxide_volume [mL] (non_negative); `reference_co2_ml`: carbon_dioxide_volume [mL] (strictly_positive); `sample_mass_g`: mass [g] (strictly_positive)
+- **Output:** `carbonate_equivalent` [percent] (minimum=0)
+- **Species / production scope:** No species-specific nutritional applicability asserted. Feed analysis; no species-specific production claim.
+- **Material scope:** Feed samples and ingredients for carbonate determination as CaCO3 equivalent, subject to Part P scope.
+- **Analytical method:** Calcimeter gas-volume comparison against 0.5 g pure CaCO3 under matched conditions; this function only calculates the result.
+- **Nutritional basis:** As-weighed sample portion, percent by mass.
+- **Authoritative source:** REF-0012: Commission Implementing Regulation (EU) 2025/782 of 23 April 2025 amending Regulation (EC) No 152/2009 as regards the determination of carbonates in feed (Commission Implementing Regulation (EU) 2025/782, Annex Part P, section 6)
+- **Source verification record:** SV-D02-0002 (direct_equation): Annex Part P, sections 1, 2, 5, 6 and 7; section 6 calculation; review research/validation/equation_reviews/EU-2025-782_carbonate_equivalent.md
+- **Evidence:** source_verification: **verified**; independent_numerical_validation: **pending**; laboratory_validation: **pending**; experimental_validation: **pending**; expert_review: **pending**
+- **Assumptions:** Inputs are measured using the calcimeter procedure in Commission Implementing Regulation (EU) 2025/782 Part P.; Sample and control measurements are made under the same conditions.; Sample mass is reported in grams and gas volumes in millilitres.
+- **Equation constraints:** Reference CO2 volume must be measured from 0.5 g pure CaCO3 under the same conditions as the sample.; The sample and reference gas volumes must use the same volume units.
+- **Limitations:** Reports carbonate equivalent, not elemental calcium or certified CaCO3 purity.; Excludes samples containing iron carbonate under Part P.; Synthetic software checks are not analytical validation.
+- **Last reviewed:** `2026-12-19`
+- **Change history:** 1.0.0 (2026-12-19): Added direct-source equation and narrowly scoped applicability/evidence metadata for the EU Part P calcimeter calculation.
 
 
 ## EQ-D20-0002 — Apparent Moisture Percentage

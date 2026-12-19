@@ -6,7 +6,7 @@ All notable changes to AnSciPy will be documented in this file.
 
 ### Added
 
-- Versioned applicability and evidence metadata for all 24 registered equations,
+- Versioned applicability and evidence metadata for all 26 registered equations,
   with source verification kept separate from independent numerical, laboratory,
   experimental and expert-review evidence.
 - A registry-generated Markdown applicability matrix, a formal JSON Schema,
@@ -18,6 +18,25 @@ All notable changes to AnSciPy will be documented in this file.
 - Added tests for applicability metadata validation and matrix generator commands.
 - Corrected README validation statements and recorded current source-distribution
   regression results.
+- Added an experimental, unit-aware elemental calcium digest mass-balance
+  calculation with blank, dilution and reporting-basis inputs.
+- Added explicit specification assessment with point-comparison and
+  uncertainty guard-band rules, plus a staged laboratory/QC roadmap.
+- Documented recognized calcium feed-method references and clearly separated
+  calculator software tests from method and laboratory validation.
+- Cross-checked the calcium digest mass-balance structure against ISO 27085:2009
+  clause 10.4. Recorded that the edition is withdrawn and unsuitable as a current
+  method recommendation; the source check supports arithmetic only.
+- Added a calcimeter calculation for feed carbonate content expressed as CaCO3
+  equivalent, based on EU Regulation 2025/782 Part P, with explicit scope limits,
+  source review, registry entries, and synthetic software checks. This is not an
+  elemental-calcium result or a laboratory method implementation.
+- Recorded that an elemental-calcium titration remains pending access to the
+  selected method's controlled full text and calculation details.
+- Added ISO 14902 post-measurement trypsin inhibition percentage, TIA in mg/g,
+  and a working-solution absorbance check for soya-product assays. The supplied
+  PDF resolved the calculation equation; assay and matrix validation remain
+  unverified.
 
 - Initial project architecture.
 - Scientific knowledge framework covering 30 domains.
@@ -251,3 +270,17 @@ All notable changes to AnSciPy will be documented in this file.
 - Installed the wheel into an isolated target, passed API smoke checks and
   `pip check`.
 - GitHub and PyPI publication remain unconfigured and have not been performed.
+
+### Elemental calcium calculation — 2026-12-19
+
+- Added a separate ISO 6490-1 titration calculation using the standard's
+  `c(1/5 KMnO4)` equivalent-concentration convention and fixed 250 mL test
+  solution factor.
+- Added duplicate repeatability evaluation; a failed pair does not produce a
+  rounded reportable calcium result.
+- Recorded procedure, reagent, mineral-sample, magnesium-interference and
+  reporting notes from the supplied full PDF. Its iTeh preview watermark means
+  provenance and redistribution permission remain unverified; no new equation
+  registry or matrix entries were added, preserving the existing evidence checks.
+- Added independent hand-calculated software benchmarks. No wet-lab procedure,
+  matrix validation, ISO compliance or laboratory performance is claimed.

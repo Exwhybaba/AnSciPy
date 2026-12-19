@@ -38,7 +38,7 @@ def test_matrix_covers_all_existing_equations():
 
     assert data["schema_version"] == "1.0"
     assert data["applicability_evidence_matrix"]["schema_version"] == "1.0.0"
-    assert len(data["equations"]) == 24
+    assert len(data["equations"]) == 29
 
     for equation in data["equations"]:
         validator.validate_applicability_matrix(
