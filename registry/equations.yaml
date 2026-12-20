@@ -518,6 +518,96 @@ equations:
             and source verification records were preserved; species and production claims are
             limited to documented scope.
 
+  - id: EQ-D02-0006
+    name: Elemental Calcium from ISO 6490-1 Titration Inputs
+    domain_id: D02
+    reference_ids: [REF-0010]
+    reference_locator: "Clause 8.1 in maintainer-supplied watermarked copy; unauthenticated provenance"
+    expression: "20.04 * titre_volume_ml * permanganate_equivalent_concentration_mol_per_l / sample_mass_g * (250 / aliquot_volume_ml)"
+    derivation: >
+      The calculation record and implementation use the equation transcribed
+      from clause 8.1 of the supplied copy. The review independently checks
+      its dimensional and stoichiometric consistency, but the copy's source
+      provenance is unauthenticated. This record therefore remains pending
+      source verification.
+    inputs:
+      - name: titre_volume_ml
+        quantity: permanganate_titre_volume
+        unit: mL
+        constraint: non_negative
+      - name: permanganate_equivalent_concentration_mol_per_l
+        quantity: permanganate_equivalent_concentration
+        unit: mol/L
+        constraint: strictly_positive; c(1/5 KMnO4), not molecular molarity
+      - name: sample_mass_g
+        quantity: test_portion_mass
+        unit: g
+        constraint: strictly_positive
+      - name: aliquot_volume_ml
+        quantity: test_solution_aliquot_volume
+        unit: mL
+        constraint: greater_than_zero_and_at_most_250
+    output:
+      name: elemental_calcium_concentration
+      unit: g/kg
+      minimum: 0
+    constraints:
+      - "Permanganate concentration uses the c(1/5 KMnO4) equivalent-concentration convention."
+      - "Aliquot volume is drawn from the 250 mL test solution."
+    applicability:
+      species_dependent: false
+      material: animal_feed_sample_under_ISO_6490_1_method_scope
+    assumptions:
+      - Inputs are measurements made using a procedure suitable for the sample matrix.
+      - The test solution volume is 250 mL.
+      - Permanganate concentration is supplied as c(1/5 KMnO4), not molecular KMnO4 molarity.
+    limitations:
+      - "The supplied source copy is watermarked; its provenance and redistribution permission are unauthenticated."
+      - "Source verification remains pending; this record does not establish an authenticated ISO implementation."
+      - "The function does not perform or verify sample preparation, titration, or method compliance."
+      - "Method suitability and recovery for a particular matrix, including limestone and premixes, are not established."
+      - "Independent laboratory, experimental, and expert validation have not been performed."
+    scientific_status: pending_review
+    verification_evidence: []
+    applicability_evidence:
+      equation_version: 1.0.0
+      classification: method_restricted
+      applicable_species_ids: []
+      production_scope: No species-specific or production claim; calculation of elemental calcium from titration inputs.
+      material_scope: Feed test portions only where the laboratory has established method suitability.
+      analytical_method: ISO 6490-1 titrimetric inputs; software performs calculation only.
+      nutritional_basis: Result is g elemental calcium per kg test portion.
+      units:
+        inputs:
+          titre_volume_ml: mL
+          permanganate_equivalent_concentration_mol_per_l: mol/L
+          sample_mass_g: g
+          aliquot_volume_ml: mL
+        output: g/kg
+      evidence_status:
+        source_verification: pending
+        independent_numerical_validation: pending
+        laboratory_validation: pending
+        experimental_validation: pending
+        expert_review: pending
+      evidence_support:
+        independent_numerical_validation: []
+        laboratory_validation: []
+        experimental_validation: []
+        expert_review: []
+      limitations:
+        - "Source copy provenance is unauthenticated; source verification remains pending."
+        - "Existing hand-evaluated arithmetic cases are synthetic computational checks, not laboratory validation."
+        - "Applicability and method fitness for specific feed matrices have not been established."
+      last_reviewed: '2026-12-19'
+      change_history:
+        - version: 1.0.0
+          date: '2026-12-19'
+          reason: >
+            Initial pending record of the implemented ISO 6490-1 calculation.
+            The supplied copy's provenance is unauthenticated; all independent
+            validation categories remain pending.
+
   - id: EQ-D02-0002
     name: Feed Carbonate Content as Calcium Carbonate Equivalent
     domain_id: D02

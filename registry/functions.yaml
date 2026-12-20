@@ -85,6 +85,21 @@ functions:
     implementation_status: experimental
     validation_status: synthetic_benchmarks_passed
 
+  - id: FN-D02-0006
+    name: iso_6490_calcium_g_per_kg
+    module: anscipy.laboratory.iso_6490
+    domain_id: D02
+    equation_ids: [EQ-D02-0006]
+    parameters:
+      - titre_volume_ml
+      - permanganate_equivalent_concentration_mol_per_l
+      - sample_mass_g
+      - aliquot_volume_ml
+    return_type: float
+    return_unit: g_per_kg_elemental_calcium
+    implementation_status: experimental
+    validation_status: synthetic_benchmarks_passed
+
   - id: FN-D20-0001
     name: dry_matter
     module: anscipy.feeds.proximate

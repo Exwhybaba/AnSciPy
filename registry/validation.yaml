@@ -27,6 +27,36 @@ validations:
         expected: 1.0
     absolute_tolerance: 1.0e-12
 
+  - id: VAL-D02-0006
+    function_id: FN-D02-0006
+    equation_id: EQ-D02-0006
+    validation_type: analytical_benchmark
+    status: passed
+    data_origin: synthetic
+    cases:
+      - name: standard_titration_example
+        inputs:
+          titre_volume_ml: 10.00
+          permanganate_equivalent_concentration_mol_per_l: 0.1000
+          sample_mass_g: 5.00
+          aliquot_volume_ml: 25.0
+        expected: 40.08
+      - name: alternate_sample_and_aliquot
+        inputs:
+          titre_volume_ml: 20.00
+          permanganate_equivalent_concentration_mol_per_l: 0.1000
+          sample_mass_g: 2.50
+          aliquot_volume_ml: 50.0
+        expected: 80.16
+      - name: small_sample_portion
+        inputs:
+          titre_volume_ml: 7.99
+          permanganate_equivalent_concentration_mol_per_l: 0.1000
+          sample_mass_g: 1.00
+          aliquot_volume_ml: 10.0
+        expected: 400.299
+    absolute_tolerance: 1.0e-12
+
   - id: VAL-D02-0004
     function_id: FN-D02-0004
     equation_id: EQ-D02-0004

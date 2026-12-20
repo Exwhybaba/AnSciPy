@@ -38,6 +38,7 @@ from anscipy.feeds import (
 from anscipy.laboratory import (
     calcium_from_digest,
     carbonate_equivalent_from_calcimeter,
+    iso_6490_calcium_g_per_kg,
     total_phosphorus_percent_from_digest,
     trypsin_inhibition_percent,
     trypsin_inhibitor_activity_mg_per_g,
@@ -52,6 +53,7 @@ FUNCTIONS = {
     "FN-D02-0003": total_phosphorus_percent_from_digest,
     "FN-D02-0004": trypsin_inhibition_percent,
     "FN-D02-0005": trypsin_inhibitor_activity_mg_per_g,
+    "FN-D02-0006": iso_6490_calcium_g_per_kg,
     "FN-D20-0001": dry_matter,
     "FN-D20-0002": moisture_content,
     "FN-D20-0003": dry_matter_from_dish,

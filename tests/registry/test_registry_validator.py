@@ -301,6 +301,37 @@ def test_valid_scientific_records(isolated_registry):
     assert counts["benchmark_cases"] > 0
 
 
+def test_iso_6490_calculation_registry_records():
+    """Register the titration calculation and synthetic arithmetic cases."""
+    functions = yaml.safe_load(
+        (ROOT / "registry" / "functions.yaml").read_text(encoding="utf-8")
+    )["functions"]
+    validations = yaml.safe_load(
+        (ROOT / "registry" / "validation.yaml").read_text(encoding="utf-8")
+    )["validations"]
+    function = next(item for item in functions if item["id"] == "FN-D02-0006")
+    validation = next(item for item in validations if item["id"] == "VAL-D02-0006")
+
+    assert function["name"] == "iso_6490_calcium_g_per_kg"
+    assert function["module"] == "anscipy.laboratory.iso_6490"
+    assert function["equation_ids"] == ["EQ-D02-0006"]
+    assert function["parameters"] == [
+        "titre_volume_ml",
+        "permanganate_equivalent_concentration_mol_per_l",
+        "sample_mass_g",
+        "aliquot_volume_ml",
+    ]
+    assert function["return_type"] == "float"
+    assert validation["function_id"] == function["id"]
+    assert validation["data_origin"] == "synthetic"
+    assert [case["expected"] for case in validation["cases"]] == [
+        40.08,
+        80.16,
+        400.299,
+    ]
+    assert not any(item["id"] == "FN-D02-0007" for item in functions)
+
+
 @pytest.mark.parametrize(
     "tolerance",
     [

@@ -38,7 +38,7 @@ def test_matrix_covers_all_existing_equations():
 
     assert data["schema_version"] == "1.0"
     assert data["applicability_evidence_matrix"]["schema_version"] == "1.0.0"
-    assert len(data["equations"]) == 29
+    assert len(data["equations"]) == 30
 
     for equation in data["equations"]:
         validator.validate_applicability_matrix(
@@ -62,7 +62,27 @@ def test_existing_source_verification_records_are_preserved():
             equation["applicability_evidence"]["evidence_status"]["source_verification"]
             == expected
         )
-        assert equation.get("verification_evidence")
+        if equation["scientific_status"] == "source_verified":
+            assert equation.get("verification_evidence")
+        else:
+            assert not equation.get("verification_evidence")
+
+
+def test_iso_6490_equation_remains_pending_without_validation_evidence():
+    """Unauthenticated source provenance cannot promote ISO 6490-1 status."""
+    data = load_equations()
+    equation = next(item for item in data["equations"] if item["id"] == "EQ-D02-0006")
+    metadata = equation["applicability_evidence"]
+
+    assert equation["scientific_status"] == "pending_review"
+    assert equation["verification_evidence"] == []
+    assert metadata["evidence_status"] == {
+        "source_verification": "pending",
+        "independent_numerical_validation": "pending",
+        "laboratory_validation": "pending",
+        "experimental_validation": "pending",
+        "expert_review": "pending",
+    }
 
 
 def test_other_validation_categories_remain_pending():

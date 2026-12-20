@@ -51,16 +51,10 @@ The project is guided by the following principles:
 
 ## Development Status
 
-AnSciPy is currently in the pre-alpha development stage
-(version `0.1.0a1`).
-
-The scientific knowledge framework, foundational computing
-infrastructure and initial feed chemistry modules have
-been established and remain under active development.
-
-Current development focuses on equation applicability and evidence
-documentation, expansion of computational capabilities and preparation
-for the first public release.
+AnSciPy is in **Pre-Alpha** development (version `0.1.0a1`). The scientific
+knowledge framework, foundational computing infrastructure, feed chemistry
+modules and laboratory calculation utilities remain under active development.
+The first public pre-release, `0.1.0a1`, was published on [PyPI](https://pypi.org/project/anscipy/). The project remains in pre-alpha development.
 
 ### Current Development Milestones
 
@@ -68,72 +62,25 @@ for the first public release.
 |---|---:|
 | Registered scientific domains | 30 |
 | Registered animal taxa | 25 |
-| Registered scientific references | 12 |
-| Registered scientific equations | 26 |
-| Source-verified scientific equations | 26 |
-| Equations pending source verification | 0 |
-| Original-source verification progress | 100% |
-| Partially reviewed scientific references | 7 |
+| Registered scientific references | 14 |
+| Partially reviewed scientific references | 9 |
 | Scientific references pending review | 5 |
-| Fully reviewed scientific references | 0 |
-| Implemented feed science functions | 25 |
-| Registered validation records | 27 |
-| Synthetic analytical benchmarks | 120 |
-| Passing regression tests (latest full local run) | 1,810 |
-| Passing documentation tests (latest full local run) | 31 |
-| Statement coverage (latest full local run) | 99% |
-| Branch coverage (latest full local run) | 99% |
+| Registered scientific equations | 30 |
+| Equations marked `source_verified` | 29 |
+| Equations pending source verification | 1 |
+| Function specifications | 31 |
+| Validation records | 31 |
+| Synthetic benchmark cases | 131 |
 
-The latest full regression and coverage run was recorded on
-19 December 2026 using Python 3.11.9 on Windows. It ran from
-the working tree and included the calcimeter carbonate calculation and
-registry benchmark integration. It completed with 1,810 passing tests and
-99% statement and branch coverage.
-
-Coverage includes the AnSciPy package, scientific registry
-validator, applicability matrix generator and workbook
-synchronisation script.
-
-Subsequent crude protein scientific verification on
-6 December 2026 confirmed:
-
-- 38 dedicated crude protein tests passed.
-- 114 registered analytical benchmark tests passed.
-- 29 documentation tests passed.
-- Scientific registry validation passed.
-- Scientific evidence audit passed.
-- Ruff linting and formatting checks passed.
-- Master scientific workbook reconciliation passed.
-- Python computational structure remained unchanged.
-
-The complete regression suite was not rerun during
-the crude protein documentation-focused milestone.
-
-Original-source examination of the 24 feed equations is complete. The
-calcium digest mass-balance relationship was cross-checked against ISO
-27085:2009, and the calcimeter carbonate-equivalent equation was checked
-against EU Regulation 2025/782 Part P on 19 December 2026. The former ISO
-edition is withdrawn and supports arithmetic only. Independent numerical,
-laboratory, experimental and expert validation remain outstanding.
-
-The 24 source-verified equations have undergone documented
-original-source examination.
-
-Six scientific references have been partially reviewed,
-while five references remain pending review. REF-0011 records the limited
-ISO 27085:2009 clause 10.4 cross-check; REF-0010 records ISO 6490-1 as method
-context, with its full calculation section still pending review.
-
-Carbohydrate estimates and nutrient basis conversions
-were examined under SV-D20-0004 on 17 December 2026.
-The NFE calculation, total carbohydrate estimate and
-dry matter basis conversions are documented in the
-scientific review. Detergent fibre calculations and
-difference relationships were examined under SV-D20-0005.
-The composition residual in NRC Equation 2-4a was examined
-under SV-D20-0006. It is distinct from NRC's truly digestible
-NFC estimate, which additionally applies a digestibility factor
-and processing adjustment factor.
+These figures describe registry contents and status labels. Source
+verification records documented examination of a source; it does not
+establish independent numerical, experimental, laboratory or expert
+validation. Synthetic benchmark cases check software behavior for their
+specified cases and do not establish scientific or laboratory validity.
+The [scientific registries](registry/README.md), [applicability
+matrix](docs/scientific/equation_applicability_matrix.md) and
+[evidence guide](docs/scientific/applicability_and_evidence.md) are the
+authoritative references for current records and evidence status.
 
 ### Implemented Scientific Capabilities
 
@@ -156,24 +103,21 @@ and processing adjustment factor.
 - Integrated as-fed and dry matter basis conversions.
 - Scientific registry integrity validation.
 - Structured analytical benchmark verification.
-- Experimental post-measurement calcium digest calculation and QC specification
-  assessment pilot; not a laboratory method or routine QC reporting system.
+- Laboratory utilities for digest-based calcium mass balance, ISO 6490-1
+  titrimetric elemental calcium, carbonate-equivalent calculation, total
+  phosphorus and trypsin measurements; these are post-measurement calculations,
+  not laboratory methods or laboratory validation.
 
 ### Scientific Readiness
 
-Documented original-source reviews cover the 24 feed equations currently
-marked `source_verified`. The calcium digest mass-balance relationship has
-also been cross-checked against ISO 27085:2009 clause 10.4. ISO lists this
-edition as withdrawn; its high-mineral-content scope note cautions that more
-precise methods are available above 5% mineral content. This verifies only
-the arithmetic relationship, not method suitability for limestone or
-compliance with the standard.
-The review records and per-equation evidence are linked from the
+Current equation totals and evidence statuses are maintained in the
+[scientific registries](registry/README.md) and
 [applicability and evidence matrix](docs/scientific/equation_applicability_matrix.md).
-The current reviews cover FAO feed-analysis methods, nutrient basis
-conversions and the NRC dairy-cattle energy chapter. Each equation's
-method, scope and limitations remain visible in the registry and review
-documents.
+The calcium digest mass-balance relationship has an arithmetic cross-check
+against ISO 27085:2009 clause 10.4. ISO lists that edition as withdrawn; this
+cross-check does not establish method suitability for limestone or compliance
+with the standard. Equation method, scope and limitations remain visible in
+the registry and review documents.
 
 Source verification records agreement between the implementation and a
 cited source under stated assumptions. It is separate from independent
@@ -186,39 +130,30 @@ AnSciPy remains pre-alpha. The current evidence does not establish
 production readiness, laboratory method suitability, or fitness for
 professional scientific decision-making.
 
-### Laboratory Calculation and QC Pilot
+### Laboratory Calculations and Quality Control
 
-AnSciPy includes an experimental calculation for converting an already
-measured elemental calcium digest concentration into a sample mass fraction,
-plus a basic assessment against limits supplied by the user. See the
-[laboratory/QC roadmap and worked example](docs/laboratory_qc_roadmap.md).
-The calculation does not perform sample digestion, instrument calibration or
-the calcium assay. It does not infer calcium carbonate content, prescribe
-limits, or establish that a method is suitable for a particular limestone or
-feed matrix. ISO 27085:2009 is a historical arithmetic cross-check only: ISO
-lists it as withdrawn, and the standard itself notes that more precise
-techniques are available for products above 5% mineral content. Laboratories
-must use a current controlled analytical method, validated preparation and
-reporting basis. The package also provides
-`carbonate_equivalent_from_calcimeter(sample_co2_ml, reference_co2_ml,
-sample_mass_g)` for the calculation in EU Regulation 2025/782 Part P. It
-reports feed carbonates as CaCO3 equivalent, not elemental calcium. Part P
-excludes samples containing iron carbonate, and its regulatory applicability
-depends on jurisdiction. The function does not perform the calcimeter assay.
+AnSciPy provides post-measurement calculations for digest-based calcium mass
+balance, ISO 6490-1 titrimetric elemental calcium, carbonate content expressed
+as CaCO3 equivalent, total phosphorus from a digest and trypsin inhibition
+activity. It also provides numeric duplicate-result helpers and a caller-led
+specification assessment. These APIs do not prepare or assay samples, select a
+method, prescribe acceptance limits or establish laboratory fitness.
 
-The specification assessment only applies the explicit comparison rule
-selected by its caller. The example limits in the roadmap are illustrative.
-This pilot has software tests but no independent laboratory validation or
-expert review, and is not intended as standalone authorization for routine
-quality-control decisions. ISO 6490-1:1985 is listed by ISO as current after
-review; the separate ISO 6490-2:1983 AAS standard is withdrawn. These method
-references do not validate AnSciPy's implementation.
+The ISO 6490-1 scalar calculator is explicitly pending source verification:
+the examined source copy has unauthenticated provenance. The implemented
+`evaluate_iso_6490_duplicates` numeric helper has a repeatability rule whose
+registry review and source verification remain pending. Software tests and
+synthetic arithmetic examples do not establish independent scientific or
+laboratory validation.
 
-An additive total-phosphorus calculation utility is documented in
-[`docs/laboratory_phosphorus.md`](docs/laboratory_phosphorus.md). It calculates
-elemental P from a calibration-derived digest concentration using the routine
-EU photometric method's solution-volume basis. It does not perform the assay
-or infer available phosphorus.
+The calcimeter function implements the calculation in EU Regulation
+2025/782 Part P and reports carbonate content as CaCO3 equivalent; it is not
+an elemental-calcium result. Part P excludes feed containing iron carbonate.
+The calcium digest mass-balance calculation has an arithmetic cross-check
+against ISO 27085:2009 clause 10.4, but that withdrawn edition is not a current
+method recommendation. See the [laboratory/QC roadmap](docs/laboratory_qc_roadmap.md),
+[phosphorus documentation](docs/laboratory_phosphorus.md), and
+[trypsin documentation](docs/laboratory_trypsin.md) for scope and limitations.
 
 ## Founder
 
@@ -249,8 +184,7 @@ For development and testing:
 python -m pip install -e ".[dev]"
 ```
 
-The project is in pre-alpha development. Public PyPI availability has
-not been confirmed.
+The first public pre-release, `0.1.0a1`, was published on [PyPI](https://pypi.org/project/anscipy/). The project remains in pre-alpha development.
 
 ## Quick Start
 
@@ -581,24 +515,28 @@ See the [matrix](docs/scientific/equation_applicability_matrix.md) and
 or check the Markdown with `python scripts/generate_equation_applicability_matrix.py --write`
 and `--check`.
 
-Completed original-source scientific reviews:
+Scientific review and calculation records:
 
-| Review | Scientific scope | Equations verified |
-|---|---|---:|
-| [SV-D20-0001](research/validation/equation_reviews/REF-0001_dry_matter_and_moisture.md) | Dry matter and apparent moisture | 3 |
-| [SV-D20-0002](research/validation/equation_reviews/REF-0001_crude_protein.md) | Crude protein conversion | 1 |
-| [SV-D20-0003](research/validation/equation_reviews/REF-0001_ash_organic_matter_ether_extract_crude_fibre.md) | Ash, organic matter, ether extract and crude fibre | 7 |
-| [SV-D20-0004](research/validation/equation_reviews/REF-0002_REF-0003_carbohydrate_and_basis_conversions.md) | Carbohydrate estimates and basis conversions | 7 |
-| [SV-D20-0005](research/validation/equation_reviews/REF-0001_detergent_fibre_relationships.md) | Detergent fibre and derived fractions | 5 |
-| [SV-D20-0006](research/validation/equation_reviews/REF-0009_non_fibre_carbohydrate.md) | NFC composition residual and NRC relationship | 1 |
-| [SV-D02-0001](research/validation/equation_reviews/ISO-27085_calcium_mass_balance.md) | Calcium digest mass-balance arithmetic cross-check | 1 |
-| [SV-D02-0002](research/validation/equation_reviews/EU-2025-782_carbonate_equivalent.md) | Feed carbonate content as CaCO3 equivalent | 1 |
-| **Total** | | **26** |
+| Review | Scientific scope |
+|---|---|
+| [SV-D20-0001](research/validation/equation_reviews/REF-0001_dry_matter_and_moisture.md) | Dry matter and apparent moisture |
+| [SV-D20-0002](research/validation/equation_reviews/REF-0001_crude_protein.md) | Crude protein conversion |
+| [SV-D20-0003](research/validation/equation_reviews/REF-0001_ash_organic_matter_ether_extract_crude_fibre.md) | Ash, organic matter, ether extract and crude fibre |
+| [SV-D20-0004](research/validation/equation_reviews/REF-0002_REF-0003_carbohydrate_and_basis_conversions.md) | Carbohydrate estimates and basis conversions |
+| [SV-D20-0005](research/validation/equation_reviews/REF-0001_detergent_fibre_relationships.md) | Detergent fibre and derived fractions |
+| [SV-D20-0006](research/validation/equation_reviews/REF-0009_non_fibre_carbohydrate.md) | NFC composition residual and NRC relationship |
+| [SV-D02-0001](research/validation/equation_reviews/ISO-27085_calcium_mass_balance.md) | Calcium digest mass-balance arithmetic cross-check |
+| [SV-D02-0002](research/validation/equation_reviews/EU-2025-782_carbonate_equivalent.md) | Feed carbonate content as CaCO3 equivalent |
+| [ISO 6490-1 calculation review](research/validation/equation_reviews/ISO-6490-1_calcium_titrimetric_calculation.md) | Elemental-calcium calculation and repeatability research; provenance and source verification remain pending |
+| [EU total-phosphorus review](research/validation/equation_reviews/EU-2024-771_total_phosphorus.md) | Total phosphorus calculation |
+| [ISO 14902 trypsin review](research/validation/equation_reviews/ISO-14902_trypsin.md) | Trypsin inhibition and activity calculations |
 
-The completed reviews document scientific equation
-provenance, source locations, mathematical agreement,
-implementation comparisons, methodological assumptions
-and scientific limitations.
+This is a selection of review documents, not a count of all registered
+equations. The complete equation status is in the [scientific
+registries](registry/README.md) and [applicability
+matrix](docs/scientific/equation_applicability_matrix.md). Review documents
+record source provenance, mathematical comparisons, assumptions and limits;
+their existence does not imply independent or laboratory validation.
 
 See the [validation protocol](research/validation/validation_protocol.md)
 for the distinction between computational verification, source verification,
@@ -645,10 +583,10 @@ The 6 December 2026 workbook reconciliation confirmed:
 - Cell values in 18 unmanaged worksheets preserved.
 - Four source-verified scientific equations at that reconciliation.
 
-At the 17 December 2026 workbook reconciliation, the registry recorded 24
-source-verified feed equations. A later calcium calculation record cross-check
-does not retroactively change that workbook audit. Regenerate and reconcile the
-workbook before claiming it reflects the current 26-equation registry.
+At the 17 December 2026 workbook reconciliation, the workbook recorded 24
+source-verified feed equations. That historical workbook audit is not a current
+registry count. Regenerate and reconcile the workbook before claiming it
+reflects current registry records.
 
 ## License
 

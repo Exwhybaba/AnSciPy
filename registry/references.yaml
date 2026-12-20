@@ -410,6 +410,8 @@ references:
     candidate_sections:
       - title: Scope and principle
         locator: Clauses 1 and 3
+      - title: Calculation and repeatability
+        locator: Clauses 8.1-8.2 in the maintainer-supplied four-page watermarked copy; provenance unauthenticated
     verification_status: pending_review
     access_status: publicly_accessible
     redistribution_status: permission_required
@@ -417,9 +419,12 @@ references:
       The ISO catalogue reports this edition current after review. Its public
       preview identifies a feed calcium method applicable above 1 g/kg and
       describes calcium oxalate precipitation followed by permanganate
-      titration. The full calculation section was not available for review.
-      This reference supports method context only and does not verify the
-      general digest mass-balance calculation or a laboratory implementation.
+      titration. A maintainer-supplied four-page copy bearing an iTeh preview
+      watermark was examined for clauses 1-10, including the calculation and
+      repeatability clauses. The copy's provenance and redistribution permission
+      have not been authenticated. It therefore supports method context only;
+      the equation review remains pending source verification. No laboratory,
+      experimental, or method-suitability claim is established.
 
   - id: REF-0011
     type: international_standard
