@@ -42,6 +42,6 @@ percentage points at or above 5%. It uses the pair mean to select the limit
 when the two results straddle 5%; confirm that convention with the laboratory
 procedure. Passing this check does not certify method compliance.
 
-See the [source review](../research/literature_reviews/phosphorus_determination_research.md)
-and [equation review](../research/validation/equation_reviews/EU-2024-771_total_phosphorus.md)
+See the [source review](https://github.com/Exwhybaba/AnSciPy/blob/main/research/literature_reviews/phosphorus_determination_research.md)
+and [equation review](https://github.com/Exwhybaba/AnSciPy/blob/main/research/validation/equation_reviews/EU-2024-771_total_phosphorus.md)
 for method scope, matrix limits, evidence distinctions, and provenance.

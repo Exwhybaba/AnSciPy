@@ -51,6 +51,6 @@ This example returns 0.5 mg/g. It is a calculation example, not an assay
 measurement or analytical validation. ISO 14902 specifies this method for
 soya products; applicability to other matrices is not established.
 
-See the [source review](../research/validation/equation_reviews/ISO-14902_trypsin.md)
+See the [source review](https://github.com/Exwhybaba/AnSciPy/blob/main/research/validation/equation_reviews/ISO-14902_trypsin.md)
 for source locators, assumptions, and evidence limits. The supplied PDF copy's
 provenance has not been authenticated and no laboratory validation is claimed.
