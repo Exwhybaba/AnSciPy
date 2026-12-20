@@ -9,47 +9,59 @@ limitations.
 
 ## Calcium
 
-```{autofunction} anscipy.laboratory.calcium_from_digest
+```{eval-rst}
+.. autofunction:: anscipy.laboratory.calcium_from_digest
 ```
 
-```{autofunction} anscipy.laboratory.iso_6490_calcium_g_per_kg
+```{eval-rst}
+.. autofunction:: anscipy.laboratory.iso_6490_calcium_g_per_kg
 ```
 
-```{autoclass} anscipy.laboratory.CalciumDuplicateResult
+```{eval-rst}
+.. autoclass:: anscipy.laboratory.CalciumDuplicateResult
    :members:
 ```
 
-```{autofunction} anscipy.laboratory.evaluate_iso_6490_duplicates
+```{eval-rst}
+.. autofunction:: anscipy.laboratory.evaluate_iso_6490_duplicates
 ```
 
 ## Phosphorus
 
-```{autofunction} anscipy.laboratory.total_phosphorus_percent_from_digest
+```{eval-rst}
+.. autofunction:: anscipy.laboratory.total_phosphorus_percent_from_digest
 ```
 
-```{autoclass} anscipy.laboratory.PhosphorusDuplicateResult
+```{eval-rst}
+.. autoclass:: anscipy.laboratory.PhosphorusDuplicateResult
    :members:
 ```
 
-```{autofunction} anscipy.laboratory.evaluate_total_phosphorus_duplicates
+```{eval-rst}
+.. autofunction:: anscipy.laboratory.evaluate_total_phosphorus_duplicates
 ```
 
 ## Carbonates
 
-```{autofunction} anscipy.laboratory.carbonate_equivalent_from_calcimeter
+```{eval-rst}
+.. autofunction:: anscipy.laboratory.carbonate_equivalent_from_calcimeter
 ```
 
 ## Trypsin
 
-```{autofunction} anscipy.laboratory.trypsin_inhibition_percent
+```{eval-rst}
+.. autofunction:: anscipy.laboratory.trypsin_inhibition_percent
 ```
 
-```{autofunction} anscipy.laboratory.trypsin_inhibitor_activity_mg_per_g
+```{eval-rst}
+.. autofunction:: anscipy.laboratory.trypsin_inhibitor_activity_mg_per_g
 ```
 
-```{autoclass} anscipy.laboratory.TrypsinActivityCheck
+```{eval-rst}
+.. autoclass:: anscipy.laboratory.TrypsinActivityCheck
    :members:
 ```
 
-```{autofunction} anscipy.laboratory.check_trypsin_working_solution
+```{eval-rst}
+.. autofunction:: anscipy.laboratory.check_trypsin_working_solution
 ```
